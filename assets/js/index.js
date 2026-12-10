@@ -186,6 +186,24 @@
     });
   }
 
-  function boot() { init3D(); initDomain(); initCompare(); initWorks(); initTabs(); initFaq(); }
+  /* ---------- Usluge ----------
+     Prelaz mišem ili fokus na red menja data-active na 3D kontejneru (i poster preko CSS-a). */
+  function initServices() {
+    var box = document.querySelector('[data-3d="usluge"]');
+    var rows = document.querySelectorAll('.svc[data-k]');
+    if (!box || !rows.length) return;
+    function activate(row) {
+      var k = row.getAttribute('data-k');
+      if (box.getAttribute('data-active') === k) return;
+      box.setAttribute('data-active', k);
+      rows.forEach(function (r) { if (r === row) r.setAttribute('data-on', ''); else r.removeAttribute('data-on'); });
+    }
+    rows.forEach(function (row) {
+      row.addEventListener('mouseenter', function () { activate(row); });
+      row.addEventListener('focusin', function () { activate(row); });
+    });
+  }
+
+  function boot() { init3D(); initDomain(); initCompare(); initServices(); initWorks(); initTabs(); initFaq(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

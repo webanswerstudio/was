@@ -185,9 +185,59 @@ a:hover{color:var(--ink)}
 }
 
 /* ===== Usluge ===== */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px 64px}
-.svc__i{display:flex;flex-direction:column;gap:16px;padding-top:28px;border-top:1px solid var(--line-3)}
-.svc__i .ticks{flex:1}
+.svcs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 56px;align-items:start}
+.svcs__list{display:flex;flex-direction:column;border-top:1px solid var(--line-3)}
+.svc{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 40px;padding:28px 0 28px 20px;border-bottom:1px solid var(--line-3)}
+.svc::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:3px;border-radius:3px;background:transparent;transition:background-color .2s}
+.svc[data-on]::before{background:var(--teal)}
+.svc__main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.svc__t{font:600 clamp(22px,2.2vw,28px)/1.2 var(--f-h);letter-spacing:-.02em;transition:color .2s}
+.svc[data-on] .svc__t{color:var(--teal-dk)}
+.svc__main .more{margin-top:4px}
+.svc__main .more,.who__txt .more,.about__txt .more{align-self:flex-start}
+.svc__items{padding-top:6px}
+.svc__img{display:none}
+.svcs__aside{position:sticky;top:110px}
+.svcs__3d{position:relative;aspect-ratio:1/1;border:1px solid var(--line-3);border-radius:24px;background:#fff}
+.svcs__3d img{position:absolute;inset:0;margin:auto;width:78%;height:auto;opacity:0;transition:opacity .3s ease}
+.svcs__3d[data-active="seo"] img[data-k="seo"],.svcs__3d[data-active="ecommerce"] img[data-k="ecommerce"],.svcs__3d[data-active="geo"] img[data-k="geo"],.svcs__3d[data-active="izrada"] img[data-k="izrada"]{opacity:1}
+@media (max-width:900px){
+  .svcs{grid-template-columns:minmax(0,1fr)}
+  .svcs__aside{display:none}
+  .svc{grid-template-columns:minmax(0,1fr) 84px;padding-left:0}
+  .svc::before{display:none}
+  .svc__img{display:block;grid-column:2;grid-row:1;width:84px;height:84px}
+  .svc__main{grid-column:1;grid-row:1}
+  .svc__items{grid-column:1 / -1}
+  .svc[data-on] .svc__t{color:var(--ink)}
+}
+
+/* upitnik */
+.quiz{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.quiz__qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.quiz__q{margin:0;padding:0;border:0;min-width:0}
+.quiz__q legend{padding:0 0 10px;font-size:16px;font-weight:600;color:var(--ink)}
+.quiz__opts{display:flex;gap:8px}
+.quiz__opts label{position:relative;flex:1;cursor:pointer}
+.quiz__opts input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.quiz__opts span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border:1px solid var(--line-3);border-radius:10px;background:#fff;font-size:15px;font-weight:500;color:var(--ink-2);text-align:center;transition:background-color .2s,color .2s,border-color .2s}
+.quiz__opts label:hover span{border-color:var(--teal)}
+.quiz__opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.quiz__opts input:focus-visible+span{outline:3px solid var(--teal);outline-offset:3px}
+.quiz__out{padding:18px 20px;border-left:3px solid var(--teal);background:#fff}
+.quiz__r{display:none;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.quiz__r b{color:var(--ink)}
+.quiz__r .more{margin-left:6px}
+.quiz__r--none{display:block;color:var(--ink-3)}
+.quiz:has([name=q-sajt][value=ne]:checked) [data-r="izrada"],
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=da]:checked) [data-r="ecommerce"],
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=ne]:checked):has([name=q-cilj][value=pozivi]:checked) [data-r="seo"],
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=ne]:checked):has([name=q-cilj][value=prodaja]:checked) [data-r="geo"]{display:block}
+.quiz:has([name=q-sajt][value=ne]:checked) .quiz__r--none,
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=da]:checked) .quiz__r--none,
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=ne]:checked):has([name=q-cilj][value=pozivi]:checked) .quiz__r--none,
+.quiz:has([name=q-sajt][value=da]:checked):has([name=q-online][value=ne]:checked):has([name=q-cilj][value=prodaja]:checked) .quiz__r--none{display:none}
+@media (max-width:900px){.quiz__qs{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Radovi ===== */
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 40px;align-items:start}
@@ -696,7 +746,7 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
       <div class="wa-dd">
         <a href="./#usluge" class="navl">Usluge<span class="ms" aria-hidden="true">expand_more</span></a>
         <div class="wa-ddm"><div class="ddp">
-          <a href="seo-konsalting" class="ddi"><b>SEO konsalting</b><span>Savet i optimizacija sajta</span></a>
+          <a href="seo-konsalting" class="ddi"><b>SEO konsultacija</b><span>Savet i optimizacija sajta</span></a>
           <a href="ecommerce-seo" class="ddi"><b>E-commerce SEO</b><span>SEO za online prodavnice</span></a>
           <a href="geo-optimizacija" class="ddi"><b>GEO optimizacija</b><span>Vidljivost u AI odgovorima</span></a>
           <a href="izrada-sajtova" class="ddi"><b>Izrada sajtova</b><span>Novi sajt sa SEO osnovom</span></a>
@@ -727,7 +777,7 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
     </div>
     <button class="wa-burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="wa-mnav"><span></span><span></span><span></span></button>
   </nav>
-  <div id="wa-mnav" class="wa-mnav"><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub">Usluge<i></i></button><div class="wa-msub" id="wa-msub"><a href="seo-konsalting">SEO konsalting</a><a href="ecommerce-seo">E-commerce SEO</a><a href="geo-optimizacija">GEO optimizacija</a><a href="izrada-sajtova">Izrada sajtova</a></div><a href="blog">Blog</a><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub2">Resursi<i></i></button><div class="wa-msub" id="wa-msub2"><a href="prirucnik">Priručnik</a><a href="prirucnik#poklon">Poklon vodič</a><a href="robots-txt-generator">Robots.txt generator</a><a href="schema-generator">Schema generator</a><a href="llms-txt-generator">llms.txt generator</a><a href="serp-preview">Pregled Google rezultata</a></div><a href="o-nama">O nama</a><a href="kontakt" class="wa-mcta">Zatraži analizu</a></div>
+  <div id="wa-mnav" class="wa-mnav"><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub">Usluge<i></i></button><div class="wa-msub" id="wa-msub"><a href="seo-konsalting">SEO konsultacija</a><a href="ecommerce-seo">E-commerce SEO</a><a href="geo-optimizacija">GEO optimizacija</a><a href="izrada-sajtova">Izrada sajtova</a></div><a href="blog">Blog</a><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub2">Resursi<i></i></button><div class="wa-msub" id="wa-msub2"><a href="prirucnik">Priručnik</a><a href="prirucnik#poklon">Poklon vodič</a><a href="robots-txt-generator">Robots.txt generator</a><a href="schema-generator">Schema generator</a><a href="llms-txt-generator">llms.txt generator</a><a href="serp-preview">Pregled Google rezultata</a></div><a href="o-nama">O nama</a><a href="kontakt" class="wa-mcta">Zatraži analizu</a></div>
 </header>
 
 <main>
@@ -855,37 +905,84 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
 </section>
 
 
-<section id="usluge" class="sec sec--soft">
+<section id="usluge" class="sec sec--soft" aria-labelledby="usluge-h">
   <div class="wrap stack">
     <div class="head">
-      <h2 class="h2">Četiri načina da vas kupci pronađu</h2>
+      <h2 class="h2" id="usluge-h">Četiri načina da vas kupci pronađu</h2>
       <p class="lead">Od izrade sajta do vidljivosti u AI pretrazi. Izaberite gde vam treba pomoć.</p>
     </div>
-    <div class="svc">
-      <article class="svc__i">
-        <h3 class="h3 h3--lg">SEO konsalting</h3>
-        <p class="txt">Analiza, jasan plan i optimizacija postojećeg sajta, uz direktan rad sa SEO stručnjakom.</p>
-        <ul class="ticks"><li>SEO audit i plan prioriteta</li><li>Tehnički i on-page SEO</li><li>Izmene koje sprovodimo mi</li></ul>
-        <div class="row"><a href="kontakt" class="btn">Zatraži analizu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="seo-konsalting" class="btn btn--line">Saznajte više</a></div>
-      </article>
-      <article class="svc__i">
-        <h3 class="h3 h3--lg">E-commerce SEO</h3>
-        <p class="txt">Više porudžbina iz Google pretrage za Shopify, WooCommerce i WordPress prodavnice.</p>
-        <ul class="ticks"><li>Kategorije i stranice proizvoda</li><li>Transakcione ključne reči</li><li>Schema i Google Merchant Center</li></ul>
-        <div class="row"><a href="kontakt" class="btn">Zatraži analizu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="ecommerce-seo" class="btn btn--line">Saznajte više</a></div>
-      </article>
-      <article class="svc__i">
-        <h3 class="h3 h3--lg">GEO optimizacija</h3>
-        <p class="txt">Da vas ChatGPT, Gemini i Google AI Overviews preporučuju i navode kao izvor.</p>
-        <ul class="ticks"><li>GEO i AEO optimizacija tekstova</li><li>Schema i entitet brenda</li><li>Praćenje AI vidljivosti</li></ul>
-        <div class="row"><a href="kontakt" class="btn">Zatraži analizu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="geo-optimizacija" class="btn btn--line">Saznajte više</a></div>
-      </article>
-      <article class="svc__i">
-        <h3 class="h3 h3--lg">Izrada sajtova</h3>
-        <p class="txt">Sajt za lokalni biznis, online prodavnicu ili portfolio, sa SEO osnovom od prvog dana.</p>
-        <ul class="ticks"><li>Dizajn po meri i mobilna verzija</li><li>Osnovni SEO paket</li><li>Blog, kategorije i više jezika</li></ul>
-        <div class="row"><a href="kontakt" class="btn">Zatraži ponudu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="izrada-sajtova" class="btn btn--line">Saznajte više</a></div>
-      </article>
+    <div class="svcs">
+      <div class="svcs__list">
+        <article class="svc" data-k="seo" data-on>
+          <img class="svc__img" src="assets/img/3d/usluga-seo.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div class="svc__main">
+            <h3 class="svc__t">SEO konsultacija</h3>
+            <p class="txt">Analiza, jasan plan i optimizacija postojećeg sajta, uz direktan rad sa SEO stručnjakom.</p>
+            <a href="seo-konsalting" class="more">Saznajte više<span class="sr"> o usluzi SEO konsultacija</span> <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <ul class="ticks svc__items"><li>SEO audit i plan prioriteta</li><li>Tehnički i on-page SEO</li><li>Izmene koje sprovodim ja</li></ul>
+        </article>
+        <article class="svc" data-k="ecommerce">
+          <img class="svc__img" src="assets/img/3d/usluga-ecommerce.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div class="svc__main">
+            <h3 class="svc__t">E-commerce SEO</h3>
+            <p class="txt">Više porudžbina iz Google pretrage za Shopify, WooCommerce i WordPress prodavnice.</p>
+            <a href="ecommerce-seo" class="more">Saznajte više<span class="sr"> o usluzi E-commerce SEO</span> <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <ul class="ticks svc__items"><li>Kategorije i stranice proizvoda</li><li>Transakcione ključne reči</li><li>Schema i Google Merchant Center</li></ul>
+        </article>
+        <article class="svc" data-k="geo">
+          <img class="svc__img" src="assets/img/3d/usluga-geo.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div class="svc__main">
+            <h3 class="svc__t">GEO optimizacija</h3>
+            <p class="txt">Da vas ChatGPT, Gemini i Google AI Overviews preporučuju i navode kao izvor.</p>
+            <a href="geo-optimizacija" class="more">Saznajte više<span class="sr"> o usluzi GEO optimizacija</span> <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <ul class="ticks svc__items"><li>GEO i AEO optimizacija tekstova</li><li>Schema i entitet brenda</li><li>Praćenje AI vidljivosti</li></ul>
+        </article>
+        <article class="svc" data-k="izrada">
+          <img class="svc__img" src="assets/img/3d/usluga-izrada.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <div class="svc__main">
+            <h3 class="svc__t">Izrada sajtova</h3>
+            <p class="txt">Sajt za lokalni biznis, online prodavnicu ili portfolio, sa SEO osnovom od prvog dana.</p>
+            <a href="izrada-sajtova" class="more">Saznajte više<span class="sr"> o usluzi Izrada sajtova</span> <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <ul class="ticks svc__items"><li>Dizajn po meri i mobilna verzija</li><li>Osnovni SEO paket</li><li>Blog, kategorije i više jezika</li></ul>
+        </article>
+      </div>
+      <div class="svcs__aside">
+        <div class="svcs__3d" data-3d="usluge" data-active="seo">
+          <img src="assets/img/3d/usluga-seo.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="seo">
+          <img src="assets/img/3d/usluga-ecommerce.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="ecommerce">
+          <img src="assets/img/3d/usluga-geo.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="geo">
+          <img src="assets/img/3d/usluga-izrada.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="izrada">
+        </div>
+      </div>
+    </div>
+    <div class="quiz" role="group" aria-labelledby="quiz-h">
+      <h3 class="h3 h3--lg" id="quiz-h">Šta vam treba?</h3>
+      <div class="quiz__qs">
+        <fieldset class="quiz__q">
+          <legend>Imate li sajt?</legend>
+          <div class="quiz__opts"><label><input type="radio" name="q-sajt" value="da"><span>Imam</span></label><label><input type="radio" name="q-sajt" value="ne"><span>Nemam</span></label></div>
+        </fieldset>
+        <fieldset class="quiz__q">
+          <legend>Prodajete li online?</legend>
+          <div class="quiz__opts"><label><input type="radio" name="q-online" value="da"><span>Da</span></label><label><input type="radio" name="q-online" value="ne"><span>Ne</span></label></div>
+        </fieldset>
+        <fieldset class="quiz__q">
+          <legend>Cilj je više poziva ili više prodaje?</legend>
+          <div class="quiz__opts"><label><input type="radio" name="q-cilj" value="pozivi"><span>Više poziva</span></label><label><input type="radio" name="q-cilj" value="prodaja"><span>Više prodaje</span></label></div>
+        </fieldset>
+      </div>
+      <div class="quiz__out" role="status">
+        <p class="quiz__r quiz__r--none">Odgovorite na pitanja i dobićete preporuku jedne usluge.</p>
+        <p class="quiz__r" data-r="izrada"><b>Preporuka: Izrada sajtova.</b> Sajt sa SEO osnovom od prvog dana, a ako prodajete online, i sa korpom. <a href="izrada-sajtova" class="more">Izrada sajtova <span class="ms" aria-hidden="true">arrow_forward</span></a></p>
+        <p class="quiz__r" data-r="ecommerce"><b>Preporuka: E-commerce SEO.</b> Više porudžbina iz Google pretrage za vašu prodavnicu. <a href="ecommerce-seo" class="more">E-commerce SEO <span class="ms" aria-hidden="true">arrow_forward</span></a></p>
+        <p class="quiz__r" data-r="seo"><b>Preporuka: SEO konsultacija.</b> Plan i izmene na postojećem sajtu, da vas kupci nađu i pozovu. <a href="seo-konsalting" class="more">SEO konsultacija <span class="ms" aria-hidden="true">arrow_forward</span></a></p>
+        <p class="quiz__r" data-r="geo"><b>Preporuka: GEO optimizacija.</b> Da vas AI alati preporuče kada kupci pitaju gde da kupe. <a href="geo-optimizacija" class="more">GEO optimizacija <span class="ms" aria-hidden="true">arrow_forward</span></a></p>
+      </div>
+      <p class="meta">Odgovori se nigde ne šalju i ne čuvaju.</p>
     </div>
   </div>
 </section>
@@ -1002,7 +1099,7 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
           <h3 class="h3 h3--lg who__h">Ordinacije i klinike</h3>
           <p class="txt">Pacijenti biraju po lokaciji, stručnosti i tome koliko lako mogu da zakažu.</p>
           <ul class="ticks"><li>Jasni dokazi stručnosti, koje Google traži kod zdravstvenih tema</li><li>Posebna stranica za svaku uslugu</li><li>Biografija za svakog lekara</li></ul>
-          <a href="seo-konsalting" class="more">SEO konsalting <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          <a href="seo-konsalting" class="more">SEO konsultacija <span class="ms" aria-hidden="true">arrow_forward</span></a>
         </div>
         <figure class="who__fig">
           <div class="who__view" data-nosnippet>
@@ -1038,7 +1135,7 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
           <h3 class="h3 h3--lg who__h">Nekretnine</h3>
           <p class="txt">Sajtovi sa oglasima imaju hiljade stranica koje se stalno menjaju.</p>
           <ul class="ticks"><li>Novi oglasi brzo stižu na Google</li><li>Istekli oglasi i duplikati ne troše pažnju Google-a na stranice koje više ne postoje</li></ul>
-          <a href="seo-konsalting" class="more">SEO konsalting <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          <a href="seo-konsalting" class="more">SEO konsultacija <span class="ms" aria-hidden="true">arrow_forward</span></a>
         </div>
         <figure class="who__fig">
           <div class="who__view" data-nosnippet>
@@ -1309,7 +1406,7 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
       </div>
       <div class="ftr__col">
         <div class="ftr__h">Usluge</div>
-        <a href="seo-konsalting">SEO konsalting</a><a href="ecommerce-seo">E-commerce SEO</a><a href="geo-optimizacija">GEO optimizacija</a><a href="izrada-sajtova">Izrada sajtova</a>
+        <a href="seo-konsalting">SEO konsultacija</a><a href="ecommerce-seo">E-commerce SEO</a><a href="geo-optimizacija">GEO optimizacija</a><a href="izrada-sajtova">Izrada sajtova</a>
       </div>
       <div class="ftr__col">
         <div class="ftr__h">SEO alati</div>
