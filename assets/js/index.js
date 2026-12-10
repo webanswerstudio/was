@@ -176,6 +176,16 @@
     });
   }
 
-  function boot() { init3D(); initCompare(); initWorks(); initTabs(); initFaq(); }
+  /* ---------- Polje za proveru sajta u heru ----------
+     Dok posetilac kuca adresu, 3D scena može da je prati. */
+  function initDomain() {
+    var input = document.querySelector('#seo-provera [data-wa-url]');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      window.dispatchEvent(new CustomEvent('wa:domain', { detail: input.value }));
+    });
+  }
+
+  function boot() { init3D(); initDomain(); initCompare(); initWorks(); initTabs(); initFaq(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
