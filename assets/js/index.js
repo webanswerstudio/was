@@ -46,6 +46,75 @@
     });
   }
 
-  function boot() { init3D(); initWorks(); }
+  /* ---------- Česta pitanja kao čet ----------
+     Bez JS ovo je obična lista <details name="faq">. JS dodaje:
+     balon „Vuk kuca…“ pre odgovora, povezana pitanja iz data-related i skok do njih. */
+  function initFaq() {
+    var chat = document.querySelector('[data-chat]');
+    if (!chat) return;
+    var lastInput = 0;
+    ['pointerdown', 'keydown'].forEach(function (t) {
+      document.addEventListener(t, function () { lastInput = Date.now(); }, true);
+    });
+
+    chat.querySelectorAll('details').forEach(function (d) {
+      var b = d.querySelector('.faq__b');
+      if (!b) return;
+
+      var typing = document.createElement('div');
+      typing.className = 'faq__typing';
+      typing.setAttribute('aria-hidden', 'true');
+      typing.innerHTML = '<span class="faq__dots"><i></i><i></i><i></i></span><small>Vuk kuca…</small>';
+      b.appendChild(typing);
+
+      var ids = (d.getAttribute('data-related') || '').split(/\s+/).filter(Boolean);
+      if (ids.length) {
+        var rel = document.createElement('div');
+        rel.className = 'faq__rel';
+        var label = document.createElement('span');
+        label.textContent = 'Povezana pitanja:';
+        rel.appendChild(label);
+        ids.forEach(function (id) {
+          var t = document.getElementById(id), q = t && t.querySelector('.faq__t');
+          if (!q) return;
+          var a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = q.textContent.trim();
+          rel.appendChild(a);
+        });
+        b.parentNode.appendChild(rel);
+      }
+
+      var timer;
+      d.addEventListener('toggle', function () {
+        clearTimeout(timer);
+        d.removeAttribute('data-typing');
+        d.removeAttribute('data-said');
+        // Samo kad pitanje otvori posetilac, ne pri učitavanju strane.
+        if (!d.open || reduceMotion.matches || Date.now() - lastInput > 1500) return;
+        d.setAttribute('data-typing', '');
+        timer = setTimeout(function () {
+          d.removeAttribute('data-typing');
+          d.setAttribute('data-said', '');
+        }, 600 + Math.round(Math.random() * 300));
+      });
+    });
+
+    chat.addEventListener('click', function (e) {
+      var a = e.target.closest('.faq__rel a');
+      if (!a) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      t.open = true;
+      t.querySelector('summary').focus({ preventScroll: true });
+      var go = function () { t.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' }); };
+      go();
+      // Prethodni odgovor se skuplja 300 ms, pa se položaj ispravi kad se skupi.
+      setTimeout(go, 340);
+    });
+  }
+
+  function boot() { init3D(); initWorks(); initFaq(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

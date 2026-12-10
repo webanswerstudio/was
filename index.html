@@ -211,16 +211,54 @@ a:hover{color:var(--ink)}
 .tools__list a:hover{color:var(--teal)}
 .tools__list .ms{color:var(--teal)}
 
-/* ===== Česta pitanja ===== */
-.faq-w{max-width:860px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:40px}
-.faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;cursor:pointer;font:600 18px/1.4 var(--f-h);color:var(--ink)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{color:var(--teal)}
-.faq summary .ms{font-size:24px;transition:transform .2s}
-.faq details[open] summary .ms{transform:rotate(45deg)}
-.faq details p{padding:0 56px 24px 4px;font-size:16px;line-height:1.7;color:var(--ink-3);text-wrap:pretty}
+/* ===== Česta pitanja kao čet ===== */
+.faq-w{max-width:860px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:32px}
+.chat{display:flex;flex-direction:column;gap:14px;interpolate-size:allow-keywords}
+.chat__bar{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.chat__bar b{display:block;font:600 16px/1.3 var(--f-h)}
+.chat__bar span{display:block;font-size:14px;color:var(--mute)}
+.chat__av{flex:none;display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--line-2)}
+.chat details{scroll-margin-top:110px}
+.chat summary{list-style:none;display:flex;justify-content:flex-end;padding-left:12%;cursor:pointer}
+.chat summary::-webkit-details-marker{display:none}
+.chat summary:focus-visible{outline:none}
+.faq__q{display:inline-flex;align-items:center;gap:12px;max-width:36rem;padding:12px 14px 12px 18px;border-radius:20px 20px 6px 20px;background:#edf1f0;color:var(--ink);font:500 16px/1.45 var(--f-b);transition:background-color .2s,color .2s}
+.chat summary:hover .faq__q{background:#e1e8e6}
+.chat summary:focus-visible .faq__q{outline:3px solid var(--teal);outline-offset:3px}
+.chat details[open]>summary .faq__q{background:var(--teal);color:#fff}
+.faq__q .ms{font-size:20px}
+.chat .i-rem,.chat details[open]>summary .i-add{display:none}
+.chat details[open]>summary .i-rem{display:inline-block}
+.faq__ask>summary .faq__q{background:#fff;color:var(--teal-dk);box-shadow:inset 0 0 0 1.5px var(--teal);font-weight:600}
+.faq__ask>summary:hover .faq__q{background:var(--mint)}
+.chat details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size .3s ease,opacity .3s ease,content-visibility .3s allow-discrete}
+.chat details[open]::details-content{block-size:auto;opacity:1}
+.faq__a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;padding:10px 4px 8px 3px}
+.faq__a>.chat__av{width:32px;height:32px;margin-top:2px}
+.faq__b{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.faq__b>p{max-width:36rem;padding:12px 16px;border-radius:6px 20px 20px 20px;background:#f2f5f4;color:var(--ink-2);font-size:16px;line-height:1.6;text-wrap:pretty}
+.faq__b>p+p{border-radius:20px}
+.faq__b .u{color:var(--teal-dk)}
+.faq__ch{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.faq__ch .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.faq__typing{position:absolute;left:0;top:0;display:none;align-items:center;gap:10px}
+.faq__dots{display:inline-flex;gap:5px;padding:16px;border-radius:6px 20px 20px 20px;background:#f2f5f4}
+.faq__dots i{width:7px;height:7px;border-radius:50%;background:#6f7a79;animation:faq-dot 1s ease-in-out infinite}
+.faq__dots i:nth-child(2){animation-delay:.15s}
+.faq__dots i:nth-child(3){animation-delay:.3s}
+.faq__typing small{font-size:13px;color:var(--mute)}
+.chat details[data-typing] .faq__typing{display:flex}
+.chat details[data-typing] .faq__b>p,.chat details[data-typing] .faq__ch,.chat details[data-typing] .faq__rel{visibility:hidden}
+.chat details[data-said] .faq__b>p,.chat details[data-said] .faq__ch,.chat details[data-said] .faq__rel{animation:faq-in .3s ease-out both}
+.chat details[data-said] .faq__b>p+p,.chat details[data-said] .faq__ch{animation-delay:.12s}
+.chat details[data-said] .faq__rel{animation-delay:.24s}
+@keyframes faq-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+@keyframes faq-in{from{opacity:0;transform:translateY(6px)}}
+.faq__rel{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-top:4px;font-size:14px;line-height:1.5}
+.faq__rel span{color:var(--mute)}
+.faq__rel a{color:var(--teal-dk);text-decoration:underline;text-underline-offset:3px}
+.faq__rel a:hover{color:var(--ink)}
+@media (max-width:600px){.chat summary{padding-left:8%}.faq__q{font-size:15px}.faq__b>p{font-size:15px}}
 
 /* ===== Footer ===== */
 .ftr{padding:80px 0 32px;border-top:1px solid var(--line-2)}
@@ -381,7 +419,7 @@ a:hover{color:var(--ink)}
      "name": "Koja je razlika između SEO i GEO optimizacije?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "SEO je optimizacija za klasične Google rezultate, da bi sajt bio što više u listi linkova. GEO je optimizacija za AI odgovore, da bi vas ChatGPT, Gemini i Google AI Overviews naveli kao izvor ili preporuku. GEO ne zamenjuje SEO: AI alati se u velikoj meri oslanjaju na iste izvore koje rangira pretraživač, pa je dobra SEO osnova uslov za oba."
+      "text": "SEO je optimizacija za klasične Google rezultate. Cilj je da sajt bude što više u listi linkova. GEO je optimizacija za AI odgovore. Cilj je da vas ChatGPT, Gemini i Google AI Overviews navedu kao izvor ili preporuku. GEO ne zamenjuje SEO. AI alati se u velikoj meri oslanjaju na iste izvore koje rangira pretraživač. Zato je dobra SEO osnova uslov za oba."
      }
     },
     {
@@ -389,7 +427,7 @@ a:hover{color:var(--ink)}
      "name": "Da li mi treba novi sajt ili može da se sredi postojeći?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "U većini slučajeva postojeći sajt može da se optimizuje. Novi sajt predlažemo samo kada trenutni zaista ograničava rast. Tada prelazak radimo uz proveru svih preusmerenja i ključnih elemenata pre i posle puštanja, da se ne izgube postojeće pozicije."
+      "text": "U većini slučajeva postojeći sajt može da se optimizuje. Novi sajt predlažem samo kada trenutni zaista ograničava rast. Tada prelazak radim uz proveru svih preusmerenja i ključnih elemenata, pre i posle puštanja. Tako se postojeće pozicije ne gube."
      }
     },
     {
@@ -397,7 +435,7 @@ a:hover{color:var(--ink)}
      "name": "Za koliko vremena se vide rezultati?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke se obično brže odraze, a sadržaj i autoritet rastu postepeno. Poziciju na Google-u niko ne može pošteno da garantuje, pa je ne obećavamo ni mi."
+      "text": "Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke se obično brže odraze. Sadržaj i autoritet rastu postepeno. Poziciju na Google-u niko ne može pošteno da garantuje. Zato je ne obećavam ni ja."
      }
     },
     {
@@ -405,7 +443,7 @@ a:hover{color:var(--ink)}
      "name": "Koliko košta izrada ili optimizacija sajta?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Cena zavisi od vrste sajta, broja stranica i obima posla. Posle kratkog razgovora i pregleda sajta šaljemo jasnu ponudu, bez skrivenih troškova."
+      "text": "Cena zavisi od vrste sajta, broja stranica i obima posla. Posle kratkog razgovora i pregleda sajta šaljem jasnu ponudu, bez skrivenih troškova."
      }
     },
     {
@@ -413,7 +451,7 @@ a:hover{color:var(--ink)}
      "name": "Da li radite sajtove na više jezika?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Da, i to je oblast u kojoj imamo najviše iskustva, sa sajtova na više od deset jezika. Podešavamo ih tako da Google svakom tržištu prikaže pravu verziju i da se jezičke verzije ne takmiče međusobno."
+      "text": "Da. To je oblast u kojoj imam najviše iskustva, sa sajtova na više od deset jezika. Podešavam ih tako da Google svakom tržištu prikaže pravu verziju. Tako se jezičke verzije ne takmiče međusobno."
      }
     },
     {
@@ -421,7 +459,7 @@ a:hover{color:var(--ink)}
      "name": "Da li koristite AI za analizu i pisanje sadržaja?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Da, kao alat. AI nam pomaže da brže obradimo velike izveštaje i pripremimo sadržaj, ali svaku preporuku i svaki tekst proveravamo ručno pre nego što stignu na vaš sajt."
+      "text": "Da, kao alat. AI mi pomaže da brže obradim velike izveštaje i pripremim sadržaj. Svaku preporuku i svaki tekst proveravam ručno, pre nego što stignu na vaš sajt."
      }
     },
     {
@@ -429,7 +467,7 @@ a:hover{color:var(--ink)}
      "name": "Da li radite i održavanje sajta?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Da. Posle lansiranja možemo redovno da održavamo sajt i da nastavimo rast kroz SEO i GEO paket. Ako želite da sajtom upravljate sami, dobijate video uputstvo i pisani vodič napravljene za vaš sajt."
+      "text": "Da. Posle lansiranja mogu redovno da održavam sajt. Rast mogu da nastavim kroz SEO i GEO paket. Ako želite da sajtom upravljate sami, dobijate video uputstvo i pisani vodič, napravljene za vaš sajt."
      }
     },
     {
@@ -437,7 +475,7 @@ a:hover{color:var(--ink)}
      "name": "Da li radite sa firmama van Beograda?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Da. Radimo sa firmama iz cele Srbije i regiona, a sve se završava online: razgovor, analiza, izmene i izveštaji. Sa klijentima iz inostranstva radimo na engleskom."
+      "text": "Da. Radim sa firmama iz cele Srbije i regiona. Sve se završava online: razgovor, analiza, izmene i izveštaji. Sa klijentima iz inostranstva radim na engleskom."
      }
     }
    ]
@@ -859,41 +897,106 @@ a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="pitanja" class="sec">
+<section id="pitanja" class="sec" aria-labelledby="pitanja-h">
   <div class="faq-w">
-    <h2 class="h2">Česta pitanja o izradi i optimizaciji sajtova</h2>
-    <div class="faq">
-      <details open>
-        <summary>Koja je razlika između SEO i GEO optimizacije?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>SEO je optimizacija za klasične Google rezultate, da bi sajt bio što više u listi linkova. GEO je optimizacija za AI odgovore, da bi vas ChatGPT, Gemini i Google AI Overviews naveli kao izvor ili preporuku. GEO ne zamenjuje SEO: AI alati se u velikoj meri oslanjaju na iste izvore koje rangira pretraživač, pa je dobra SEO osnova uslov za oba.</p>
+    <h2 class="h2" id="pitanja-h">Česta pitanja o izradi i optimizaciji sajtova</h2>
+    <div class="chat" data-chat>
+      <div class="chat__bar">
+        <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+        <div><b>Vuk Stojković</b><span>Odgovara u roku od 24 sata</span></div>
+      </div>
+      <details name="faq" id="faq-seo-geo" data-related="faq-rezultati faq-ai faq-cena" open>
+        <summary><span class="faq__q"><span class="faq__t">Koja je razlika između SEO i GEO optimizacije?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>SEO je optimizacija za klasične Google rezultate. Cilj je da sajt bude što više u listi linkova. GEO je optimizacija za AI odgovore. Cilj je da vas ChatGPT, Gemini i Google AI Overviews navedu kao izvor ili preporuku.</p>
+            <p>GEO ne zamenjuje SEO. AI alati se u velikoj meri oslanjaju na iste izvore koje rangira pretraživač. Zato je dobra SEO osnova uslov za oba.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Da li mi treba novi sajt ili može da se sredi postojeći?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>U većini slučajeva postojeći sajt može da se optimizuje. <a href="izrada-sajtova" class="u">Novi sajt</a> predlažemo samo kada trenutni zaista ograničava rast. Tada prelazak radimo uz proveru svih preusmerenja i ključnih elemenata pre i posle puštanja, da se ne izgube postojeće pozicije.</p>
+      <details name="faq" id="faq-novi-sajt" data-related="faq-cena faq-odrzavanje faq-rezultati">
+        <summary><span class="faq__q"><span class="faq__t">Da li mi treba novi sajt ili može da se sredi postojeći?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>U većini slučajeva postojeći sajt može da se optimizuje. <a href="izrada-sajtova" class="u">Novi sajt</a> predlažem samo kada trenutni zaista ograničava rast.</p>
+            <p>Tada prelazak radim uz proveru svih preusmerenja i ključnih elemenata, pre i posle puštanja. Tako se postojeće pozicije ne gube.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Za koliko vremena se vide rezultati?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke se obično brže odraze, a sadržaj i autoritet rastu postepeno. Poziciju na Google-u niko ne može pošteno da garantuje, pa je ne obećavamo ni mi.</p>
+      <details name="faq" id="faq-rezultati" data-related="faq-seo-geo faq-cena">
+        <summary><span class="faq__q"><span class="faq__t">Za koliko vremena se vide rezultati?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke se obično brže odraze. Sadržaj i autoritet rastu postepeno.</p>
+            <p>Poziciju na Google-u niko ne može pošteno da garantuje. Zato je ne obećavam ni ja.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Koliko košta izrada ili optimizacija sajta?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Cena zavisi od vrste sajta, broja stranica i obima posla. Posle kratkog razgovora i pregleda sajta šaljemo jasnu ponudu, bez skrivenih troškova.</p>
+      <details name="faq" id="faq-cena" data-related="faq-novi-sajt faq-odrzavanje">
+        <summary><span class="faq__q"><span class="faq__t">Koliko košta izrada ili optimizacija sajta?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Cena zavisi od vrste sajta, broja stranica i obima posla. Posle kratkog razgovora i pregleda sajta šaljem jasnu ponudu, bez skrivenih troškova.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Da li radite sajtove na više jezika?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Da, i to je oblast u kojoj imamo najviše iskustva, sa sajtova na više od deset jezika. Podešavamo ih tako da Google svakom tržištu prikaže pravu verziju i da se jezičke verzije ne takmiče međusobno.</p>
+      <details name="faq" id="faq-jezici" data-related="faq-van-beograda faq-seo-geo">
+        <summary><span class="faq__q"><span class="faq__t">Da li radite sajtove na više jezika?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Da. To je oblast u kojoj imam najviše iskustva, sa sajtova na više od deset jezika.</p>
+            <p>Podešavam ih tako da Google svakom tržištu prikaže pravu verziju. Tako se jezičke verzije ne takmiče međusobno.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Da li koristite AI za analizu i pisanje sadržaja?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Da, kao alat. AI nam pomaže da brže obradimo velike izveštaje i pripremimo sadržaj, ali svaku preporuku i svaki tekst proveravamo ručno pre nego što stignu na vaš sajt.</p>
+      <details name="faq" id="faq-ai" data-related="faq-seo-geo faq-rezultati">
+        <summary><span class="faq__q"><span class="faq__t">Da li koristite AI za analizu i pisanje sadržaja?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Da, kao alat. AI mi pomaže da brže obradim velike izveštaje i pripremim sadržaj.</p>
+            <p>Svaku preporuku i svaki tekst proveravam ručno, pre nego što stignu na vaš sajt.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Da li radite i održavanje sajta?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Da. Posle lansiranja možemo redovno da održavamo sajt i da nastavimo rast kroz SEO i GEO paket. Ako želite da sajtom upravljate sami, dobijate video uputstvo i pisani vodič napravljene za vaš sajt.</p>
+      <details name="faq" id="faq-odrzavanje" data-related="faq-cena faq-novi-sajt">
+        <summary><span class="faq__q"><span class="faq__t">Da li radite i održavanje sajta?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Da. Posle lansiranja mogu redovno da održavam sajt. Rast mogu da nastavim kroz SEO i GEO paket.</p>
+            <p>Ako želite da sajtom upravljate sami, dobijate video uputstvo i pisani vodič, napravljene za vaš sajt.</p>
+          </div>
+        </div>
       </details>
-      <details>
-        <summary>Da li radite sa firmama van Beograda?<span class="ms" aria-hidden="true">add</span></summary>
-        <p>Da. Radimo sa firmama iz cele Srbije i regiona, a sve se završava online: razgovor, analiza, izmene i izveštaji. Sa klijentima iz inostranstva radimo na engleskom.</p>
+      <details name="faq" id="faq-van-beograda" data-related="faq-jezici faq-cena">
+        <summary><span class="faq__q"><span class="faq__t">Da li radite sa firmama van Beograda?</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Da. Radim sa firmama iz cele Srbije i regiona. Sve se završava online: razgovor, analiza, izmene i izveštaji.</p>
+            <p>Sa klijentima iz inostranstva radim na engleskom.</p>
+          </div>
+        </div>
+      </details>
+      <details class="faq__ask">
+        <summary><span class="faq__q"><span class="faq__t">Pitaj nešto drugo</span><span class="ms i-add" aria-hidden="true">add</span><span class="ms i-rem" aria-hidden="true">remove</span></span></summary>
+        <div class="faq__a">
+          <img class="chat__av" src="assets/img/vuk-stojkovic.webp" alt="" width="32" height="32" loading="lazy" decoding="async">
+          <div class="faq__b" aria-live="polite">
+            <p>Pišite mi gde vam je zgodnije. Odgovaram u roku od 24 sata.</p>
+            <div class="faq__ch">
+              <a class="btn btn--line" href="https://wa.me/381642906197?text=Zdravo%2C%20imam%20pitanje%20o%20sajtu" target="_blank" rel="noopener">WhatsApp<span class="sr">, otvara se u novom jezičku</span></a>
+              <a class="btn btn--line" href="viber://chat?number=%2B381642906197">Viber</a>
+              <a class="btn btn--line" href="mailto:webanswerstudio@gmail.com">Mejl</a>
+            </div>
+          </div>
+        </div>
       </details>
     </div>
   </div>
