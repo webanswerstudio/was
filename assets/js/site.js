@@ -167,7 +167,10 @@
       var m = location.hash.match(/^#kategorija-([a-z0-9-]+)$/), cat = m && m[1], shown = 0, label = '';
       posts.forEach(function (p) {
         var on = !cat || p.getAttribute('data-cat') === cat;
-        p.style.display = on ? '' : 'none';
+        // Pamti prvobitni display (kartice imaju inline display:flex), da se bez filtera ništa ne menja.
+        if (p.getAttribute('data-d') === null) p.setAttribute('data-d', p.style.display || '');
+        var want = on ? p.getAttribute('data-d') : 'none';
+        if (p.style.display !== want) p.style.display = want;
         if (on) { shown++; if (!label && cat) label = (p.querySelector('div') || p).textContent.trim(); }
       });
       if (cat && shown) {
