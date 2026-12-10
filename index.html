@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Web Answer Studio: SEO, AI pretraga i izrada sajtova</title>
 <meta name="description" content="Izrada i optimizacija web sajtova za firme iz Srbije i regiona: brzi sajtovi vidljivi na Google-u i u AI pretrazi. Zatražite analizu.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -252,9 +253,62 @@ a:hover{color:var(--ink)}
 @media (max-width:900px){.cmp-after{grid-template-columns:minmax(0,1fr)}.gain{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Kome pomažemo ===== */
-.inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
-.ind{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--line-3)}
-.ind .txt{font-size:15px}
+.who{display:flex;flex-direction:column;gap:32px}
+.who__tabs{display:flex;gap:4px 28px;border-bottom:1px solid var(--line-3)}
+html:not(.js) .who__tabs{display:none}
+.who__tab{flex:none;position:relative;min-height:48px;padding:10px 2px 12px;border:0;background:none;color:var(--ink-3);font:500 16px/1.3 var(--f-b);cursor:pointer;transition:color .2s}
+.who__tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:transparent;transition:background-color .2s}
+.who__tab:hover{color:var(--ink)}
+.who__tab[aria-selected="true"]{color:var(--ink);font-weight:600}
+.who__tab[aria-selected="true"]::after{background:var(--teal)}
+.who__tab:focus-visible{outline-offset:-3px;border-radius:6px}
+.who__panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+.who__panel[hidden]{display:none}
+.js .who:not([data-ready]) .who__panel{display:none}
+.js .who:not([data-ready]) .who__tabs+.who__panel{display:grid}
+html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(--line-3)}
+.js .who__h{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.who__txt{display:flex;flex-direction:column;gap:18px;padding-top:6px}
+.who__txt .txt{font-size:17px}
+.who__fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.who__view{padding:18px;border:1px solid var(--line-3);border-radius:18px;background:#fff}
+.who__view .s-bar{margin-bottom:16px}
+.lp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+.lp__map{position:relative;min-height:190px;border-radius:12px;background:linear-gradient(transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(90deg,transparent 36%,#fff 36%,#fff 41%,transparent 41%),linear-gradient(125deg,transparent 64%,#fff 64%,#fff 67%,transparent 67%),linear-gradient(35deg,transparent 18%,#cfe3ef 18%,#cfe3ef 27%,transparent 27%),#e7eee9}
+.lp__map i{position:absolute;display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;background:var(--teal-2);color:#fff;font:700 12px/1 var(--f-b);font-style:normal;box-shadow:0 4px 10px -4px rgba(12,15,15,.5)}
+.lp__map i:nth-child(1){left:30%;top:38%;background:var(--ink)}
+.lp__map i:nth-child(2){left:66%;top:26%}
+.lp__map i:nth-child(3){left:74%;top:70%}
+.lp__list{display:flex;flex-direction:column;gap:6px;counter-reset:lp}
+.lp__list li{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.4;color:var(--ink-3)}
+.lp__list b{font-size:15px;font-weight:600;color:#1a0dab}
+.lp__list .lp__st{color:var(--mute)}
+.lp__list li.is-you{background:#e6f5f3}
+.lp__list li.is-you b{color:var(--teal-dk)}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pr li{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.4;color:var(--ink-3)}
+.pr li.is-you{border:2px solid var(--teal-2);background:#f3fbf9}
+.pr b{font-size:14px;font-weight:600;color:#1a0dab}
+.pr li.is-you b{color:var(--teal-dk)}
+.pr__s{color:var(--mute)}
+.pr__img{display:block;aspect-ratio:4/3;margin-bottom:6px;border-radius:8px;background:#eef1f0}
+.pr--tortilja .pr__img{background:radial-gradient(circle at 50% 54%,#ead3a0 0 30%,#f1e2bf 31% 36%,transparent 37%),#f7f1e4}
+.pr--tortilja li:nth-child(2) .pr__img{background:radial-gradient(circle at 50% 54%,#f0cf6a 0 30%,#f4dd94 31% 36%,transparent 37%),#f8f3e2}
+.pr--tortilja li:nth-child(3) .pr__img{background:radial-gradient(circle at 50% 54%,#c9a979 0 30%,#d8bf96 31% 36%,transparent 37%),#f4efe6}
+.pr--stan .pr__img{background:linear-gradient(transparent 58%,#d9e2de 58%),linear-gradient(90deg,transparent 20%,#cbd8e3 20% 44%,transparent 44% 56%,#cbd8e3 56% 80%,transparent 80%) 0 22%/100% 30% no-repeat,#eef2f1}
+@media (max-width:900px){
+  .who__panel{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .who__tabs{overflow-x:auto;margin:0 -24px;padding:0 24px;gap:4px 22px;scrollbar-width:none}
+  .who__tabs::-webkit-scrollbar{display:none}
+  .lp{grid-template-columns:minmax(0,1fr)}
+  .lp__map{min-height:130px}
+  .pr{grid-template-columns:minmax(0,1fr)}
+  .pr li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px}
+  .pr__img{grid-row:1 / span 3;margin:0;align-self:start}
+  .who__view{padding:14px}
+}
 
 /* ===== Proces ===== */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
@@ -863,54 +917,128 @@ a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="o-meni" class="sec">
-  <div class="wrap about">
-    <div class="about__fig">
-      <img src="assets/img/vuk-stojkovic.webp" alt="Vuk Stojković, osnivač Web Answer Studija i tehnički SEO stručnjak" width="400" height="500" decoding="async" loading="lazy">
-      <div><div class="about__name">Vuk Stojković</div><div class="about__role">Osnivač, tehnički SEO stručnjak</div></div>
-    </div>
-    <div class="about__txt">
-      <h2 class="h2">Temelj koji se ne vidi, a nosi sve ostalo</h2>
-      <p class="txt">Zdravo, ja sam Vuk Stojković, tehnički SEO stručnjak iz Beograda. Više od četiri godine radim za međunarodne kompanije Finixio, Clickout Media i Nexplay Media, na velikim sajtovima u crypto i iGaming industriji, gde je konkurencija na Google-u najjača.</p>
-      <p class="txt">Pre SEO-a sam četiri godine radio u knjižari, sa kupcima, porudžbinama i zalihama. Zato znam šta vlasniku firme treba: sajt koji donosi upite.</p>
-      <a href="o-nama" class="more">Više o meni <span class="ms" aria-hidden="true">arrow_forward</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
+<section id="kome-pomazemo" class="sec sec--soft" aria-labelledby="kome-h">
   <div class="wrap stack">
-    <h2 class="h2">Kome pomažemo</h2>
-    <div class="inds">
-      <div class="ind">
-        <h3 class="h3">Lokalni biznisi</h3>
-        <p class="txt">Kada neko traži uslugu u vašem gradu, često se odluči već na Google mapi ili u AI odgovoru, pre nego što otvori sajt. Zato su važni sređen Google profil i <a href="schema-generator" class="u">isti podaci o firmi svuda na internetu</a>.</p>
+    <div class="head">
+      <h2 class="h2" id="kome-h">Kome pomažemo</h2>
+      <p class="lead">Izaberite delatnost i pogledajte šta kupac vidi kada vas traži.</p>
+    </div>
+    <div class="who" data-tabs>
+      <div class="who__tabs" role="tablist" aria-label="Delatnosti">
+        <button type="button" class="who__tab" role="tab" id="tab-lokalni" aria-controls="panel-lokalni" aria-selected="true" tabindex="0">Lokalni biznisi</button>
+        <button type="button" class="who__tab" role="tab" id="tab-ordinacije" aria-controls="panel-ordinacije" aria-selected="false" tabindex="-1">Ordinacije i klinike</button>
+        <button type="button" class="who__tab" role="tab" id="tab-lepota" aria-controls="panel-lepota" aria-selected="false" tabindex="-1">Lepota i wellness</button>
+        <button type="button" class="who__tab" role="tab" id="tab-nekretnine" aria-controls="panel-nekretnine" aria-selected="false" tabindex="-1">Nekretnine</button>
+        <button type="button" class="who__tab" role="tab" id="tab-ecommerce" aria-controls="panel-ecommerce" aria-selected="false" tabindex="-1">E-commerce</button>
+        <button type="button" class="who__tab" role="tab" id="tab-ugostiteljstvo" aria-controls="panel-ugostiteljstvo" aria-selected="false" tabindex="-1">Ugostiteljstvo</button>
       </div>
-      <div class="ind">
-        <h3 class="h3">Ordinacije i klinike</h3>
-        <p class="txt">Pacijenti biraju po lokaciji, stručnosti i tome koliko lako mogu da zakažu. Kod zdravstvenih tema Google traži jasne dokaze stručnosti, pa svaka usluga treba svoju stranicu, a svaki lekar biografiju.</p>
+      <div class="who__panel" role="tabpanel" id="panel-lokalni" aria-labelledby="tab-lokalni">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">Lokalni biznisi</h3>
+          <p class="txt">Kada neko traži uslugu u vašem gradu, često se odluči već na Google mapi ili u AI odgovoru, pre nego što otvori sajt.</p>
+          <ul class="ticks"><li>Sređen Google profil</li><li><a href="schema-generator" class="u">Isti podaci o firmi svuda na internetu</a></li></ul>
+          <a href="#rad-nastiprevoz" class="more">Pogledajte rad: Autoprevoznik Nasti <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">prevoz paleta Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="lp">
+                <div class="lp__map" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+                <ol class="lp__list"><li class="is-you"><b>Vaš prevoz</b><span>Prevoz robe · Novi Beograd</span><span class="lp__st">Otvoreno do 19h · Pozovi</span></li><li><b>Kombi prevoz Beograd</b><span>Prevoz robe · Zemun</span><span class="lp__st">Otvoreno do 17h</span></li><li><b>Transport Plus</b><span>Selidbe i prevoz · Voždovac</span><span class="lp__st">Zatvoreno</span></li></ol>
+              </div>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
       </div>
-      <div class="ind">
-        <h3 class="h3">Lepota i wellness</h3>
-        <p class="txt">Klijenti traže konkretan tretman u svom delu grada. Posebna stranica za svaki tretman, fotografije radova i lako zakazivanje pretvaraju pretragu u termin.</p>
+      <div class="who__panel" role="tabpanel" id="panel-ordinacije" aria-labelledby="tab-ordinacije">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">Ordinacije i klinike</h3>
+          <p class="txt">Pacijenti biraju po lokaciji, stručnosti i tome koliko lako mogu da zakažu.</p>
+          <ul class="ticks"><li>Jasni dokazi stručnosti, koje Google traži kod zdravstvenih tema</li><li>Posebna stranica za svaku uslugu</li><li>Biografija za svakog lekara</li></ul>
+          <a href="seo-konsalting" class="more">SEO konsalting <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">stomatolog Novi Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="lp">
+                <div class="lp__map" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+                <ol class="lp__list"><li class="is-you"><b>Vaša ordinacija</b><span>Stomatolog · Blok 45</span><span class="lp__st">Otvoreno do 20h · Zakaži</span></li><li><b>Dental centar NBG</b><span>Stomatolog · Blok 21</span><span class="lp__st">Otvoreno do 18h</span></li><li><b>Osmeh dent</b><span>Stomatolog · Bežanijska kosa</span><span class="lp__st">Otvoreno do 16h</span></li></ol>
+              </div>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
       </div>
-      <div class="ind">
-        <h3 class="h3">Nekretnine</h3>
-        <p class="txt">Sajtovi sa oglasima imaju hiljade stranica koje se stalno menjaju. Novi oglasi treba brzo da se pojave na Google-u, a istekli oglasi i duplikati ne smeju da troše pažnju Google-a na stranice koje više ne postoje.</p>
+      <div class="who__panel" role="tabpanel" id="panel-lepota" aria-labelledby="tab-lepota">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">Lepota i wellness</h3>
+          <p class="txt">Klijenti traže konkretan tretman u svom delu grada.</p>
+          <ul class="ticks"><li>Posebna stranica za svaki tretman</li><li>Fotografije radova</li><li>Lako zakazivanje koje pretvara pretragu u termin</li></ul>
+          <a href="izrada-sajtova" class="more">Izrada sajtova <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">frizer Novi Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="lp">
+                <div class="lp__map" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+                <ol class="lp__list"><li class="is-you"><b>Vaš salon</b><span>Frizer · Blok 70</span><span class="lp__st">Otvoreno do 21h · Zakaži</span></li><li><b>Studio Lana</b><span>Frizer · Blok 30</span><span class="lp__st">Otvoreno do 20h</span></li><li><b>Salon Tara</b><span>Frizer i manikir · Fontana</span><span class="lp__st">Otvoreno do 19h</span></li></ol>
+              </div>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
       </div>
-      <div class="ind">
-        <h3 class="h3">E-commerce</h3>
-        <p class="txt"><a href="ecommerce-seo" class="u">Kategorije i proizvodi</a> treba da se pojave baš kada je kupac spreman da kupi, sa cenom i dostupnošću vidljivim već u rezultatima. Filteri i varijante proizvoda ne smeju da naprave hiljade stranica koje se međusobno takmiče.</p>
+      <div class="who__panel" role="tabpanel" id="panel-nekretnine" aria-labelledby="tab-nekretnine">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">Nekretnine</h3>
+          <p class="txt">Sajtovi sa oglasima imaju hiljade stranica koje se stalno menjaju.</p>
+          <ul class="ticks"><li>Novi oglasi brzo stižu na Google</li><li>Istekli oglasi i duplikati ne troše pažnju Google-a na stranice koje više ne postoje</li></ul>
+          <a href="seo-konsalting" class="more">SEO konsalting <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">izdavanje stana Vračar</span><span class="ms" aria-hidden="true">search</span></div>
+            <ul class="pr pr--stan"><li class="is-you"><span class="pr__img" aria-hidden="true"></span><b>Dvosoban stan, Vračar</b><span>54 m² · 650 € mesečno</span><span class="pr__s">Vaša agencija</span></li><li><span class="pr__img" aria-hidden="true"></span><b>Jednosoban stan, Crveni krst</b><span>38 m² · 480 € mesečno</span><span class="pr__s">Stan oglasi</span></li><li><span class="pr__img" aria-hidden="true"></span><b>Trosoban stan, Neimar</b><span>76 m² · 900 € mesečno</span><span class="pr__s">Grad nekretnine</span></li></ul>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
       </div>
-      <div class="ind">
-        <h3 class="h3">Ugostiteljstvo</h3>
-        <p class="txt">Na pitanje „gde da jedem u blizini” Google i AI odgovaraju za par sekundi. Tačno radno vreme, lokacija i meni napisan kao tekst na stranici, a ne samo kao slika, povećavaju šansu da budete u tom odgovoru.</p>
+      <div class="who__panel" role="tabpanel" id="panel-ecommerce" aria-labelledby="tab-ecommerce">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">E-commerce</h3>
+          <p class="txt"><a href="ecommerce-seo" class="u">Kategorije i proizvodi</a> treba da se pojave baš kada je kupac spreman da kupi.</p>
+          <ul class="ticks"><li>Cena i dostupnost vidljive već u rezultatima</li><li>Filteri i varijante proizvoda ne prave hiljade stranica koje se međusobno takmiče</li></ul>
+          <a href="#rad-nortenjo" class="more">Pogledajte rad: Norteño <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">tortilje Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <ul class="pr pr--tortilja"><li class="is-you"><span class="pr__img" aria-hidden="true"></span><b>Pšenične tortilje, 20 kom</b><span>1.200 RSD · Na stanju</span><span class="pr__s">Vaša prodavnica</span></li><li><span class="pr__img" aria-hidden="true"></span><b>Tortilje od kukuruza</b><span>950 RSD · Na stanju</span><span class="pr__s">Meksička radnja</span></li><li><span class="pr__img" aria-hidden="true"></span><b>Tortilje integralne</b><span>1.050 RSD · Nema na stanju</span><span class="pr__s">Market online</span></li></ul>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
+      </div>
+      <div class="who__panel" role="tabpanel" id="panel-ugostiteljstvo" aria-labelledby="tab-ugostiteljstvo">
+        <div class="who__txt">
+          <h3 class="h3 h3--lg who__h">Ugostiteljstvo</h3>
+          <p class="txt">Na pitanje „gde da jedem u blizini” Google i AI odgovaraju za par sekundi.</p>
+          <ul class="ticks"><li>Tačno radno vreme i lokacija</li><li>Meni napisan kao tekst na stranici, a ne samo kao slika</li><li>Veća šansa da budete u tom odgovoru</li></ul>
+          <a href="#rad-nortenjo" class="more">Pogledajte rad: Norteño <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <figure class="who__fig">
+          <div class="who__view" data-nosnippet>
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">restoran Dorćol</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="lp">
+                <div class="lp__map" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+                <ol class="lp__list"><li class="is-you"><b>Vaš restoran</b><span>Restoran · Dorćol</span><span class="lp__st">Otvoreno do 23h · Meni</span></li><li><b>Bistro Dunav</b><span>Restoran · Dorćol</span><span class="lp__st">Otvoreno do 22h</span></li><li><b>Kafana Stari grad</b><span>Kafana · Stari grad</span><span class="lp__st">Otvoreno do 24h</span></li></ol>
+              </div>
+          </div>
+          <figcaption class="cmp__note">Ilustracija</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 </section>
 
-<section id="kako-radimo" class="sec sec--soft">
+<section id="kako-radimo" class="sec">
   <div class="wrap stack">
     <div class="head">
       <h2 class="h2">Od prvog upita do sajta koji se vidi</h2>
@@ -940,6 +1068,22 @@ a:hover{color:var(--ink)}
     </ol>
   </div>
 </section>
+
+<section id="o-meni" class="sec sec--soft">
+  <div class="wrap about">
+    <div class="about__fig">
+      <img src="assets/img/vuk-stojkovic.webp" alt="Vuk Stojković, osnivač Web Answer Studija i tehnički SEO stručnjak" width="400" height="500" decoding="async" loading="lazy">
+      <div><div class="about__name">Vuk Stojković</div><div class="about__role">Osnivač, tehnički SEO stručnjak</div></div>
+    </div>
+    <div class="about__txt">
+      <h2 class="h2">Temelj koji se ne vidi, a nosi sve ostalo</h2>
+      <p class="txt">Zdravo, ja sam Vuk Stojković, tehnički SEO stručnjak iz Beograda. Više od četiri godine radim za međunarodne kompanije Finixio, Clickout Media i Nexplay Media, na velikim sajtovima u crypto i iGaming industriji, gde je konkurencija na Google-u najjača.</p>
+      <p class="txt">Pre SEO-a sam četiri godine radio u knjižari, sa kupcima, porudžbinama i zalihama. Zato znam šta vlasniku firme treba: sajt koji donosi upite.</p>
+      <a href="o-nama" class="more">Više o meni <span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </div>
+</section>
+
 
 <section id="seo-provera" class="wa-audit" data-wa-audit aria-labelledby="wa-audit-title">
   <div class="wa-audit__card">

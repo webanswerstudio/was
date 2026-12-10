@@ -138,6 +138,44 @@
     });
   }
 
-  function boot() { init3D(); initCompare(); initWorks(); initFaq(); }
+  /* ---------- Jezičci (role tablist / tab / tabpanel) ----------
+     Bez JS svi paneli su vidljivi jedan ispod drugog.
+     Strelice levo i desno, Home i End biraju jezičak. */
+  function initTabs() {
+    document.querySelectorAll('[data-tabs]').forEach(function (root) {
+      var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          if (panels[j]) panels[j].hidden = !on;
+        });
+        if (focus) {
+          tabs[i].focus();
+          tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var n = tabs.length, j = null;
+          if (e.key === 'ArrowRight') j = (i + 1) % n;
+          else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+          else if (e.key === 'Home') j = 0;
+          else if (e.key === 'End') j = n - 1;
+          if (j === null) return;
+          e.preventDefault();
+          select(j, true);
+        });
+      });
+      var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      select(start < 0 ? 0 : start, false);
+      root.setAttribute('data-ready', '');
+    });
+  }
+
+  function boot() { init3D(); initCompare(); initWorks(); initTabs(); initFaq(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
