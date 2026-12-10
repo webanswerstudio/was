@@ -110,6 +110,85 @@
     requestAnimationFrame(frame);
   }
 
-  function boot() { initMenu(); initDC(); initGauge(); }
+  /* Novi header: smanjuje se pri skrolu, padajući meniji rade mišem, dodirom i tastaturom (Escape zatvara). */
+  function initHeader() {
+    var hdr = document.querySelector('[data-hdr]');
+    if (!hdr) return;
+    var ticking = false;
+    function onScroll() {
+      ticking = false;
+      if (window.scrollY > 12) hdr.setAttribute('data-scrolled', ''); else hdr.removeAttribute('data-scrolled');
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    var btns = hdr.querySelectorAll('.nav__btn');
+    function closeAll(except) { btns.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); }); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        closeAll(b);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      var dd = b.parentElement;
+      dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) b.setAttribute('aria-expanded', 'false'); });
+      dd.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { b.setAttribute('aria-expanded', 'false'); b.focus(); }
+      });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav__dd')) closeAll(); });
+  }
+
+  /* Donja traka na telefonu: „Proveri sajt“ vodi na polje u heru, „Pošalji poruku“ otvara izbor kanala. */
+  function initMobileBar() {
+    var bar = document.querySelector('[data-mbar]');
+    if (!bar) return;
+    var msg = bar.querySelector('details');
+    document.addEventListener('click', function (e) { if (msg && msg.open && !msg.contains(e.target)) msg.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && msg && msg.open) { msg.open = false; msg.querySelector('summary').focus(); } });
+    var check = bar.querySelector('[data-mbar-check]');
+    var input = document.querySelector('#seo-provera [data-wa-url]');
+    if (check && input) check.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = document.getElementById('seo-provera');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      input.focus({ preventScroll: true });
+      try { history.replaceState(null, '', '#seo-provera'); } catch (x) {}
+    });
+  }
+
+  /* Blog: #kategorija-… prikazuje samo tekstove te kategorije (linkovi sa početne). */
+  function initBlogFilter() {
+    var posts = document.querySelectorAll('[data-post][data-cat]');
+    if (!posts.length) return;
+    var note;
+    function apply() {
+      var m = location.hash.match(/^#kategorija-([a-z0-9-]+)$/), cat = m && m[1], shown = 0, label = '';
+      posts.forEach(function (p) {
+        var on = !cat || p.getAttribute('data-cat') === cat;
+        // Pamti prvobitni display (kartice imaju inline display:flex), da se bez filtera ništa ne menja.
+        if (p.getAttribute('data-d') === null) p.setAttribute('data-d', p.style.display || '');
+        var want = on ? p.getAttribute('data-d') : 'none';
+        if (p.style.display !== want) p.style.display = want;
+        if (on) { shown++; if (!label && cat) label = (p.querySelector('div') || p).textContent.trim(); }
+      });
+      if (cat && shown) {
+        if (!note) {
+          note = document.createElement('p');
+          note.setAttribute('role', 'status');
+          note.style.cssText = 'margin:0;font-size:15px;color:#4a5554';
+          var list = posts[0].parentElement;
+          list.parentElement.insertBefore(note, list);
+        }
+        note.innerHTML = 'Kategorija: <b style="color:#0c0f0f">' + label.replace(/[<>&]/g, '') + '</b> · <a href="blog" style="color:#0a6a62;text-decoration:underline">Svi tekstovi</a>';
+        note.hidden = false;
+      } else if (note) note.hidden = true;
+    }
+    apply();
+    window.addEventListener('hashchange', apply);
+  }
+
+  function boot() { initMenu(); initHeader(); initMobileBar(); initBlogFilter(); initDC(); initGauge(); }
   if (document.readyState === 'complete') boot(); else document.addEventListener('DOMContentLoaded', boot);
 })();

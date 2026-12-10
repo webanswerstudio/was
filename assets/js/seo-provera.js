@@ -20,6 +20,9 @@
 
   var root = document.querySelector('[data-wa-audit]');
   if (!root) return;
+  // data-wa-mode="kratko": tri reda (Google, brzina na telefonu, AI vidljivost) i dugme ka kontaktu.
+  // Bez atributa: pun izveštaj sa skorom i PDF-om na email, kao ranije.
+  var SHORT = root.getAttribute('data-wa-mode') === 'kratko';
   var form = root.querySelector('[data-wa-form]');
   var input = root.querySelector('[data-wa-url]');
   var btn = root.querySelector('[data-wa-submit]');
@@ -75,7 +78,9 @@
   }
 
   /* ---------- učitavanje ---------- */
-  var STEPS = ['Otvaramo vaš sajt', 'Proveravamo SEO osnove', 'Proveravamo vidljivost za AI pretragu', 'Merimo brzinu na telefonu (do 30 s)'];
+  var STEPS = SHORT
+    ? ['Otvaram vaš sajt', 'Proveravam osnove za Google', 'Proveravam vidljivost u AI pretrazi', 'Merim brzinu na telefonu (do 30 s)']
+    : ['Otvaramo vaš sajt', 'Proveravamo SEO osnove', 'Proveravamo vidljivost za AI pretragu', 'Merimo brzinu na telefonu (do 30 s)'];
 
   function showSteps() {
     statusEl.innerHTML = '<ul class="wa-steps">' + STEPS.map(function (s) { return '<li data-s="wait"><i></i>' + esc(s) + '</li>'; }).join('') + '</ul>';
@@ -207,6 +212,44 @@
     bind(res);
   }
 
+  /* ---------- kratak prikaz (hero na početnoj) ---------- */
+  var ROWS = [
+    { label: 'Google', cats: ['seo', 'tech'], ok: 'Osnove su u redu, Google lako čita sajt.' },
+    { label: 'Brzina na telefonu', cats: ['speed'], ok: 'Sajt se brzo učitava na telefonu.' },
+    { label: 'AI vidljivost', cats: ['ai'], ok: 'AI alati mogu da pročitaju sajt i da ga navedu.' }
+  ];
+  var LEVEL = { ok: 'Dobro', warn: 'Za doradu', bad: 'Kritično' };
+  function level(score) { return score == null ? null : score >= 85 ? 'ok' : score >= 50 ? 'warn' : 'bad'; }
+
+  function renderShort(res) {
+    var byCat = {};
+    (res.categories || []).forEach(function (c) { byCat[c.id] = c.score; });
+    var order = { fail: 0, warn: 1 };
+    var rows = ROWS.map(function (r) {
+      var sc = r.cats.map(function (id) { return byCat[id]; }).filter(function (v) { return v != null; });
+      var score = sc.length ? Math.round(sc.reduce(function (a, b) { return a + b; }, 0) / sc.length) : null;
+      var lv = level(score);
+      var worst = (res.checks || []).filter(function (c) { return r.cats.indexOf(c.cat) > -1 && (c.status === 'fail' || c.status === 'warn'); })
+        .sort(function (a, b) { return order[a.status] - order[b.status] || b.weight - a.weight; })[0];
+      var text = lv == null ? 'Ovo merenje sada nije uspelo. Pokušajte ponovo za minut.'
+        : (lv === 'ok' || !worst) ? r.ok
+        : worst.title + ': ' + worst.detail;
+      return '<li class="wa-row" data-level="' + (lv || 'none') + '">' +
+        '<span class="wa-row__dot" aria-hidden="true"></span>' +
+        '<span class="wa-row__k">' + esc(r.label) + '</span>' +
+        '<span class="wa-row__v">' + (lv ? LEVEL[lv] : 'Nije izmereno') + '</span>' +
+        '<p class="wa-row__t">' + esc(text) + '</p></li>';
+    }).join('');
+    var href = CFG.contactUrl + '?sajt=' + encodeURIComponent(res.host || '');
+    resultEl.innerHTML = '<div class="wa-short">' +
+      '<p class="wa-short__h">Rezultat za <b>' + esc(res.host) + '</b></p>' +
+      '<ul class="wa-rows">' + rows + '</ul>' +
+      '<a class="btn wa-short__cta" href="' + esc(href) + '">Pošaljite mi celu analizu ' + ICON.arrow + '</a></div>';
+    resultEl.hidden = false;
+    try { sessionStorage.setItem('wa-sajt', res.host || ''); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('wa:checked', { detail: { host: res.host, score: res.score } })); } catch (e) {}
+  }
+
   function bind(res) {
     var again = resultEl.querySelector('[data-wa-again]');
     if (again) again.addEventListener('click', function () {
@@ -297,6 +340,8 @@
     if (!url || url.indexOf('.') < 0) { showError('Unesite adresu sajta, npr. vasajt.rs'); input.focus(); return; }
 
     setBusy(true);
+    // Mesto za rezultat se zauzme odmah pri kliku, pa kasniji rezultat ne pomera sadržaj (CLS).
+    root.setAttribute('data-state', 'busy');
     resultEl.hidden = true;
     resultEl.innerHTML = '';
     showSteps();
@@ -306,10 +351,11 @@
       clearTimers();
       statusEl.innerHTML = '';
       last = res;
-      render(res, !CFG.gate);
+      if (SHORT) renderShort(res); else render(res, !CFG.gate);
       track('seo_audit_complete', { value: res.score });
       resultEl.focus({ preventScroll: true });
-      scrollToEl(resultEl);
+      var rb = resultEl.getBoundingClientRect();
+      if (!SHORT || rb.bottom > window.innerHeight || rb.top < 0) scrollToEl(resultEl);
     }, function (err) {
       clearTimers();
       showError(err && err.message ? err.message : 'Provera nije uspela. Pokušajte ponovo.');

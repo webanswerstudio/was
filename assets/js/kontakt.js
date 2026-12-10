@@ -1,6 +1,13 @@
 window.__DCC = (function () {
 class Component_ extends DCLogic {
   state = { name: '', firma: '', email: '', tel: '', opis: '', usluge: [], budzet: '', izvor: '', status: 'idle', err: '' };
+  componentDidMount() {
+    // Adresa iz provere sajta na početnoj (kontakt?sajt=domen.rs) se upisuje u opis.
+    try {
+      const sajt = new URLSearchParams(location.search).get('sajt');
+      if (sajt && sajt.trim()) this.setState({ opis: 'Molim celu analizu za sajt ' + sajt.trim().slice(0, 200) + '.\n\n' });
+    } catch (e) {}
+  }
   renderVals() {
     // Web3Forms access key (registracija sa webanswerstudio@gmail.com na web3forms.com)
     const KEY = '51e5be71-4bed-474a-81b7-f7a42254f50f';
