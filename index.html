@@ -310,11 +310,35 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
   .who__view{padding:14px}
 }
 
-/* ===== Proces ===== */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
-.step{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid var(--ink)}
-.step__n{font:700 15px/1 var(--f-h);color:var(--teal);font-variant-numeric:tabular-nums}
-.step .txt{font-size:15px}
+/* ===== Proces (vremenska linija) ===== */
+.tl{--tl-n:44px;--tl-c:minmax(0,1fr) minmax(0,1fr) minmax(0,9rem);display:flex;flex-direction:column}
+.tl__head,.tl__step{display:grid;grid-template-columns:var(--tl-n) minmax(0,12rem) minmax(0,1fr);gap:0 32px}
+.tl__head{padding-bottom:12px;border-bottom:1px solid var(--line-3);font-size:13px;font-weight:600;color:var(--mute)}
+.tl__cols{display:grid;grid-template-columns:var(--tl-c);gap:12px 32px;margin:0}
+.tl__body{position:relative}
+.tl__list{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.tl__track{position:absolute;top:40px;bottom:0;left:calc(var(--tl-n) / 2 - 1px);width:2px;background:var(--line-3);overflow:clip}
+.tl__fill{position:absolute;inset:0;background:var(--teal);transform-origin:top}
+@supports (animation-timeline:view()){
+  .tl__fill{transform:scaleY(0);animation:tl-fill linear both;animation-timeline:view();animation-range:cover 10% cover 55%}
+}
+@keyframes tl-fill{to{transform:scaleY(1)}}
+.tl__step{position:relative;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl__n{position:relative;z-index:1;display:grid;place-items:center;width:var(--tl-n);height:var(--tl-n);border:2px solid var(--teal);border-radius:50%;background:#fff;font:600 14px/1 var(--f-h);color:var(--teal-dk);font-variant-numeric:tabular-nums}
+.tl__t{padding-top:10px}
+.tl__cols dt{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tl__cols dd{margin:0;padding-top:10px;font-size:15px;line-height:1.6;color:var(--ink-3);text-wrap:pretty}
+.tl__dur dd{font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.tl__fill{animation:none!important;transform:none!important}}
+@media (max-width:900px){
+  .tl__head{display:none}
+  .tl__step{grid-template-columns:var(--tl-n) minmax(0,1fr);gap:0 18px}
+  .tl__cols{grid-column:2;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:8px}
+  .tl__cols div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+  .tl__cols dt{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;padding-top:2px;font-size:13px;font-weight:600;color:var(--mute)}
+  .tl__cols dd{padding-top:0}
+  .tl__cols div:has(dd:empty){display:none}
+}
 
 /* ===== Provera sajta (dopuna za seo-provera.css) ===== */
 .wa-audit__card{align-items:flex-start;text-align:left}
@@ -1038,34 +1062,56 @@ html:not(.js) .who__panel+.who__panel{padding-top:40px;border-top:1px solid var(
   </div>
 </section>
 
-<section id="kako-radimo" class="sec">
+<section id="kako-radimo" class="sec" aria-labelledby="proces-h">
   <div class="wrap stack">
     <div class="head">
-      <h2 class="h2">Od prvog upita do sajta koji se vidi</h2>
+      <h2 class="h2" id="proces-h">Od prvog upita do sajta koji se vidi</h2>
       <p class="lead">Četiri koraka. Dok ne prihvatite ponudu, nemate nikakvu obavezu.</p>
     </div>
-    <ol class="steps">
-      <li class="step">
-        <span class="step__n">01</span>
-        <h3 class="h3">Upit</h3>
-        <p class="txt">Pošaljete link do sajta ili par rečenica o projektu. Javljamo se u roku od 24 sata.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">02</span>
-        <h3 class="h3">Analiza i plan</h3>
-        <p class="txt">Sajt pregledamo onako kako ga vidi Google: šta obilazi, šta indeksira i šta propušta. Proverimo i konkurenciju i kako vas danas navode AI alati. Dobijate plan izmena poređanih po uticaju i jasnu ponudu.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">03</span>
-        <h3 class="h3">Sprovođenje</h3>
-        <p class="txt">Izmene sprovodimo mi, direktno na sajtu, ili ih radite sami po planu. Svaku izmenu proveravamo pre i posle puštanja, da nijedna ne obori postojeće pozicije.</p>
-      </li>
-      <li class="step">
-        <span class="step__n">04</span>
-        <h3 class="h3">Praćenje</h3>
-        <p class="txt">Pratimo indeksiranje, pozicije i pominjanja u AI odgovorima. Redovno šaljemo izveštaj o tome šta je urađeno i zašto.</p>
-      </li>
-    </ol>
+    <div class="tl">
+      <div class="tl__head" aria-hidden="true"><span></span><span>Korak</span><span class="tl__cols"><span>Vi</span><span>Ja</span><span>Trajanje</span></span></div>
+      <div class="tl__body">
+      <span class="tl__track" aria-hidden="true"><span class="tl__fill"></span></span>
+      <ol class="tl__list">
+        <li class="tl__step">
+          <span class="tl__n" aria-hidden="true">01</span>
+          <h3 class="h3 tl__t">Upit</h3>
+          <dl class="tl__cols">
+            <div><dt>Vi</dt><dd>Pošaljete link do sajta ili par rečenica o projektu.</dd></div>
+            <div><dt>Ja</dt><dd>Javljam se u roku od 24 sata.</dd></div>
+            <div class="tl__dur"><dt>Trajanje</dt><dd>do 24 sata</dd></div>
+          </dl>
+        </li>
+        <li class="tl__step">
+          <span class="tl__n" aria-hidden="true">02</span>
+          <h3 class="h3 tl__t">Analiza i plan</h3>
+          <dl class="tl__cols">
+            <div><dt>Vi</dt><dd>Dobijate plan izmena poređanih po uticaju i jasnu ponudu.</dd></div>
+            <div><dt>Ja</dt><dd>Pregledam sajt onako kako ga vidi Google: šta obilazi, šta indeksira i šta propušta. Proverim i konkurenciju i kako vas danas navode AI alati.</dd></div>
+            <div class="tl__dur"><dt>Trajanje</dt><dd><!-- TODO: trajanje koraka --></dd></div>
+          </dl>
+        </li>
+        <li class="tl__step">
+          <span class="tl__n" aria-hidden="true">03</span>
+          <h3 class="h3 tl__t">Sprovođenje</h3>
+          <dl class="tl__cols">
+            <div><dt>Vi</dt><dd>Prihvatite ponudu. Izmene možete da radite i sami, po planu.</dd></div>
+            <div><dt>Ja</dt><dd>Sprovodim izmene direktno na sajtu. Svaku proveravam pre i posle puštanja, da nijedna ne obori postojeće pozicije.</dd></div>
+            <div class="tl__dur"><dt>Trajanje</dt><dd><!-- TODO: trajanje koraka --></dd></div>
+          </dl>
+        </li>
+        <li class="tl__step">
+          <span class="tl__n" aria-hidden="true">04</span>
+          <h3 class="h3 tl__t">Praćenje</h3>
+          <dl class="tl__cols">
+            <div><dt>Vi</dt><dd>Redovno dobijate izveštaj o tome šta je urađeno i zašto.</dd></div>
+            <div><dt>Ja</dt><dd>Pratim indeksiranje, pozicije i pominjanja u AI odgovorima.</dd></div>
+            <div class="tl__dur"><dt>Trajanje</dt><dd><!-- TODO: trajanje koraka --></dd></div>
+          </dl>
+        </li>
+      </ol>
+      </div>
+    </div>
   </div>
 </section>
 
