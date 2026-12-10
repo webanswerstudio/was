@@ -26,11 +26,15 @@
 <meta name="twitter:description" content="Izrada i optimizacija web sajtova za firme iz Srbije i regiona: brzi sajtovi vidljivi na Google-u i u AI pretrazi. Zatražite analizu.">
 <meta name="twitter:image" content="https://webanswerstudio.com/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Web Answer Studio – izrada i optimizacija web sajtova">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style id="wa-fonts">
+/* Fontovi sa sopstvenog domena (bez Google Fonts). Fajlovi: assets/fonts/ */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/lexend-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/lexend-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Material Symbols Rounded';font-style:normal;font-weight:400 500;font-display:block;src:url(/assets/fonts/material-symbols-rounded.woff2) format('woff2')}
+</style>
 <link rel="preload" as="image" type="image/webp" href="assets/img/logo-web-answer-studio.webp" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..500,0..1,0&amp;icon_names=add,ads_click,apartment,arrow_downward,arrow_forward,arrow_outward,auto_awesome,call,category,chat,check_circle,data_object,description,design_services,expand_more,fact_check,flag,groups,hourglass_top,inventory_2,location_on,mail,manage_search,medical_services,menu_book,public,redeem,remove,restaurant,search,search_off,shopping_bag,shopping_cart,smart_toy,spa,storefront,support_agent,touch_app,travel_explore&amp;display=block">
 <style>
 /* ===== Osnova ===== */
 :root{--ink:#0c0f0f;--ink-2:#2b3433;--ink-3:#4a5554;--mute:#5d6867;--teal:#0d7f76;--teal-dk:#0a6a62;--teal-2:#1aa89d;--teal-3:#2cc4b6;--line:#e3ecea;--line-2:#eef3f2;--line-3:#cfdcd9;--soft:#f6faf9;--mint:#eef8f6;--f-h:Lexend,'Lexend Fallback',system-ui,sans-serif;--f-b:'DM Sans','DM Sans Fallback',system-ui,sans-serif}
@@ -55,6 +59,8 @@ a:hover{color:var(--ink)}
 .ms{width:1em;height:1em;overflow:hidden;font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;display:inline-block;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;flex:none}
 .wrap{max-width:1228px;margin:0 auto;padding:0 24px}
 .sec{padding:clamp(64px,9vw,100px) 0;background:#fff;border-top:1px solid var(--line-2)}
+/* Sekcije ispod prvog ekrana se raspoređuju tek kad se približe ekranu (manje posla pri učitavanju). */
+main>.sec{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 .sec--soft{background:var(--soft)}
 .stack{display:flex;flex-direction:column;gap:48px}
 .head{display:flex;flex-direction:column;gap:16px;max-width:760px}
@@ -163,16 +169,48 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 .hero h1{font:700 clamp(40px,5.8vw,72px)/1.02 var(--f-h);letter-spacing:-.035em;text-wrap:balance}
 .hero__lead{max-width:34em;font-size:19px;line-height:1.55;color:var(--ink-3);text-wrap:pretty}
 /* 3D kontejner zauzima kolonu; poster je manji od H1, da H1 ostane LCP */
-.hero__3d{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/1}
-.hero__3d img{display:block;width:clamp(240px,25vw,340px);height:auto;aspect-ratio:1/1}
+/* Hero: „upit postaje odgovor“. Samo transform i opacity; prostor ima stalnu visinu (bez CLS).
+   Bez JS, uz prefers-reduced-motion i ispod 768 px odmah se vidi krajnje stanje. */
+.hero__3d{position:relative;height:420px;margin-top:8px}
+.q3d{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;gap:26px}
+.q3d__search{display:flex;align-items:center;gap:12px;width:min(100%,340px);min-height:50px;padding:0 18px;border:1px solid var(--line-3);border-radius:14px;background:#fff;box-shadow:0 10px 24px -18px rgba(12,15,15,.35);font-size:15px;color:var(--ink)}
+.q3d__lens{position:relative;flex:none;width:16px;height:16px;border:2.5px solid var(--teal);border-radius:50%}
+.q3d__lens::after{content:"";position:absolute;right:-6px;bottom:-5px;width:7px;height:2.5px;border-radius:2px;background:var(--teal);transform:rotate(45deg)}
+.q3d__stage{position:relative;flex:1;width:100%;perspective:1200px;perspective-origin:50% 20%}
+.q3d__fan{position:absolute;inset:0;transform-style:preserve-3d}
+.q3d__sheet,.q3d__answer{position:absolute;left:50%;top:50%;border:1px solid var(--line-3);border-radius:12px;background:#fff}
+.q3d__sheet{width:180px;height:116px;margin:-58px 0 0 -90px;opacity:0;box-shadow:0 14px 28px -24px rgba(12,15,15,.45)}
+.q3d__sheet::before{content:"";position:absolute;left:16px;top:20px;width:58%;height:6px;border-radius:3px;background:#dfe7e5;box-shadow:0 16px 0 #e6ecea,24px 32px 0 #e6ecea,0 48px 0 #e6ecea}
+.q3d__sheet:nth-child(1){--i:0}.q3d__sheet:nth-child(2){--i:1}.q3d__sheet:nth-child(3){--i:2}.q3d__sheet:nth-child(4){--i:3}.q3d__sheet:nth-child(5){--i:4}
+.q3d__sheet:nth-child(6){--i:5}.q3d__sheet:nth-child(7){--i:6}.q3d__sheet:nth-child(8){--i:7}.q3d__sheet:nth-child(9){--i:8}.q3d__sheet:nth-child(10){--i:9}
+.q3d__sheet{--fan:translate3d(calc((var(--i) - 4.5) * 26px),calc((4.5 - var(--i)) * 7px - 10px),calc((var(--i) - 4.5) * -22px)) rotateX(54deg) rotateZ(calc((var(--i) - 4.5) * 8deg))}
+.q3d__answer{display:flex;flex-direction:column;gap:10px;width:min(100%,300px);padding:18px 20px;transform:translate(-50%,-50%);box-shadow:0 22px 44px -30px rgba(12,15,15,.5)}
+.q3d__ai{font-size:13px;font-weight:600;color:var(--ink-3)}
+.q3d__line{display:block;height:7px;border-radius:4px;background:#e1e8e6}
+.q3d__line--s{width:62%}
+.q3d__src{align-self:flex-start;margin-top:4px;padding:5px 10px;border:1.5px solid var(--teal);border-radius:8px;background:#eef8f6;font-size:13px;color:var(--ink-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q3d__src b{color:var(--teal-dk)}
+/* Početno stanje (samo uz JS, ≥768 px, bez smanjenog kretanja): listovi u lepezi, odgovor skriven */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .js .q3d__sheet{opacity:1;transform:var(--fan)}
+  .js .q3d__answer{opacity:0;transform:translate(-50%,-50%) translateZ(-60px) rotateX(28deg) scale(.9)}
+  .js .q3d.is-play .q3d__sheet{animation:q3d-gather 1.25s cubic-bezier(.65,0,.25,1) both;animation-delay:calc(var(--i) * 22ms)}
+  .js .q3d.is-play .q3d__answer{animation:q3d-answer .65s cubic-bezier(.2,.7,.2,1) 1.15s both}
+}
+@keyframes q3d-gather{0%{opacity:1;transform:var(--fan)}75%{opacity:1}100%{opacity:0;transform:translate3d(0,4px,0) rotateX(0) rotateZ(0) scale(1.2)}}
+@keyframes q3d-answer{from{opacity:0;transform:translate(-50%,-50%) translateZ(-60px) rotateX(28deg) scale(.9)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (max-width:767px){
+  .hero__3d{height:178px;margin-top:0}
+  .q3d__search,.q3d__fan{display:none}
+  .q3d__answer{width:min(100%,320px);left:0;transform:translateY(-50%)}
+}
 @media (max-width:900px){
   .hero{padding:40px 0 56px}
   .hero__in{grid-template-columns:minmax(0,1fr)}
-  .hero__3d{display:none}
 }
 
 /* provera sajta u heru */
-.hero-check{display:flex;flex-direction:column;gap:12px;max-width:600px;scroll-margin-top:110px}
+.hero-check{display:flex;flex-direction:column;gap:12px;max-width:600px}
 .hero-form{display:flex;flex-direction:column;gap:8px}
 .hero-form__l{font-size:15px;font-weight:600;color:var(--ink-2)}
 .hero-form__row{display:flex;gap:6px;padding:6px;border:1px solid var(--line-3);border-radius:16px;background:#fff;box-shadow:0 16px 40px -30px rgba(12,15,15,.4);transition:border-color .2s,box-shadow .2s}
@@ -233,9 +271,17 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 .svc__items{padding-top:6px}
 .svc__img{display:none}
 .svcs__aside{position:sticky;top:110px}
-.svcs__3d{position:relative;aspect-ratio:1/1;border:1px solid var(--line-3);border-radius:24px;background:#fff}
-.svcs__3d img{position:absolute;inset:0;margin:auto;width:78%;height:auto;opacity:0;transition:opacity .3s ease}
+/* Usluge: video 2×2 (gore levo SEO, gore desno E-commerce, dole levo GEO, dole desno Izrada); vidi se četvrtina aktivne usluge.
+   Dok video ne krene (ili ga nema), iste usluge se vide kao slike. */
+.svcs__3d{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#f6faf9}
+.svcs__3d img{position:absolute;inset:0;margin:auto;width:auto;height:100%;opacity:0;transition:opacity .2s ease}
 .svcs__3d[data-active="seo"] img[data-k="seo"],.svcs__3d[data-active="ecommerce"] img[data-k="ecommerce"],.svcs__3d[data-active="geo"] img[data-k="geo"],.svcs__3d[data-active="izrada"] img[data-k="izrada"]{opacity:1}
+.svcs__vid{position:absolute;left:0;top:0;width:200%;height:200%;object-fit:cover;opacity:0;transition:opacity .2s ease;transform:translate(0,0)}
+.svcs__3d[data-active="ecommerce"] .svcs__vid{transform:translate(-50%,0)}
+.svcs__3d[data-active="geo"] .svcs__vid{transform:translate(0,-50%)}
+.svcs__3d[data-active="izrada"] .svcs__vid{transform:translate(-50%,-50%)}
+.svcs__3d[data-video="on"] .svcs__vid{opacity:1}
+.svcs__3d[data-video="on"][data-switch] .svcs__vid{opacity:0}
 @media (max-width:900px){
   .svcs{grid-template-columns:minmax(0,1fr)}
   .svcs__aside{display:none}
@@ -276,7 +322,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 
 /* ===== Radovi ===== */
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 40px;align-items:start}
-.work{display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:110px}
+.work{display:flex;flex-direction:column;gap:12px;min-width:0}
 .work__shot{display:block;margin-bottom:8px;border:1px solid var(--line-3);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 24px 48px -36px rgba(12,15,15,.45)}
 .work__shot:hover{color:var(--ink)}
 .work__shot:focus-visible{outline-offset:4px}
@@ -312,9 +358,48 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 .about__role{font-size:15px;color:var(--ink-3)}
 .about__txt{flex:999 1 400px;min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px}
 .about__txt .txt{font-size:17px;line-height:1.7}
-.about__3d{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
-.about__3dbox{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border:1px solid var(--line-3);border-radius:20px;background:#fff}
-.about__3dbox img{display:block;width:86%;height:auto}
+/* Temelj: pet ploča (sajt, brzina, indeksiranje, šema, sadržaj). Dok sekcija prolazi kroz ekran, ploče se razmiču.
+   --sep: 0 = zbijeno, 1 = razdvojeno. Bez podrške za animation-timeline i uz smanjeno kretanje odmah je 1. */
+@property --sep{syntax:'<number>';inherits:true;initial-value:1}
+.tmj{--gap:calc(14px + var(--sep) * 58px);position:relative;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0 28px;height:440px;margin-top:16px}
+.tmj__stack{position:relative}
+.tmj__plate{--k:0;position:absolute;left:50%;top:70px;width:170px;height:170px;margin:-85px 0 0 -85px;border:1px solid var(--line-3);border-radius:16px;background:#fff;box-shadow:7px 7px 0 #d6e2df,0 26px 30px -22px rgba(12,15,15,.35);transform:translateY(calc(var(--k) * var(--gap))) rotateX(60deg) rotateZ(-45deg)}
+.tmj__plate:nth-child(1){--k:0;z-index:5}.tmj__plate:nth-child(2){--k:1;z-index:4}.tmj__plate:nth-child(3){--k:2;z-index:3}.tmj__plate:nth-child(4){--k:3;z-index:2}.tmj__plate:nth-child(5){--k:4;z-index:1}
+.tmj__plate i{position:absolute;display:block;border-radius:4px}
+.tmj__plate--site .tmj__bar{left:0;right:0;top:0;height:26px;border-radius:15px 15px 0 0;background:var(--teal)}
+.tmj__plate--site .tmj__hero{left:16px;right:16px;top:40px;height:44px;background:#d9efeb}
+.tmj__plate--site .tmj__blk{top:98px;width:40px;height:52px;background:#eef3f2}
+.tmj__plate--site .tmj__blk:nth-of-type(3){left:16px}.tmj__plate--site .tmj__blk:nth-of-type(4){left:64px}.tmj__plate--site .tmj__blk:nth-of-type(5){left:112px}
+.tmj__plate--brzina{background:#e6f5f3}
+.tmj__plate--brzina i{left:22px;height:8px;background:var(--teal)}
+.tmj__plate--brzina i:nth-child(1){top:44px;width:110px}.tmj__plate--brzina i:nth-child(2){top:80px;width:80px;opacity:.7}.tmj__plate--brzina i:nth-child(3){top:116px;width:50px;opacity:.45}
+.tmj__plate--index i{width:36px;height:36px;border:1.5px solid #b9dcd7;background:#f6faf9}
+.tmj__plate--index i:nth-child(1){left:22px;top:38px}.tmj__plate--index i:nth-child(2){left:66px;top:38px;background:var(--teal-2);border-color:var(--teal-2)}.tmj__plate--index i:nth-child(3){left:110px;top:38px}
+.tmj__plate--index i:nth-child(4){left:22px;top:90px;background:var(--teal-2);border-color:var(--teal-2)}.tmj__plate--index i:nth-child(5){left:66px;top:90px}.tmj__plate--index i:nth-child(6){left:110px;top:90px}
+.tmj__plate--sema{background:#eef8f6}
+.tmj__plate--sema i{left:26px;height:10px;background:#9fd9d2}
+.tmj__plate--sema i:nth-child(1){top:46px;width:70px}.tmj__plate--sema i:nth-child(2){top:76px;left:46px;width:90px;background:var(--teal)}.tmj__plate--sema i:nth-child(3){top:106px;left:46px;width:60px}
+.tmj__plate--sadrzaj{background:var(--teal)}
+.tmj__plate--sadrzaj i{left:22px;height:7px;background:rgba(255,255,255,.75)}
+.tmj__plate--sadrzaj i:nth-child(1){top:44px;width:120px}.tmj__plate--sadrzaj i:nth-child(2){top:66px;width:100px}.tmj__plate--sadrzaj i:nth-child(3){top:88px;width:116px}.tmj__plate--sadrzaj i:nth-child(4){top:110px;width:70px}
+.tmj__labels{position:relative;margin:0;padding:0;list-style:none}
+.tmj__labels li{--k:1;position:absolute;left:0;right:0;top:calc(70px + var(--k) * var(--gap) - 22px);display:flex;flex-direction:column;gap:2px;opacity:clamp(0,calc(var(--sep) * 1.6 - .6),1)}
+.tmj__labels li:nth-child(2){--k:2}.tmj__labels li:nth-child(3){--k:3}.tmj__labels li:nth-child(4){--k:4}
+.tmj__labels b{font:600 16px/1.3 var(--f-h);color:var(--ink)}
+.tmj__labels span{font-size:14px;line-height:1.45;color:var(--ink-3)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .tmj{animation:tmj-sep linear both;animation-timeline:view();animation-range:entry 35% cover 55%}
+  }
+}
+@keyframes tmj-sep{from{--sep:0}to{--sep:1}}
+@media (max-width:600px){
+  .tmj{--gap:calc(10px + var(--sep) * 40px);grid-template-columns:minmax(0,1fr);gap:20px;height:auto}
+  .tmj__stack{height:300px}
+  .tmj__plate{top:56px;transform:translateY(calc(var(--k) * var(--gap))) rotateX(60deg) rotateZ(-45deg) scale(.72)}
+  .tmj__labels{display:flex;flex-direction:column;gap:12px}
+  .tmj__labels li{position:static;opacity:1}
+}
 
 /* ===== Google nekad i sad (klizač) ===== */
 @property --compare-pos{syntax:'<percentage>';inherits:true;initial-value:50%}
@@ -329,8 +414,8 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 .cmp__layer{grid-area:1/1;min-width:0;padding:60px clamp(16px,3vw,36px) 28px;background:#fff}
 .cmp__then{z-index:1;background:#f6f7f7;clip-path:inset(0 calc(100% - var(--compare-pos)) 0 0)}
 .cmp__vs{display:grid}
-.cmp__v{grid-area:1/1;min-width:0;visibility:hidden}
-.cmp[data-q="patike"] [data-v="patike"],.cmp[data-q="stomatolog"] [data-v="stomatolog"],.cmp[data-q="izrada"] [data-v="izrada"]{visibility:visible}
+.cmp__v{grid-area:1/1;min-width:0;display:none}
+.cmp[data-q="patike"] [data-v="patike"],.cmp[data-q="stomatolog"] [data-v="stomatolog"],.cmp[data-q="izrada"] [data-v="izrada"]{display:block}
 .cmp__lbl{position:absolute;top:14px;z-index:2;padding:4px 10px;border:1px solid var(--line-3);border-radius:6px;background:#fff;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink-2);pointer-events:none}
 .cmp__lbl--then{left:14px}
 .cmp__lbl--now{right:14px}
@@ -586,7 +671,6 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
 .chat__bar b{display:block;font:600 16px/1.3 var(--f-h)}
 .chat__bar span{display:block;font-size:14px;color:var(--mute)}
 .chat__av{flex:none;display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--line-2)}
-.chat details{scroll-margin-top:110px}
 .chat summary{list-style:none;display:flex;justify-content:flex-end;padding-left:12%;cursor:pointer}
 .chat summary::-webkit-details-marker{display:none}
 .chat summary:focus-visible{outline:none}
@@ -927,8 +1011,18 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
         </div>
       </div>
     </div>
-    <div class="hero__3d" data-3d="hero">
-      <img src="assets/img/3d/hero-poster.webp" alt="" width="480" height="480" fetchpriority="low" loading="lazy" decoding="async">
+    <div class="hero__3d" data-3d="hero" aria-hidden="true">
+      <div class="q3d" data-q3d>
+        <div class="q3d__search"><span class="q3d__lens"></span><span>SEO konsultacija Beograd</span></div>
+        <div class="q3d__stage">
+          <div class="q3d__fan"><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i><i class="q3d__sheet"></i></div>
+          <div class="q3d__answer">
+            <span class="q3d__ai">AI odgovor</span>
+            <i class="q3d__line"></i><i class="q3d__line"></i><i class="q3d__line q3d__line--s"></i>
+            <span class="q3d__src">Izvor: <b data-domain>vasajt.rs</b></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1039,7 +1133,7 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
     <div class="svcs">
       <div class="svcs__list">
         <article class="svc" data-k="seo" data-on>
-          <img class="svc__img" src="assets/img/3d/usluga-seo.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img class="svc__img" src="assets/img/3d/usluga-seo-168.webp" alt="" width="168" height="168" loading="lazy" decoding="async">
           <div class="svc__main">
             <h3 class="svc__t">SEO konsultacija</h3>
             <p class="txt">Analiza, jasan plan i optimizacija postojećeg sajta, uz direktan rad sa SEO stručnjakom.</p>
@@ -1048,7 +1142,7 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
           <ul class="ticks svc__items"><li>SEO audit i plan prioriteta</li><li>Tehnički i on-page SEO</li><li>Izmene koje sprovodim ja</li></ul>
         </article>
         <article class="svc" data-k="ecommerce">
-          <img class="svc__img" src="assets/img/3d/usluga-ecommerce.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img class="svc__img" src="assets/img/3d/usluga-ecommerce-168.webp" alt="" width="168" height="168" loading="lazy" decoding="async">
           <div class="svc__main">
             <h3 class="svc__t">E-commerce SEO</h3>
             <p class="txt">Više porudžbina iz Google pretrage za Shopify, WooCommerce i WordPress prodavnice.</p>
@@ -1057,7 +1151,7 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
           <ul class="ticks svc__items"><li>Kategorije i stranice proizvoda</li><li>Transakcione ključne reči</li><li>Schema i Google Merchant Center</li></ul>
         </article>
         <article class="svc" data-k="geo">
-          <img class="svc__img" src="assets/img/3d/usluga-geo.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img class="svc__img" src="assets/img/3d/usluga-geo-168.webp" alt="" width="168" height="168" loading="lazy" decoding="async">
           <div class="svc__main">
             <h3 class="svc__t">GEO optimizacija</h3>
             <p class="txt">Da vas ChatGPT, Gemini i Google AI Overviews preporučuju i navode kao izvor.</p>
@@ -1066,7 +1160,7 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
           <ul class="ticks svc__items"><li>GEO i AEO optimizacija tekstova</li><li>Schema i entitet brenda</li><li>Praćenje AI vidljivosti</li></ul>
         </article>
         <article class="svc" data-k="izrada">
-          <img class="svc__img" src="assets/img/3d/usluga-izrada.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img class="svc__img" src="assets/img/3d/usluga-izrada-168.webp" alt="" width="168" height="168" loading="lazy" decoding="async">
           <div class="svc__main">
             <h3 class="svc__t">Izrada sajtova</h3>
             <p class="txt">Sajt za lokalni biznis, online prodavnicu ili portfolio, sa SEO osnovom od prvog dana.</p>
@@ -1075,12 +1169,12 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
           <ul class="ticks svc__items"><li>Dizajn po meri i mobilna verzija</li><li>Osnovni SEO paket</li><li>Blog, kategorije i više jezika</li></ul>
         </article>
       </div>
-      <div class="svcs__aside">
+      <div class="svcs__aside" aria-hidden="true">
         <div class="svcs__3d" data-3d="usluge" data-active="seo">
-          <img src="assets/img/3d/usluga-seo.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="seo">
-          <img src="assets/img/3d/usluga-ecommerce.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="ecommerce">
-          <img src="assets/img/3d/usluga-geo.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="geo">
-          <img src="assets/img/3d/usluga-izrada.webp" alt="" width="480" height="480" loading="lazy" decoding="async" data-k="izrada">
+          <img src="assets/img/3d/usluga-seo-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async" data-k="seo">
+          <img src="assets/img/3d/usluga-ecommerce-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async" data-k="ecommerce">
+          <img src="assets/img/3d/usluga-geo-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async" data-k="geo">
+          <img src="assets/img/3d/usluga-izrada-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async" data-k="izrada">
         </div>
       </div>
     </div>
@@ -1374,12 +1468,21 @@ html:not(.js) .tl2__panel+.tl2__panel{padding-top:40px;border-top:1px solid var(
       <p class="txt">Zdravo, ja sam Vuk Stojković, tehnički SEO stručnjak iz Beograda. Više od četiri godine radim za međunarodne kompanije Finixio, Clickout Media i Nexplay Media, na velikim sajtovima u crypto i iGaming industriji, gde je konkurencija na Google-u najjača.</p>
       <p class="txt">Pre SEO-a sam četiri godine radio u knjižari, sa kupcima, porudžbinama i zalihama. Zato znam šta vlasniku firme treba: sajt koji donosi upite.</p>
       <a href="o-nama" class="more">Više o meni <span class="ms" aria-hidden="true">arrow_forward</span></a>
-      <figure class="about__3d">
-        <div class="about__3dbox" data-3d="temelj">
-          <img src="assets/img/3d/temelj.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+      <div class="tmj" data-3d="temelj">
+        <div class="tmj__stack" aria-hidden="true">
+          <div class="tmj__plate tmj__plate--site"><i class="tmj__bar"></i><i class="tmj__hero"></i><i class="tmj__blk"></i><i class="tmj__blk"></i><i class="tmj__blk"></i></div>
+          <div class="tmj__plate tmj__plate--brzina"><i></i><i></i><i></i></div>
+          <div class="tmj__plate tmj__plate--index"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tmj__plate tmj__plate--sema"><i></i><i></i><i></i></div>
+          <div class="tmj__plate tmj__plate--sadrzaj"><i></i><i></i><i></i><i></i></div>
         </div>
-        <figcaption class="meta">Presek sajta: ispod dizajna su brzina, struktura i podaci koje Google i AI čitaju.</figcaption>
-      </figure>
+        <ul class="tmj__labels">
+          <li><b>Brzina</b><span>Sajt se brzo otvara i na telefonu.</span></li>
+          <li><b>Indeksiranje</b><span>Google vidi i čuva prave stranice.</span></li>
+          <li><b>Šema</b><span>Pretraživači i AI tačno znaju ko ste i šta radite.</span></li>
+          <li><b>Sadržaj</b><span>Tekst odgovara na ono što kupci pitaju.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

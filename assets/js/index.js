@@ -13,7 +13,29 @@
      a na telefonu i uz prefers-reduced-motion se ne poziva. */
   function load3D(el) {
     el.setAttribute('data-3d-state', 'loading');
-    // Ovde ide učitavanje 3D scene za el.getAttribute('data-3d').
+    if (el.getAttribute('data-3d') === 'usluge') loadServicesVideo(el);
+  }
+
+  /* Usluge: jedan video 2×2, vidi se četvrtina aktivne usluge (CSS). Pušta se kad je na ekranu,
+     pauzira kad nije. Dok ne krene, ili ako fajla nema, ostaju slike. */
+  function loadServicesVideo(box) {
+    if (box.querySelector('video')) return;
+    var v = document.createElement('video');
+    v.className = 'svcs__vid';
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.tabIndex = -1;
+    [['assets/video/3d/usluge.webm', 'video/webm'], ['assets/video/3d/usluge.mp4', 'video/mp4']].forEach(function (x) {
+      var src = document.createElement('source');
+      src.src = x[0]; src.type = x[1];
+      v.appendChild(src);
+    });
+    v.addEventListener('playing', function () { box.setAttribute('data-video', 'on'); });
+    box.appendChild(v);
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { if (entries[0].isIntersecting) play(); else v.pause(); }).observe(box);
+    } else play();
   }
   window.load3D = load3D;
 
@@ -180,10 +202,24 @@
      Dok posetilac kuca adresu, 3D scena može da je prati. */
   function initDomain() {
     var input = document.querySelector('#seo-provera [data-wa-url]');
-    if (!input) return;
-    input.addEventListener('input', function () {
+    var label = document.querySelector('[data-q3d] [data-domain]');
+    if (input) input.addEventListener('input', function () {
       window.dispatchEvent(new CustomEvent('wa:domain', { detail: input.value }));
     });
+    // Oznaka izvora u hero sceni prati adresu iz polja; dok se ništa ne kuca, piše „vasajt.rs“.
+    if (label) window.addEventListener('wa:domain', function (e) {
+      var d = String(e.detail || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[\/?#].*$/, '');
+      label.textContent = d ? d.slice(0, 40) : 'vasajt.rs';
+    });
+  }
+
+  /* ---------- Hero: „upit postaje odgovor“ ----------
+     Jednom, posle učitavanja stranice (da H1 ostane LCP). Bez JS i uz smanjeno kretanje CSS odmah prikazuje kraj. */
+  function initHeroScene() {
+    var scene = document.querySelector('[data-q3d]');
+    if (!scene) return;
+    var go = function () { requestAnimationFrame(function () { scene.classList.add('is-play'); }); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   }
 
   /* ---------- Usluge ----------
@@ -192,11 +228,17 @@
     var box = document.querySelector('[data-3d="usluge"]');
     var rows = document.querySelectorAll('.svc[data-k]');
     if (!box || !rows.length) return;
+    var t;
     function activate(row) {
       var k = row.getAttribute('data-k');
-      if (box.getAttribute('data-active') === k) return;
-      box.setAttribute('data-active', k);
       rows.forEach(function (r) { if (r === row) r.setAttribute('data-on', ''); else r.removeAttribute('data-on'); });
+      if (box.getAttribute('data-active') === k && !box.hasAttribute('data-switch')) return;
+      clearTimeout(t);
+      if (box.getAttribute('data-video') === 'on' && !reduceMotion.matches) {
+        // Video: zatamni (200 ms), pomeri na novu četvrtinu, pa ga vrati.
+        box.setAttribute('data-switch', '');
+        t = setTimeout(function () { box.setAttribute('data-active', k); box.removeAttribute('data-switch'); }, 200);
+      } else box.setAttribute('data-active', k);
     }
     rows.forEach(function (row) {
       row.addEventListener('mouseenter', function () { activate(row); });
@@ -390,6 +432,6 @@
     });
   }
 
-  function boot() { init3D(); initDomain(); initCompare(); initServices(); initWorks(); initTabs(); initVideo(); initMiniTools(); initFaq(); initCta(); }
+  function boot() { init3D(); initDomain(); initHeroScene(); initCompare(); initServices(); initWorks(); initTabs(); initVideo(); initMiniTools(); initFaq(); initCta(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
