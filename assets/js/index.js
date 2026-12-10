@@ -115,6 +115,29 @@
     });
   }
 
-  function boot() { init3D(); initWorks(); initFaq(); }
+  /* ---------- Google nekad i sad (klizač) ----------
+     Nativni range input radi mišem, prstom i tastaturom sam.
+     JS samo upisuje vrednost u --compare-pos i menja upit. */
+  function initCompare() {
+    document.querySelectorAll('[data-compare]').forEach(function (root) {
+      var input = root.querySelector('.cmp__range');
+      if (!input) return;
+      var set = function (v) { root.style.setProperty('--compare-pos', v + '%'); };
+      input.addEventListener('input', function () { set(input.value); });
+      var btns = root.querySelectorAll('[data-q-btn]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.setAttribute('data-q', b.getAttribute('data-q-btn'));
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          input.value = 50;
+          set(50);
+        });
+      });
+      set(input.value);
+      root.setAttribute('data-ready', '');
+    });
+  }
+
+  function boot() { init3D(); initCompare(); initWorks(); initFaq(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

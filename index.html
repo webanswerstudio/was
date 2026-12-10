@@ -125,10 +125,6 @@ a:hover{color:var(--ink)}
 @keyframes orbr{to{transform:rotate(-360deg)}}
 @keyframes hglow{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
-/* ===== Tri koristi ===== */
-.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px 48px}
-.gain{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid var(--ink)}
-
 /* ===== Usluge ===== */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px 64px}
 .svc__i{display:flex;flex-direction:column;gap:16px;padding-top:28px;border-top:1px solid var(--line-3)}
@@ -167,18 +163,93 @@ a:hover{color:var(--ink)}
 .about__txt{flex:999 1 400px;min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px}
 .about__txt .txt{font-size:17px;line-height:1.7}
 
-/* ===== Google nekad i sad ===== */
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:stretch}
-.aio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 56px;align-items:center;padding:clamp(28px,4vw,40px);border-radius:28px;background:var(--ink);color:#fff}
-.aio__txt{display:flex;flex-direction:column;gap:16px}
-.aio__txt p{font-size:16px;line-height:1.7;color:#c3cecc;text-wrap:pretty}
-.aio__side{display:flex;flex-direction:column;gap:14px}
-.aio__ln{padding:4px 0 4px 16px;border-left:2px solid var(--teal-3);font-size:16px;line-height:1.55;color:#e6eceb}
-.aio__ln strong{font-family:var(--f-h);font-weight:600;color:#fff}
-.btn--dark{background:var(--teal-2);color:var(--ink);font-weight:700}
-.btn--dark:hover{background:#fff;color:var(--ink)}
-.btn--dline{background:transparent;color:#fff;border-color:#2f3a39}
-.btn--dline:hover{background:transparent;color:var(--teal-3);border-color:var(--teal-3)}
+/* ===== Google nekad i sad (klizač) ===== */
+@property --compare-pos{syntax:'<percentage>';inherits:true;initial-value:50%}
+.cmp{--compare-pos:50%;display:flex;flex-direction:column;gap:14px;transition:--compare-pos .16s ease-out}
+.cmp__qs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cmp:not([data-ready]) .cmp__qs{visibility:hidden}
+.cmp__qs-h{margin-right:4px;font-size:15px;color:var(--ink-3)}
+.cmp__qb{min-height:40px;padding:8px 14px;border:1px solid var(--line-3);border-radius:10px;background:#fff;color:var(--ink-2);font:500 15px/1.2 var(--f-b);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.cmp__qb:hover{border-color:var(--teal);color:var(--teal-dk)}
+.cmp__qb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cmp__stage{position:relative;display:grid;border:1px solid var(--line-3);border-radius:18px;overflow:hidden;background:#fff;touch-action:pan-y}
+.cmp__layer{grid-area:1/1;min-width:0;padding:60px clamp(16px,3vw,36px) 28px;background:#fff}
+.cmp__then{z-index:1;background:#f6f7f7;clip-path:inset(0 calc(100% - var(--compare-pos)) 0 0)}
+.cmp__vs{display:grid}
+.cmp__v{grid-area:1/1;min-width:0;visibility:hidden}
+.cmp[data-q="patike"] [data-v="patike"],.cmp[data-q="stomatolog"] [data-v="stomatolog"],.cmp[data-q="izrada"] [data-v="izrada"]{visibility:visible}
+.cmp__lbl{position:absolute;top:14px;z-index:2;padding:4px 10px;border:1px solid var(--line-3);border-radius:6px;background:#fff;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink-2);pointer-events:none}
+.cmp__lbl--then{left:14px}
+.cmp__lbl--now{right:14px}
+.cmp__line{position:absolute;top:0;bottom:0;left:var(--compare-pos);z-index:3;width:2px;margin-left:-1px;background:var(--teal);pointer-events:none}
+.cmp__handle{position:absolute;top:clamp(110px,50%,320px);left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid var(--teal);border-radius:50%;background:#fff;box-shadow:0 6px 18px -8px rgba(12,15,15,.45);visibility:hidden}
+.cmp__handle::before,.cmp__handle::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-4px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal)}
+.cmp__handle::before{left:11px;transform:rotate(45deg)}
+.cmp__handle::after{right:11px;transform:rotate(-135deg)}
+.cmp[data-ready] .cmp__handle{visibility:visible}
+.cmp:has(.cmp__range:focus-visible) .cmp__handle{outline:3px solid var(--teal);outline-offset:3px}
+.cmp__range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none;background:transparent}
+.cmp__range::-webkit-slider-runnable-track{height:100%;background:transparent}
+.cmp__range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;background:transparent}
+.cmp__range::-moz-range-thumb{width:44px;height:100%;border:0;background:transparent}
+.cmp:not([data-ready]) .cmp__range{display:none}
+.cmp__note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.cmp{transition:none}}
+
+/* izgled pretrage u ilustraciji */
+.s-bar{display:flex;align-items:center;gap:12px;max-width:560px;margin-bottom:24px;padding:9px 16px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 2px 8px -4px rgba(12,15,15,.25);font-size:14px;color:var(--ink)}
+.s-bar .ms{margin-left:auto;color:#4285f4}
+.s-logo{font:600 16px/1 var(--f-h);letter-spacing:-.01em}
+.s-logo b{font-weight:600}
+.s-logo b:nth-child(1),.s-logo b:nth-child(4){color:#4285f4}
+.s-logo b:nth-child(2),.s-logo b:nth-child(6){color:#ea4335}
+.s-logo b:nth-child(3){color:#fbbc05}
+.s-logo b:nth-child(5){color:#34a853}
+.s-list{display:flex;flex-direction:column;gap:16px;max-width:600px}
+.s-list li{display:flex;flex-direction:column;gap:3px;min-width:0}
+.s-list i{display:block;height:6px;width:78%;border-radius:3px;background:#e6eceb}
+.s-list li:nth-child(3n+2) i{width:64%}
+.s-list li:nth-child(3n) i{width:86%}
+.r-t{font-size:15px;font-weight:500;line-height:1.35;color:#1a0dab}
+.r-u{font-size:12px;line-height:1.4;color:#4d5156;overflow-wrap:anywhere}
+.s-old{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:24px 40px}
+.s-old .r-t{text-decoration:underline;text-underline-offset:2px}
+.s-old .r-u{color:#006621}
+.s-ads{display:flex;flex-direction:column;gap:14px;padding-left:20px;border-left:1px solid var(--line)}
+.s-ads__h{font-size:12px;color:#4d5156}
+.s-ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:16px 24px;margin-bottom:26px;padding:18px;border:1px solid #dbe5ee;border-radius:16px;background:#f5f8fc}
+.s-ai__a{display:flex;flex-direction:column;gap:10px}
+.s-ai__h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
+.s-ai__h .ms{color:#4285f4;font-variation-settings:'FILL' 1}
+.s-ai p{font-size:15px;line-height:1.6;color:var(--ink-2)}
+.s-ai mark{padding:1px 5px;border-radius:5px;background:#e6f5f3;color:var(--teal-dk);font-weight:700}
+.s-src{display:flex;flex-direction:column;gap:8px;padding:10px;border:2px solid var(--teal-2);border-radius:14px;background:#fff}
+.s-src li{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px}
+.s-src li.is-you{background:#e6f5f3}
+.s-src li.is-you .r-u{color:var(--teal-dk);font-weight:700}
+.s-src__t{font-size:13px;line-height:1.35;color:var(--ink-2)}
+.s-below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:24px;align-items:start}
+.s-paa{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.s-paa__h{padding-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.s-paa li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--ink-2)}
+.s-paa .ms{color:var(--ink-3)}
+@media (max-width:767px){
+  .cmp__layer{padding-top:56px}
+  .s-old,.s-ai,.s-below{grid-template-columns:minmax(0,1fr)}
+  .s-ads,.s-paa{display:none}
+  .s-ai{padding:14px}
+  .cmp__qs{flex-wrap:nowrap;overflow-x:auto;margin:-4px -24px 0;padding:4px 24px 6px;scrollbar-width:none}
+  .cmp__qs::-webkit-scrollbar{display:none}
+  .cmp__qs>*{flex:none}
+}
+
+/* tri koristi i pasus ispod klizača */
+.cmp-after{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.gains{display:flex;flex-direction:column;border-top:1px solid var(--line-3)}
+.gain{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--line-3)}
+.gain .txt{font-size:15px}
+.cmp-aio{font-size:17px;line-height:1.7;color:var(--ink-2);text-wrap:pretty}
+@media (max-width:900px){.cmp-after{grid-template-columns:minmax(0,1fr)}.gain{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Kome pomažemo ===== */
 .inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
@@ -586,22 +657,102 @@ a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap gains">
-    <div class="gain">
-      <h2 class="h3 h3--lg">Bolja pozicija na Google-u</h2>
-      <p class="txt">Tehnički čist sajt koji Google lako čita, indeksira i bolje rangira.</p>
+<section id="pretraga" class="sec" aria-labelledby="pretraga-h">
+  <div class="wrap stack">
+    <div class="head">
+      <h2 class="h2" id="pretraga-h">Google pretraga nekad i sad</h2>
+      <p class="lead">Ista pretraga, potpuno drugačija stranica. Danas odgovor često stiže pre prvog linka.</p>
     </div>
-    <div class="gain">
-      <h2 class="h3 h3--lg">Citiranje u AI odgovorima</h2>
-      <p class="txt">Sadržaj i struktura zbog kojih vas ChatGPT, Gemini i Google AI Overviews navode kao izvor.</p>
+    <div class="cmp" data-compare data-q="patike">
+      <div class="cmp__qs" role="group" aria-label="Primeri pretrage">
+        <span class="cmp__qs-h">Probajte upit:</span>
+        <button type="button" class="cmp__qb" data-q-btn="patike" aria-pressed="true">patike za trčanje</button>
+        <button type="button" class="cmp__qb" data-q-btn="stomatolog" aria-pressed="false">stomatolog Novi Beograd</button>
+        <button type="button" class="cmp__qb" data-q-btn="izrada" aria-pressed="false">izrada sajta cena</button>
+      </div>
+      <div class="cmp__stage" data-nosnippet>
+        <div class="cmp__layer cmp__now">
+          <h3 class="sr">Danas: odgovor veštačke inteligencije na vrhu, pa linkovi</h3>
+          <div class="cmp__vs">
+          <div class="cmp__v" data-v="patike">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">patike za trčanje</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-ai">
+              <div class="s-ai__a"><span class="s-ai__h"><span class="ms" aria-hidden="true">auto_awesome</span>AI Overview</span><p>Za trčanje birajte patike prema podlozi i dužini staze. Za asfalt su bolje lakše patike sa amortizacijom, a za trail one sa jačim đonom. U Srbiji ih nudi <mark>Vaša prodavnica</mark>, kao i specijalizovane sportske radnje.</p></div>
+              <ul class="s-src"><li class="is-you"><span class="r-u">vasaprodavnica.rs</span><span class="s-src__t">Patike za asfalt i trail</span></li><li><span class="r-u">blog-trcanje.rs</span><span class="s-src__t">Kako izabrati patike za trčanje</span></li><li><span class="r-u">marketplace.rs</span><span class="s-src__t">Muške i ženske patike za trčanje</span></li></ul>
+            </div>
+            <div class="s-below">
+              <ol class="s-list s-list--now"><li><span class="r-u">konkurent-sport.rs</span><span class="r-t">Patike za trčanje | Velika ponuda</span><i aria-hidden="true"></i></li><li><span class="r-u">marketplace.rs</span><span class="r-t">Muške i ženske patike za trčanje</span><i aria-hidden="true"></i></li><li><span class="r-u">outlet-shop.rs</span><span class="r-t">Patike za trčanje na akciji</span><i aria-hidden="true"></i></li></ol>
+              <div class="s-paa"><span class="s-paa__h">Ljudi takođe pitaju</span><ul><li>Koje patike su najbolje za asfalt?<span class="ms" aria-hidden="true">expand_more</span></li><li>Koliko traju patike za trčanje?<span class="ms" aria-hidden="true">expand_more</span></li><li>Da li su skuplje patike bolje?<span class="ms" aria-hidden="true">expand_more</span></li></ul></div>
+            </div>
+          </div>
+          <div class="cmp__v" data-v="stomatolog">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">stomatolog Novi Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-ai">
+              <div class="s-ai__a"><span class="s-ai__h"><span class="ms" aria-hidden="true">auto_awesome</span>AI Overview</span><p>Na Novom Beogradu radi više stomatoloških ordinacija. <mark>Vaša ordinacija</mark> u Bloku 45 radi i subotom i ima online zakazivanje. Pre posete proverite cenovnik i ocene pacijenata.</p></div>
+              <ul class="s-src"><li class="is-you"><span class="r-u">vasa-ordinacija.rs</span><span class="s-src__t">Stomatološka ordinacija, Blok 45</span></li><li><span class="r-u">imenik-ordinacija.rs</span><span class="s-src__t">Stomatolozi Novi Beograd</span></li><li><span class="r-u">zdravlje-portal.rs</span><span class="s-src__t">Kako izabrati stomatologa</span></li></ul>
+            </div>
+            <div class="s-below">
+              <ol class="s-list s-list--now"><li><span class="r-u">dental-centar-nbg.rs</span><span class="r-t">Dental centar Novi Beograd</span><i aria-hidden="true"></i></li><li><span class="r-u">osmeh-dent.rs</span><span class="r-t">Estetska stomatologija Osmeh</span><i aria-hidden="true"></i></li><li><span class="r-u">imenik-firmi.rs</span><span class="r-t">Stomatolog Novi Beograd: adrese i telefoni</span><i aria-hidden="true"></i></li></ol>
+              <div class="s-paa"><span class="s-paa__h">Ljudi takođe pitaju</span><ul><li>Koliko košta pregled kod stomatologa?<span class="ms" aria-hidden="true">expand_more</span></li><li>Koja ordinacija radi subotom?<span class="ms" aria-hidden="true">expand_more</span></li><li>Može li pregled bez zakazivanja?<span class="ms" aria-hidden="true">expand_more</span></li></ul></div>
+            </div>
+          </div>
+          <div class="cmp__v" data-v="izrada">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">izrada sajta cena</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-ai">
+              <div class="s-ai__a"><span class="s-ai__h"><span class="ms" aria-hidden="true">auto_awesome</span>AI Overview</span><p>Cena izrade sajta zavisi od broja stranica, dizajna i funkcija. Jednostavan sajt za firmu košta manje od online prodavnice. <mark>Vaš studio</mark> na svom sajtu jasno navodi šta ulazi u cenu i koliko traje izrada.</p></div>
+              <ul class="s-src"><li class="is-you"><span class="r-u">vas-studio.rs</span><span class="s-src__t">Izrada sajta: cena i šta dobijate</span></li><li><span class="r-u">sajt-za-firmu.rs</span><span class="s-src__t">Koliko košta sajt za firmu?</span></li><li><span class="r-u">forum-it.rs</span><span class="s-src__t">Kolika je realna cena sajta?</span></li></ul>
+            </div>
+            <div class="s-below">
+              <ol class="s-list s-list--now"><li><span class="r-u">web-agencija.rs</span><span class="r-t">Izrada web sajtova | Cenovnik</span><i aria-hidden="true"></i></li><li><span class="r-u">dizajn-studio.rs</span><span class="r-t">Web dizajn i izrada sajtova Beograd</span><i aria-hidden="true"></i></li><li><span class="r-u">jeftini-sajtovi.rs</span><span class="r-t">Izrada sajta od 99 € | Gotov za 3 dana</span><i aria-hidden="true"></i></li></ol>
+              <div class="s-paa"><span class="s-paa__h">Ljudi takođe pitaju</span><ul><li>Koliko traje izrada sajta?<span class="ms" aria-hidden="true">expand_more</span></li><li>Šta ulazi u cenu sajta?<span class="ms" aria-hidden="true">expand_more</span></li><li>WordPress ili sajt po meri?<span class="ms" aria-hidden="true">expand_more</span></li></ul></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="cmp__layer cmp__then">
+          <h3 class="sr">Nekad: deset plavih linkova</h3>
+          <div class="cmp__vs">
+          <div class="cmp__v" data-v="patike">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">patike za trčanje</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-old">
+              <ol class="s-list"><li><span class="r-t">Patike za trčanje | Velika ponuda</span><i aria-hidden="true"></i><span class="r-u">konkurent-sport.rs</span></li><li><span class="r-t">Muške i ženske patike za trčanje</span><i aria-hidden="true"></i><span class="r-u">marketplace.rs › sport</span></li><li><span class="r-t">Kako izabrati patike za trčanje</span><i aria-hidden="true"></i><span class="r-u">blog-trcanje.rs</span></li><li><span class="r-t">Patike za trčanje na akciji</span><i aria-hidden="true"></i><span class="r-u">outlet-shop.rs</span></li><li><span class="r-t">10 najboljih patika za trčanje</span><i aria-hidden="true"></i><span class="r-u">sportski-magazin.rs</span></li><li><span class="r-t">Koje patike za asfalt? Iskustva</span><i aria-hidden="true"></i><span class="r-u">forum-trkaci.rs › tema</span></li><li><span class="r-t">Patike za trčanje, svi brendovi</span><i aria-hidden="true"></i><span class="r-u">mega-sport.rs</span></li><li><span class="r-t">Patike za asfalt i trail</span><i aria-hidden="true"></i><span class="r-u">vasaprodavnica.rs</span></li><li><span class="r-t">Uporedi cene: patike za trčanje</span><i aria-hidden="true"></i><span class="r-u">cenovnik.rs</span></li><li><span class="r-t">Patike za trčanje | Oglasi</span><i aria-hidden="true"></i><span class="r-u">oglasi.rs › sport</span></li></ol>
+              <div class="s-ads"><span class="s-ads__h">Sponzorisani linkovi</span><ul class="s-list"><li><span class="r-t">Patike za trčanje -30%</span><i aria-hidden="true"></i><span class="r-u">oglas-shop.rs</span></li><li><span class="r-t">Dostava patika za 24 sata</span><i aria-hidden="true"></i><span class="r-u">brza-dostava.rs</span></li></ul></div>
+            </div>
+          </div>
+          <div class="cmp__v" data-v="stomatolog">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">stomatolog Novi Beograd</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-old">
+              <ol class="s-list"><li><span class="r-t">Stomatolozi Novi Beograd | Imenik</span><i aria-hidden="true"></i><span class="r-u">imenik-ordinacija.rs › beograd</span></li><li><span class="r-t">Dental centar Novi Beograd</span><i aria-hidden="true"></i><span class="r-u">dental-centar-nbg.rs</span></li><li><span class="r-t">Stomatolog Novi Beograd: adrese i telefoni</span><i aria-hidden="true"></i><span class="r-u">imenik-firmi.rs</span></li><li><span class="r-t">Preporuka za zubara na Novom Beogradu?</span><i aria-hidden="true"></i><span class="r-u">forum-roditelji.rs › zdravlje</span></li><li><span class="r-t">Estetska stomatologija Osmeh</span><i aria-hidden="true"></i><span class="r-u">osmeh-dent.rs</span></li><li><span class="r-t">Kako izabrati stomatologa</span><i aria-hidden="true"></i><span class="r-u">zdravlje-portal.rs</span></li><li><span class="r-t">Stomatolozi u blizini</span><i aria-hidden="true"></i><span class="r-u">mapa-grada.rs</span></li><li><span class="r-t">Implanti po povoljnim cenama</span><i aria-hidden="true"></i><span class="r-u">dentalni-turizam.rs</span></li><li><span class="r-t">Stomatološka ordinacija | Blok 45</span><i aria-hidden="true"></i><span class="r-u">vasa-ordinacija.rs</span></li><li><span class="r-t">Zubna ordinacija, Novi Beograd</span><i aria-hidden="true"></i><span class="r-u">zubar-nbg.rs</span></li></ol>
+              <div class="s-ads"><span class="s-ads__h">Sponzorisani linkovi</span><ul class="s-list"><li><span class="r-t">Hitna stomatološka pomoć 0–24</span><i aria-hidden="true"></i><span class="r-u">hitni-zubar.rs</span></li><li><span class="r-t">Beljenje zuba -20%</span><i aria-hidden="true"></i><span class="r-u">dental-akcija.rs</span></li></ul></div>
+            </div>
+          </div>
+          <div class="cmp__v" data-v="izrada">
+            <div class="s-bar"><span class="s-logo" aria-hidden="true"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="s-q">izrada sajta cena</span><span class="ms" aria-hidden="true">search</span></div>
+            <div class="s-old">
+              <ol class="s-list"><li><span class="r-t">Izrada sajta od 99 € | Gotov za 3 dana</span><i aria-hidden="true"></i><span class="r-u">jeftini-sajtovi.rs</span></li><li><span class="r-t">Izrada web sajtova | Cenovnik</span><i aria-hidden="true"></i><span class="r-u">web-agencija.rs</span></li><li><span class="r-t">Izrada sajta: ponude programera</span><i aria-hidden="true"></i><span class="r-u">freelance-oglasi.rs</span></li><li><span class="r-t">Koliko košta sajt za firmu?</span><i aria-hidden="true"></i><span class="r-u">sajt-za-firmu.rs</span></li><li><span class="r-t">Kolika je realna cena sajta?</span><i aria-hidden="true"></i><span class="r-u">forum-it.rs › tema</span></li><li><span class="r-t">Web dizajn i izrada sajtova Beograd</span><i aria-hidden="true"></i><span class="r-u">dizajn-studio.rs</span></li><li><span class="r-t">Hosting, domen i sajt u paketu</span><i aria-hidden="true"></i><span class="r-u">hosting-paketi.rs</span></li><li><span class="r-t">Napravite sajt sami, besplatno</span><i aria-hidden="true"></i><span class="r-u">sajt-graditelj.rs</span></li><li><span class="r-t">Najbolje agencije za izradu sajtova</span><i aria-hidden="true"></i><span class="r-u">uporedi-agencije.rs</span></li><li><span class="r-t">Izrada sajta: cena i šta dobijate</span><i aria-hidden="true"></i><span class="r-u">vas-studio.rs</span></li></ol>
+              <div class="s-ads"><span class="s-ads__h">Sponzorisani linkovi</span><ul class="s-list"><li><span class="r-t">Sajt za firmu za 7 dana</span><i aria-hidden="true"></i><span class="r-u">brzi-sajt.rs</span></li><li><span class="r-t">Online prodavnica, ključ u ruke</span><i aria-hidden="true"></i><span class="r-u">shop-paket.rs</span></li></ul></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <span class="cmp__lbl cmp__lbl--then" aria-hidden="true">Nekad</span>
+        <span class="cmp__lbl cmp__lbl--now" aria-hidden="true">Danas</span>
+        <span class="cmp__line" aria-hidden="true"><span class="cmp__handle"></span></span>
+        <input class="cmp__range" type="range" min="0" max="100" step="1" value="50" autocomplete="off" aria-label="Uporedi pretragu nekad i danas">
+      </div>
+      <p class="cmp__note">Ilustracija</p>
     </div>
-    <div class="gain">
-      <h2 class="h3 h3--lg">Više konverzija</h2>
-      <p class="txt">Dizajn koji vodi posetioca ka pozivu, upitu ili kupovini bez lutanja.</p>
+    <div class="cmp-after">
+      <div class="gains">
+        <div class="gain"><h3 class="h3">Bolja pozicija na Google-u</h3><p class="txt">Tehnički čist sajt koji Google lako čita, indeksira i bolje rangira.</p></div>
+        <div class="gain"><h3 class="h3">Citiranje u AI odgovorima</h3><p class="txt">Sadržaj i struktura zbog kojih vas ChatGPT, Gemini i Google AI Overviews navode kao izvor.</p></div>
+        <div class="gain"><h3 class="h3">Više konverzija</h3><p class="txt">Dizajn koji vodi posetioca ka pozivu, upitu ili kupovini bez lutanja.</p></div>
+      </div>
+      <p class="cmp-aio">AI Overview je sažetak koji veštačka inteligencija pravi iz više sajtova i prikazuje na vrhu pretrage, sa linkovima ka izvorima. Mnogi korisnici dobiju odgovor i ne kliknu dalje. Ako vaš sajt nije među izvorima, ostajete ispod odgovora, čak i kada ste na prvoj strani. Isto važi za ChatGPT, Gemini i druge AI alate. SEO vas dovodi na prvu stranu. <a href="geo-optimizacija" class="u">GEO i AEO</a> vas stavljaju u sam odgovor.</p>
     </div>
   </div>
 </section>
+
 
 <section id="usluge" class="sec sec--soft">
   <div class="wrap stack">
@@ -723,57 +874,6 @@ a:hover{color:var(--ink)}
       <p class="txt">Zdravo, ja sam Vuk Stojković, tehnički SEO stručnjak iz Beograda. Više od četiri godine radim za međunarodne kompanije Finixio, Clickout Media i Nexplay Media, na velikim sajtovima u crypto i iGaming industriji, gde je konkurencija na Google-u najjača.</p>
       <p class="txt">Pre SEO-a sam četiri godine radio u knjižari, sa kupcima, porudžbinama i zalihama. Zato znam šta vlasniku firme treba: sajt koji donosi upite.</p>
       <a href="o-nama" class="more">Više o meni <span class="ms" aria-hidden="true">arrow_forward</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="pretraga" class="sec sec--soft">
-  <div class="wrap stack">
-    <div class="head">
-      <h2 class="h2">Google pretraga nekad i sad</h2>
-      <p class="lead">Ista pretraga, potpuno drugačija stranica. Danas odgovor često stiže pre prvog linka.</p>
-    </div>
-    <div class="cmp">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Lexend;font-weight:700;font-size:30px;letter-spacing:-0.02em;color:#6b7675">Nekad</span><span style="font-size:16px;color:#4a5554">Oglasi i deset plavih linkova. Klik je bio jedini put do odgovora.</span></div>
-        <div style="padding:24px;background:#fbfcfc;border:1px solid #e3ecea;border-radius:24px;box-shadow:0 30px 60px -40px rgba(12,15,15,0.35);display:flex;flex-direction:column;gap:18px;flex:1;filter:saturate(0.6)">
-          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e3ecea;border-radius:999px;box-shadow:0 4px 12px -8px rgba(12,15,15,0.25)"><span style="font-family:Lexend;font-weight:600;font-size:15px"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span><span style="flex:1;font-size:14px;color:#0c0f0f">patike za trčanje</span><span class="ms" style="color:#4285f4" aria-hidden="true">search</span></div>
-          <div style="display:flex;flex-direction:column;gap:3px;padding-bottom:14px;border-bottom:1px solid #eef3f2"><div style="font-size:11px;color:#4a5554"><strong style="color:#0c0f0f">Sponzorisano</strong> · oglas-shop.rs</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Patike za trčanje | Akcija -30%</div><div style="height:6px;width:80%;border-radius:3px;background:#eef3f2"></div></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">konkurent-sport.rs</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Patike za trčanje | Velika ponuda</div><div style="height:6px;width:88%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:70%;border-radius:3px;background:#eef3f2"></div></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">marketplace.rs › sport</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Muške i ženske patike za trčanje</div><div style="height:6px;width:76%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:58%;border-radius:3px;background:#eef3f2"></div></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">blog-trcanje.rs</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Kako izabrati patike za trčanje</div><div style="height:6px;width:82%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:64%;border-radius:3px;background:#eef3f2"></div></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">outlet-shop.rs</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Patike za trčanje na akciji</div><div style="height:6px;width:70%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:52%;border-radius:3px;background:#eef3f2"></div></div>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Lexend;font-weight:700;font-size:30px;letter-spacing:-0.02em;color:#0d7f76">Sad</span><span style="font-size:16px;color:#4a5554">Odgovor stiže na vrhu stranice, pre prvog linka, sa izvorima koje je AI izabrao.</span></div>
-        <div style="padding:24px;background:#ffffff;border:2px solid #1aa89d;border-radius:24px;box-shadow:0 30px 60px -40px rgba(12,15,15,0.35);display:flex;flex-direction:column;gap:18px;flex:1">
-          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #e3ecea;border-radius:999px;box-shadow:0 4px 12px -8px rgba(12,15,15,0.25)"><span style="font-family:Lexend;font-weight:600;font-size:15px"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span><span style="flex:1;font-size:14px;color:#0c0f0f">patike za trčanje</span><span class="ms" style="color:#4285f4" aria-hidden="true">search</span></div>
-          <div style="padding:18px;border-radius:16px;background:#f3f8fc;border:1px solid #dbe9f5;display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0c0f0f"><span class="ms" style="color:#4285f4;font-variation-settings:'FILL' 1" aria-hidden="true">auto_awesome</span>AI Overview</div>
-            <p style="font-size:14px;line-height:1.6;color:#2b3433">Za trčanje birajte patike prema podlozi i dužini staze. Za asfalt su bolje lakše patike sa amortizacijom, a za trail one sa jačim đonom. U Srbiji ih nude <span style="padding:1px 6px;border-radius:6px;background:#e6f5f3;color:#0a6a62;font-weight:700">Vaša prodavnica</span> i specijalizovane sportske radnje.</p>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-              <div style="padding:10px;border-radius:10px;background:#ffffff;border:2px solid #1aa89d;display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;font-weight:700;color:#0d7f76;overflow-wrap:anywhere">vasaprodavnica.rs</div><div style="height:5px;border-radius:3px;background:#e6f5f3"></div><div style="height:5px;width:70%;border-radius:3px;background:#e6f5f3"></div></div>
-              <div style="padding:10px;border-radius:10px;background:#ffffff;border:1px solid #e3ecea;display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;font-weight:600;color:#6b7675;overflow-wrap:anywhere">blog-trcanje.rs</div><div style="height:5px;border-radius:3px;background:#eef3f2"></div><div style="height:5px;width:70%;border-radius:3px;background:#eef3f2"></div></div>
-              <div style="padding:10px;border-radius:10px;background:#ffffff;border:1px solid #e3ecea;display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;font-weight:600;color:#6b7675;overflow-wrap:anywhere">marketplace.rs</div><div style="height:5px;border-radius:3px;background:#eef3f2"></div><div style="height:5px;width:70%;border-radius:3px;background:#eef3f2"></div></div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">konkurent-sport.rs</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Patike za trčanje | Velika ponuda</div><div style="height:6px;width:88%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:70%;border-radius:3px;background:#eef3f2"></div></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;color:#4a5554">marketplace.rs › sport</div><div style="font-size:14px;font-weight:500;color:#1a0dab">Muške i ženske patike za trčanje</div><div style="height:6px;width:76%;border-radius:3px;background:#eef3f2"></div><div style="height:6px;width:58%;border-radius:3px;background:#eef3f2"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="aio">
-      <div class="aio__txt">
-        <h3 class="h3 h3--lg">Odgovor koji Google sastavlja umesto korisnika</h3>
-        <p>AI Overview je sažetak koji veštačka inteligencija pravi iz više sajtova i prikazuje na vrhu pretrage, sa linkovima ka izvorima. Mnogi korisnici dobiju odgovor i ne kliknu dalje.</p>
-        <p>Ako vaš sajt nije među izvorima, ostajete ispod odgovora, čak i kada ste na prvoj strani. Isto važi za ChatGPT, Gemini i druge AI alate.</p>
-      </div>
-      <div class="aio__side">
-        <p class="aio__ln"><strong>SEO</strong> vas dovodi na prvu stranu.</p>
-        <p class="aio__ln"><strong>GEO i AEO</strong> vas stavljaju u sam odgovor.</p>
-        <div class="row"><a href="kontakt" class="btn btn--dark">Zatraži analizu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="geo-optimizacija" class="btn btn--dline">GEO optimizacija</a></div>
-      </div>
     </div>
   </div>
 </section>
