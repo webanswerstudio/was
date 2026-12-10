@@ -204,6 +204,192 @@
     });
   }
 
-  function boot() { init3D(); initDomain(); initCompare(); initServices(); initWorks(); initTabs(); initFaq(); }
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Ko stoji iza: video se učitava tek na klik ---------- */
+  function initVideo() {
+    document.querySelectorAll('[data-video]').forEach(function (box) {
+      var a = box.querySelector('[data-video-src]');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var img = box.querySelector('img');
+        var v = document.createElement('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        v.setAttribute('poster', img.getAttribute('src'));
+        v.setAttribute('width', img.getAttribute('width'));
+        v.setAttribute('height', img.getAttribute('height'));
+        v.setAttribute('aria-label', 'Kratak uvod, Vuk Stojković');
+        var src = document.createElement('source');
+        src.src = a.getAttribute('data-video-src');
+        src.type = 'video/mp4';
+        v.appendChild(src);
+        var vtt = a.getAttribute('data-video-vtt');
+        if (vtt) {
+          var tr = document.createElement('track');
+          tr.kind = 'captions'; tr.src = vtt; tr.srclang = 'sr'; tr.label = 'Srpski'; tr.default = true;
+          v.appendChild(tr);
+        }
+        src.addEventListener('error', function () {
+          if (v.parentNode) v.replaceWith(img);
+          var m = document.createElement('p');
+          m.className = 'vid__msg';
+          m.setAttribute('role', 'status');
+          m.textContent = 'Video trenutno nije dostupan.';
+          box.appendChild(m);
+        });
+        img.replaceWith(v);
+        a.remove();
+        v.focus();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+  }
+
+  /* ---------- Besplatni alati: četiri mini-alata ---------- */
+  function initMiniTools() {
+    // SERP pregled: Google seče naslov duži od oko 600 px (20px Arial), opis oko 920 px (14px Arial).
+    var t = $('serp-title'), d = $('serp-desc'), u = $('serp-url');
+    if (t && d && u) {
+      var ctx = document.createElement('canvas').getContext('2d');
+      var W = function (txt, font) { ctx.font = font; return ctx.measureText(txt).width; };
+      var cutTo = function (txt, font, lim) {
+        if (W(txt, font) <= lim) return txt;
+        var x = txt;
+        while (x.length && W(x + ' …', font) > lim) x = x.slice(0, -1);
+        var sp = x.lastIndexOf(' ');
+        return (sp > x.length * 0.6 ? x.slice(0, sp) : x).replace(/[\s|,.:;-]+$/, '') + ' …';
+      };
+      var serp = function () {
+        var title = t.value.replace(/\s+/g, ' ').trim(), desc = d.value.replace(/\s+/g, ' ').trim();
+        var url = u.value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+        var px = Math.round(W(title, '20px Arial'));
+        $('serp-o-url').textContent = url ? url.split('/').filter(Boolean).join(' › ') : 'vasajt.rs';
+        $('serp-o-title').textContent = title ? cutTo(title, '20px Arial', 600) : 'Naslov stranice';
+        $('serp-o-desc').textContent = desc ? cutTo(desc, '14px Arial', 920) : 'Opis stranice.';
+        var bar = $('serp-fill').parentElement.parentElement;
+        $('serp-fill').style.width = Math.min(100, px / 6) + '%';
+        $('serp-px').textContent = 'oko ' + px + ' od 600 px';
+        var state = !title ? 'ok' : px > 600 ? 'bad' : px > 560 ? 'warn' : 'ok';
+        bar.setAttribute('data-state', state);
+        $('serp-px-note').textContent = !title ? 'Upišite naslov.'
+          : state === 'bad' ? 'Google će skratiti naslov. Skratite ga za oko ' + (px - 600) + ' px.'
+          : state === 'warn' ? 'Naslov je blizu granice. Na nekim ekranima biće skraćen.'
+          : 'Naslov staje u rezultat.';
+      };
+      [t, d, u].forEach(function (el) { el.addEventListener('input', serp); });
+      serp();
+    }
+
+    // robots.txt: isključen prekidač znači da je bot blokiran.
+    var dom = $('rb-domain'), bots = document.querySelectorAll('[data-bot]');
+    if (dom && bots.length) {
+      var robots = function () {
+        var host = dom.value.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+        var blocked = [].filter.call(bots, function (b) { return !b.checked; }).map(function (b) { return b.getAttribute('data-bot'); });
+        var out = ['# robots.txt' + (host ? ' za ' + host : ''), '', 'User-agent: *', 'Allow: /'];
+        if (blocked.length) {
+          out.push('', '# AI botovi: blokiran pristup');
+          blocked.forEach(function (b) { out.push('User-agent: ' + b); });
+          out.push('Disallow: /');
+        }
+        if (host) out.push('', 'Sitemap: https://' + host + '/sitemap.xml');
+        $('rb-out').textContent = out.join('\n');
+      };
+      dom.addEventListener('input', robots);
+      bots.forEach(function (b) { b.addEventListener('change', robots); });
+      robots();
+    }
+
+    // Schema: deo JSON-LD za lokalnu firmu.
+    var type = $('sc-type'), name = $('sc-name'), city = $('sc-city');
+    if (type && name && city) {
+      var schema = function () {
+        var o = { '@context': 'https://schema.org', '@type': type.value, name: name.value.trim() || 'Naziv firme', address: { '@type': 'PostalAddress', addressLocality: city.value.trim() || 'Beograd', addressCountry: 'RS' } };
+        $('sc-out').textContent = JSON.stringify(o, null, 2);
+      };
+      [type, name, city].forEach(function (el) { el.addEventListener('input', schema); el.addEventListener('change', schema); });
+      schema();
+    }
+
+    // llms.txt: ime sajta i tri stranice.
+    var ln = $('ll-name'), lt = document.querySelectorAll('[data-ll-t]'), lu = document.querySelectorAll('[data-ll-u]');
+    if (ln && lt.length) {
+      var llms = function () {
+        var out = ['# ' + (ln.value.trim() || 'Naziv sajta'), '', '## Stranice', ''];
+        lu.forEach(function (urlEl, i) {
+          var url = urlEl.value.trim();
+          if (!url) return;
+          out.push('- [' + ((lt[i].value.trim() || url).replace(/[\[\]]/g, '')) + '](' + url + ')');
+        });
+        $('ll-out').textContent = out.join('\n');
+      };
+      [ln].concat([].slice.call(lt), [].slice.call(lu)).forEach(function (el) { el.addEventListener('input', llms); });
+      llms();
+    }
+
+    // Kopiraj
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pre = $(btn.getAttribute('data-copy')), st = btn.closest('.tout').querySelector('.tout__st');
+        var txt = pre.textContent;
+        var done = function (ok) {
+          st.textContent = ok ? 'Kopirano.' : 'Kopiranje nije uspelo. Označite tekst ručno.';
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { st.textContent = ''; }, 2500);
+        };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+        else {
+          var ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          ta.remove();
+          done(ok);
+        }
+      });
+    });
+  }
+
+  /* ---------- Završni poziv: forma (Web3Forms), adresa iz provere ---------- */
+  function initCta() {
+    var f = document.querySelector('[data-cta-form]');
+    if (!f) return;
+    var site = f.querySelector('[name="sajt"]'), mail = f.querySelector('[name="email"]');
+    var st = f.querySelector('.cta-form__st'), btn = f.querySelector('[type="submit"]'), label = btn.textContent;
+    var prefill = function (v) { if (v && !site.value.trim()) site.value = v; };
+    try { prefill(sessionStorage.getItem('wa-sajt')); } catch (e) {}
+    window.addEventListener('wa:checked', function (e) { prefill(e.detail && e.detail.host); });
+    var say = function (type, text) { st.setAttribute('data-type', type); st.textContent = text; };
+    // Uz JS poruke o greškama piše forma (na srpskom); bez JS ostaje provera pregledača.
+    f.noValidate = true;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = mail.value.trim();
+      if (!site.value.trim() || site.value.indexOf('.') < 0) { say('err', 'Upišite adresu sajta, npr. vasajt.rs.'); site.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('err', 'Upišite ispravnu mejl adresu.'); mail.focus(); return; }
+      if (f.querySelector('[name="botcheck"]').checked) return;
+      btn.disabled = true;
+      btn.textContent = 'Šaljem…';
+      var data = {};
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.success) throw new Error('neuspeh');
+          say('ok', 'Hvala! Javljam se u roku od 24 sata na ' + email + '.');
+          f.reset();
+          try { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'pocetna_forma' }); } catch (x) {}
+        })
+        .catch(function () { say('err', 'Slanje nije uspelo. Pišite mi direktno na webanswerstudio@gmail.com.'); })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  }
+
+  function boot() { init3D(); initDomain(); initCompare(); initServices(); initWorks(); initTabs(); initVideo(); initMiniTools(); initFaq(); initCta(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
