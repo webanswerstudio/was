@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="assets/img/logo-web-answer-studio.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..500,0..1,0&amp;icon_names=add,ads_click,apartment,arrow_downward,arrow_forward,auto_awesome,call,category,check_circle,data_object,description,design_services,expand_more,fact_check,flag,groups,hourglass_top,inventory_2,location_on,mail,manage_search,medical_services,menu_book,public,redeem,remove,restaurant,search,search_off,shopping_bag,shopping_cart,smart_toy,spa,storefront,support_agent,touch_app,travel_explore&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..500,0..1,0&amp;icon_names=add,ads_click,apartment,arrow_downward,arrow_forward,arrow_outward,auto_awesome,call,category,check_circle,data_object,description,design_services,expand_more,fact_check,flag,groups,hourglass_top,inventory_2,location_on,mail,manage_search,medical_services,menu_book,public,redeem,remove,restaurant,search,search_off,shopping_bag,shopping_cart,smart_toy,spa,storefront,support_agent,touch_app,travel_explore&amp;display=block">
 <link rel="stylesheet" href="assets/css/seo-provera.css">
 <style>
 /* ===== Osnova ===== */
@@ -133,6 +133,30 @@ a:hover{color:var(--ink)}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px 64px}
 .svc__i{display:flex;flex-direction:column;gap:16px;padding-top:28px;border-top:1px solid var(--line-3)}
 .svc__i .ticks{flex:1}
+
+/* ===== Radovi ===== */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 40px;align-items:start}
+.work{display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:110px}
+.work__shot{display:block;margin-bottom:8px;border:1px solid var(--line-3);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 24px 48px -36px rgba(12,15,15,.45)}
+.work__shot:hover{color:var(--ink)}
+.work__shot:focus-visible{outline-offset:4px}
+.work__bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--soft);font-size:12px;color:var(--mute)}
+.work__bar i{width:9px;height:9px;border-radius:50%;background:#d5dedc}
+.work__bar b{margin-left:8px;font-weight:500}
+.work__view{display:block;aspect-ratio:4/5;overflow:hidden;container-type:size;background:var(--soft)}
+.work__view img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.work__shot:hover img,.work__shot:focus-visible img,.work__shot[data-play] img{transform:translateY(calc(-100% + 100cqh));transition:transform var(--dur,7s) cubic-bezier(.45,.05,.55,.95)}
+.work__name{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.work__name .more{font-size:15px}
+.work__facts{display:flex;flex-direction:column;margin-top:4px;border-top:1px solid var(--line)}
+.work__facts div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.work__facts dt{color:var(--mute)}
+.work__facts dd{margin:0;color:var(--ink-2)}
+.work__facts div:has(dd:empty){display:none}
+.work__quote{margin:8px 0 0}
+.work__quote:empty{display:none}
+@media (max-width:767px){.work__view{aspect-ratio:1/1}}
+@media (prefers-reduced-motion:reduce){.work__view img{transform:none!important}}
 
 /* ===== O meni ===== */
 .about{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
@@ -571,6 +595,80 @@ a:hover{color:var(--ink)}
         <p class="txt">Sajt za lokalni biznis, online prodavnicu ili portfolio, sa SEO osnovom od prvog dana.</p>
         <ul class="ticks"><li>Dizajn po meri i mobilna verzija</li><li>Osnovni SEO paket</li><li>Blog, kategorije i više jezika</li></ul>
         <div class="row"><a href="kontakt" class="btn">Zatraži ponudu <span class="ms" aria-hidden="true">arrow_forward</span></a><a href="izrada-sajtova" class="btn btn--line">Saznajte više</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="radovi" class="sec" aria-labelledby="radovi-h">
+  <div class="wrap stack">
+    <div class="head">
+      <h2 class="h2" id="radovi-h">Radovi</h2>
+      <p class="lead">Tri sajta koje sam napravio, za tri različita posla. Pređite mišem preko ekrana ili ga dodirnite da vidite celu stranicu.</p>
+    </div>
+    <div class="works">
+      <article class="work" id="rad-nortenjo">
+        <a class="work__shot" href="https://nortenjo.com/" target="_blank" rel="noopener" style="--dur:9s">
+          <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>nortenjo.com</b></span>
+          <span class="work__view"><img src="assets/img/radovi/nortenjo.webp" alt="Sajt nortenjo.com, cela početna strana" width="720" height="4935" loading="lazy" decoding="async"></span>
+          <span class="sr">, otvara se u novom jezičku</span>
+        </a>
+        <div class="work__name">
+          <h3 class="h3 h3--lg">Norteño</h3>
+          <a class="more" href="https://nortenjo.com/" target="_blank" rel="noopener">nortenjo.com <span class="ms" aria-hidden="true">arrow_outward</span><span class="sr">, otvara se u novom jezičku</span></a>
+        </div>
+        <p class="txt">Pšenične tortilje, ručno pravljene u Beogradu.</p>
+        <dl class="work__facts">
+          <div><dt>Šta je trebalo</dt><dd><!-- TODO: šta je klijentu trebalo --></dd></div>
+          <div><dt>Šta je urađeno</dt><dd>Sajt sa korpom za poručivanje, na tri jezika.</dd></div>
+          <div><dt>Šta se meri</dt><dd><!-- TODO: šta se meri --></dd></div>
+        </dl>
+        <figure class="work__quote"><!-- TODO: izjava klijenta. Struktura:
+          <blockquote><p>Citat klijenta.</p></blockquote>
+          <figcaption><img src="assets/img/radovi/klijent-nortenjo.webp" alt="" width="48" height="48" loading="lazy"><b>Ime i prezime</b> <span>Uloga</span></figcaption>
+        --></figure>
+      </article>
+      <article class="work" id="rad-marinapejovic">
+        <a class="work__shot" href="https://marinapejovic.com/" target="_blank" rel="noopener" style="--dur:4s">
+          <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>marinapejovic.com</b></span>
+          <span class="work__view"><img src="assets/img/radovi/marinapejovic.webp" alt="Sajt marinapejovic.com, cela početna strana" width="720" height="2027" loading="lazy" decoding="async"></span>
+          <span class="sr">, otvara se u novom jezičku</span>
+        </a>
+        <div class="work__name">
+          <h3 class="h3 h3--lg">Marina Pejović</h3>
+          <a class="more" href="https://marinapejovic.com/" target="_blank" rel="noopener">marinapejovic.com <span class="ms" aria-hidden="true">arrow_outward</span><span class="sr">, otvara se u novom jezičku</span></a>
+        </div>
+        <p class="txt">Lični brend muzejske edukatorke.</p>
+        <dl class="work__facts">
+          <div><dt>Šta je trebalo</dt><dd><!-- TODO: šta je klijentu trebalo --></dd></div>
+          <div><dt>Šta je urađeno</dt><dd>Sajt na dva jezika, engleskom i srpskom.</dd></div>
+          <div><dt>Šta se meri</dt><dd><!-- TODO: šta se meri --></dd></div>
+        </dl>
+        <figure class="work__quote"><!-- TODO: izjava klijenta. Struktura:
+          <blockquote><p>Citat klijenta.</p></blockquote>
+          <figcaption><img src="assets/img/radovi/klijent-marinapejovic.webp" alt="" width="48" height="48" loading="lazy"><b>Ime i prezime</b> <span>Uloga</span></figcaption>
+        --></figure>
+      </article>
+      <article class="work" id="rad-nastiprevoz">
+        <a class="work__shot" href="https://nastiprevoz.com/" target="_blank" rel="noopener" style="--dur:7s">
+          <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><b>nastiprevoz.com</b></span>
+          <span class="work__view"><img src="assets/img/radovi/nastiprevoz.webp" alt="Sajt nastiprevoz.com, cela početna strana" width="720" height="3886" loading="lazy" decoding="async"></span>
+          <span class="sr">, otvara se u novom jezičku</span>
+        </a>
+        <div class="work__name">
+          <h3 class="h3 h3--lg">Autoprevoznik Nasti</h3>
+          <a class="more" href="https://nastiprevoz.com/" target="_blank" rel="noopener">nastiprevoz.com <span class="ms" aria-hidden="true">arrow_outward</span><span class="sr">, otvara se u novom jezičku</span></a>
+        </div>
+        <p class="txt">Lokalni prevoz robe za firme.</p>
+        <dl class="work__facts">
+          <div><dt>Šta je trebalo</dt><dd><!-- TODO: šta je klijentu trebalo --></dd></div>
+          <div><dt>Šta je urađeno</dt><dd>Poziv i Viber jednim klikom.</dd></div>
+          <div><dt>Šta se meri</dt><dd><!-- TODO: šta se meri --></dd></div>
+        </dl>
+        <figure class="work__quote"><!-- TODO: izjava klijenta. Struktura:
+          <blockquote><p>Citat klijenta.</p></blockquote>
+          <figcaption><img src="assets/img/radovi/klijent-nastiprevoz.webp" alt="" width="48" height="48" loading="lazy"><b>Ime i prezime</b> <span>Uloga</span></figcaption>
+        --></figure>
       </article>
     </div>
   </div>

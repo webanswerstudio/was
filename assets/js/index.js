@@ -30,6 +30,22 @@
     boxes.forEach(function (el) { io.observe(el); });
   }
 
-  function boot() { init3D(); }
+  /* ---------- Radovi ----------
+     Mišem i tastaturom snimak se spušta preko :hover i :focus-visible (CSS).
+     Na ekranu na dodir prvi dodir spušta snimak, drugi otvara sajt. */
+  function initWorks() {
+    var touch = mm('(hover: none)');
+    var shots = document.querySelectorAll('.work__shot');
+    shots.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!touch.matches || reduceMotion.matches || a.hasAttribute('data-play')) return;
+        e.preventDefault();
+        shots.forEach(function (o) { o.removeAttribute('data-play'); });
+        a.setAttribute('data-play', '');
+      });
+    });
+  }
+
+  function boot() { init3D(); initWorks(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
