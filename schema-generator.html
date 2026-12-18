@@ -554,7 +554,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
               <div class="rt-field">
                 <label class="rt-label" for="k-maps">Link sa Google mapa</label>
                 <input class="rt-input" id="k-maps" type="text" inputmode="url" spellcheck="false" placeholder="Nalepite link vaše lokacije ili koordinate: 44.80123, 20.47123">
-                <span class="rt-hint" id="k-maps-hint">Koordinate izvlačimo automatski iz dugog linka. Možete ih upisati i ručno.</span>
+                <span class="rt-hint" id="k-maps-hint">Koordinate se izvlače automatski iz dugog linka. Možete ih upisati i ručno.</span>
               </div>
               <div class="rt-row">
                 <div class="rt-field"><label class="rt-label" for="k-lat">Geografska širina</label><input class="rt-input" id="k-lat" type="text" inputmode="decimal" placeholder="44.80123"></div>
@@ -622,7 +622,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   <div class="rt-wrap" style="display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:780px">
       <h2 class="rt-h2">Schema je osnova. Ovo je ostatak plana.</h2>
-      <p class="rt-lead">U „<a href="prirucnik" style="color:#0d7f76;text-decoration:underline;text-underline-offset:3px">Vodiču za vidljivost brenda u AI odgovorima</a>“ objašnjavamo kako schema, Google profil firme i sadržaj zajedno utiču na to da vas AI preporuči.</p>
+      <p class="rt-lead">U „<a href="prirucnik" style="color:#0d7f76;text-decoration:underline;text-underline-offset:3px">Vodiču za vidljivost brenda u AI odgovorima</a>“ objašnjavam kako schema, Google profil firme i sadržaj zajedno utiču na to da vas AI preporuči.</p>
     </div>
     <div class="rt-guides">
       <a class="rt-guide rt-guide--dark" href="https://webanswer.gumroad.com/l/vodic-za-vidljivost-brenda-u-ai-odgovorima" target="_blank" rel="noopener">
@@ -707,7 +707,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 <section style="padding:90px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
     <h2 class="rt-h2" style="max-width:760px">Hoćete da vas nađu kada neko traži uslugu u vašem gradu?</h2>
-    <p class="rt-lead" style="max-width:640px">Proverićemo vaš Google profil firme, schema kod i sajt i dati vam jasan plan za lokalnu i AI pretragu.</p>
+    <p class="rt-lead" style="max-width:640px">Proveriću vaš Google profil firme, schema kod i sajt i dati vam jasan plan za lokalnu i AI pretragu.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
       <a href="kontakt" style="display:flex;align-items:center;gap:10px;background:#0d7f76;color:#ffffff;padding:18px 28px;border-radius:12px;font-weight:600;font-size:16px;box-shadow:0 14px 30px -12px rgba(13,127,118,0.55)" class="h2">Zatraži analizu <span class="ms" style="font-size:20px">arrow_forward</span></a>
       <a href="geo-optimizacija" style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#0c0f0f;padding:18px 28px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid #d9e5e3" class="hb">GEO optimizacija</a>
@@ -898,7 +898,7 @@ function build(){
 
   /* provera */
   var n=[];
-  if(!v('k-name')&&!v('k-url')&&!v('k-street')){$('k-notes').innerHTML=N('info','Počnite od naziva firme, adrese sajta i adrese lokala. Kod se pravi dok kucate, a ovde ćemo vam reći šta još fali.');return}
+  if(!v('k-name')&&!v('k-url')&&!v('k-street')){$('k-notes').innerHTML=N('info','Počnite od naziva firme, adrese sajta i adrese lokala. Kod se pravi dok kucate, a ovde vidite šta još fali.');return}
   if(!v('k-name'))n.push(N('crit','<b>Unesite naziv firme.</b> To je jedino polje bez kog schema nema smisla.'));
   if(!isOrg&&(!addr.streetAddress||!addr.addressLocality))n.push(N('crit','<b>Adresa je obavezna</b> za lokalne firme: ulica sa brojem i grad.'));
   var badUrls=[];
@@ -942,7 +942,7 @@ W.onReady(function(){
       var g=parseMaps(t.value),hint=$('k-maps-hint');
       if(g){$('k-lat').value=g.lat;$('k-lng').value=g.lng;hint.textContent='Koordinate su preuzete iz linka.'}
       else if(g===false&&/goo\.gl|maps\.app/i.test(t.value))hint.textContent='Kratak link ne sadrži koordinate. Otvorite ga u browseru i kopirajte dugi link iz adresne linije.';
-      else hint.textContent='Koordinate izvlačimo automatski iz dugog linka. Možete ih upisati i ručno.';
+      else hint.textContent='Koordinate se izvlače automatski iz dugog linka. Možete ih upisati i ručno.';
     }
     build();
   });

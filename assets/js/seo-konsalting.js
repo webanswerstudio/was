@@ -26,20 +26,20 @@ class Component extends DCLogic {
       return { icon, label, bg: a ? '#ffffff' : 'transparent', border: a ? '#9fd9d2' : '#e3ecea', fg: a ? '#0c0f0f' : '#6b7675', ic: a ? '#0d7f76' : '#9aa5a3', bar: on(i) ? '100%' : '0%', dur: on(i) ? '4.3s' : '0s', onClick: () => this.gotGo(i) };
     });
     const faq = [
-      { q: 'Šta radi SEO konsultant?', a: 'SEO konsultant analizira sajt, podatke i konkurenciju, pronalazi šta sprečava bolje pozicije na Google-u i pravi plan izmena. Kod nas konsultant može i da sprovede te izmene, pa ne morate tražiti posebnog izvođača.' },
+      { q: 'Šta radi SEO konsultant?', a: 'SEO konsultant analizira sajt, podatke i konkurenciju, pronalazi šta sprečava bolje pozicije na Google-u i pravi plan izmena. Ja mogu i da sprovedem te izmene, pa ne morate tražiti posebnog izvođača.' },
       { q: 'Po čemu prepoznati dobrog SEO konsultanta?', a: 'Dobar konsultant objašnjava jasno i bez žargona, oslanja se na podatke, ne obećava prvu poziciju za kratko vreme i ne koristi rizične taktike. Pitajte za konkretne primere i način merenja rezultata.' },
-      { q: 'Koliko košta SEO konsultacija?', a: 'Cena zavisi od veličine sajta i obima posla. Nakon početne analize dobijate jasnu ponudu za konsultaciju, a po želji i za optimizaciju koju sprovodimo mi.' },
-      { q: 'Da li je bolje angažovati agenciju ili konsultanta?', a: 'Konsultant vam daje direktan kontakt sa stručnjakom, a agencija kapacitet za izvođenje. Kod nas dobijate oba: razgovarate direktno sa osobom koja vodi vaš SEO, a tim sprovodi izmene.' },
+      { q: 'Koliko košta SEO konsultacija?', a: 'Cena zavisi od veličine sajta i obima posla. Nakon početne analize dobijate jasnu ponudu za konsultaciju, a po želji i za optimizaciju koju sprovodim ja.' },
+      { q: 'Da li je bolje angažovati agenciju ili konsultanta?', a: 'Konsultant vam daje direktan kontakt sa stručnjakom, a agencija kapacitet za izvođenje. Kod mene dobijate oba: razgovarate direktno sa osobom koja vodi vaš SEO, a tim sprovodi izmene.' },
       { q: 'Kako se SEO uklapa u content marketing?', a: 'SEO pokazuje šta ljudi pretražuju i kako, a sadržaj na to odgovara. Zajedno određujemo teme, strukturu stranica i interno povezivanje, da svaki tekst ima šansu da se rangira.' },
-      { q: 'Kada se vide rezultati SEO optimizacije?', a: 'Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke često brže pokažu efekat, dok sadržaj i autoritet rastu postepeno. Napredak pratimo kroz Search Console i jasne izveštaje.' }
+      { q: 'Kada se vide rezultati SEO optimizacije?', a: 'Zavisi od stanja sajta, konkurencije i obima izmena. Tehničke ispravke često brže pokažu efekat, dok sadržaj i autoritet rastu postepeno. Napredak pratim kroz Search Console i jasne izveštaje.' }
     ];
     const faqItems = faq.map((f, i) => ({ ...f, open: i === open, icon: i === open ? 'remove' : 'add', iconBg: i === open ? '#0c0f0f' : '#eef3f2', iconC: i === open ? '#2cc4b6' : '#0c0f0f', onClick: () => this.setState({ open: i === open ? -1 : i }) }));
     const stepsData = [
-      ['Pošaljete upit', 'Popunite kontakt formu i ostavite link do sajta. Javljamo se da dogovorimo termin.'],
-      ['Pripremamo se za razgovor', 'Tražimo dodatne informacije i pristup Search Console-u i analitici, da razgovor bude konkretan.'],
+      ['Pošaljete upit', 'Popunite kontakt formu i ostavite link do sajta. Javljam se da dogovorimo termin.'],
+      ['Pripremam se za razgovor', 'Tražim dodatne informacije i pristup Search Console-u i analitici, da razgovor bude konkretan.'],
       ['Online konsultacija', 'Sastajemo se preko Google Meet-a u dogovoreno vreme i prolazimo kroz sajt i vaša pitanja.'],
-      ['Plan i rešenja', 'Rešavamo konkretne probleme i pravimo listu izmena poređanih po uticaju.'],
-      ['Snimak i sledeći koraci', 'Šaljemo snimak i pisani rezime. Izmene sprovodite sami ili ih prepuštate nama.']
+      ['Plan i rešenja', 'Rešavam konkretne probleme i pravim listu izmena poređanih po uticaju.'],
+      ['Snimak i sledeći koraci', 'Šaljem snimak i pisani rezime. Izmene sprovodite sami ili ih prepuštate meni.']
     ];
     const steps = stepsData.map(([title, text], i) => ({ num: '0' + (i + 1), title, text, circle: i === 0 ? 'linear-gradient(150deg,#1aa89d,#0d7f76)' : '#0c0f0f', numC: i === 0 ? '#ffffff' : '#2cc4b6', line: i === stepsData.length - 1 ? 'transparent' : '#cfe5e2' }));
     return {
@@ -52,7 +52,7 @@ class Component extends DCLogic {
       promises: [
         { icon: 'handshake', title: 'Bez dugoročnog ugovora', text: 'Saradnja se nastavlja jer donosi rezultat, ne zato što ste potpisali obavezu.' },
         { icon: 'verified_user', title: 'Bez rizičnih taktika', text: 'Samo metode koje Google preporučuje, bez kupljenih linkova i prečica koje kasnije koštaju.' },
-        { icon: 'description', title: 'Izveštaji koje razumete', text: 'Jasno pišemo šta je urađeno, zašto i kakav je efekat.' }
+        { icon: 'description', title: 'Izveštaji koje razumete', text: 'Jasno pišem šta je urađeno, zašto i kakav je efekat.' }
       ],
       problems: [
         { icon: 'article', title: 'Slab on-page SEO', text: 'Naslovi, opisi i struktura stranica ne govore Google-u o čemu je sajt.' },

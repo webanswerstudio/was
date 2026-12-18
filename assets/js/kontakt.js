@@ -19,14 +19,14 @@ class Component_ extends DCLogic {
     const submit = async e => {
       e.preventDefault();
       if (!S.name.trim() || !/^\S+@\S+\.\S+$/.test(S.email.trim())) return this.setState({ err: 'Unesite ime i ispravnu email adresu.' });
-      if (!KEY) return this.setState({ err: 'Forma još nije povezana sa mejlom. Pišite nam direktno na webanswerstudio@gmail.com.' });
+      if (!KEY) return this.setState({ err: 'Forma još nije povezana sa mejlom. Pišite mi direktno na webanswerstudio@gmail.com.' });
       this.setState({ status: 'sending', err: '' });
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: KEY, subject: 'Novi upit sa sajta: ' + S.name, from_name: 'webanswerstudio.com', replyto: S.email, ime: S.name, firma: S.firma, email: S.email, telefon: S.tel, usluge: S.usluge.join(', '), opis: S.opis, izvor: S.izvor }) });
         const j = await r.json();
-        this.setState(j.success ? { status: 'sent' } : { status: 'idle', err: 'Slanje nije uspelo. Pišite nam direktno na webanswerstudio@gmail.com.' });
+        this.setState(j.success ? { status: 'sent' } : { status: 'idle', err: 'Slanje nije uspelo. Pišite mi direktno na webanswerstudio@gmail.com.' });
       } catch (x) {
-        this.setState({ status: 'idle', err: 'Slanje nije uspelo. Pišite nam direktno na webanswerstudio@gmail.com.' });
+        this.setState({ status: 'idle', err: 'Slanje nije uspelo. Pišite mi direktno na webanswerstudio@gmail.com.' });
       }
     };
     return {
