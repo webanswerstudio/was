@@ -349,7 +349,19 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 @media (prefers-reduced-motion:reduce){.hdr__in,.logo img{transition:none}}
 @media (max-width:767px){.rt-toast{bottom:96px}}
 </style>
-<style id="wa-r2">.wa-u{color:#0d7f76;font-weight:600;font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}.wa-u:hover{color:#0c0f0f}</style>
+<style id="wa-r2">.wa-u{color:#0d7f76;font-weight:600;font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}.wa-u:hover{color:#0c0f0f}
+.wa-ls3{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+.wa-ls3 li{padding:16px 0;border-top:1px solid #cfdcd9;font-family:Lexend;font-weight:600;font-size:18px;line-height:1.35;color:#0c0f0f}
+@media (max-width:760px){.wa-ls3{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.wa-ls3 li{font-size:16px}}
+.wa-ls1{list-style:none;margin:0;padding:0;border-top:1px solid #cfdcd9}
+.wa-ls1 li{display:flex;flex-direction:column;gap:6px;padding:20px 0;border-bottom:1px solid #cfdcd9}
+.wa-ls1 h3{font-family:Lexend;font-weight:600;font-size:19px;line-height:1.3}
+.wa-ls1 p{font-size:15px;line-height:1.6;color:#4a5554;text-wrap:pretty}
+.wa-ls1--tamna{border-top-color:#2a3433}
+.wa-ls1--tamna li{border-bottom-color:#2a3433}
+.wa-ls1--tamna h3{color:#ffffff}
+.wa-ls1--tamna p{color:#b8c4c2}
+</style>
 </head>
 <body>
 <div style="min-height:100vh;background:#ffffff">
@@ -577,31 +589,18 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   </div>
 </section>
 
-<section style="padding:100px 24px;background:#0c0f0f;color:#ffffff">
+<section style="padding:100px 24px;background:#0c0f0f;color:#ffffff" aria-labelledby="saradnja-h">
   <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
     <div style="display:flex;flex-direction:column;gap:20px">
-      <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">Saradnja traje dok vam donosi rezultat</h2>
+      <h2 id="saradnja-h" style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">Saradnja traje dok vam donosi rezultat</h2>
       <p style="font-size:17px;line-height:1.7;color:#c3cecc;text-wrap:pretty">Ne vezujemo vas ugovorom na godinu dana. Vi odlučujete koliko saradnja traje, a mi svaki mesec zarađujemo vaše poverenje.</p>
       <p style="font-size:17px;line-height:1.7;color:#c3cecc;text-wrap:pretty">Ako u bilo kom trenutku želite da preuzmete stvari sami, dobijate sve pristupe, dokumentaciju i plan za dalje.</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      
-        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:20px;background:#151b1b;border:1px solid #232c2b">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#2cc4b6">handshake</span>
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-family:Lexend;font-weight:600;font-size:19px">Bez dugoročnog ugovora</h3><p style="font-size:15px;line-height:1.6;color:#b8c4c2">Saradnja se nastavlja jer donosi rezultat, ne zato što ste potpisali obavezu.</p></div>
-        </div>
-      
-        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:20px;background:#151b1b;border:1px solid #232c2b">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#2cc4b6">verified_user</span>
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-family:Lexend;font-weight:600;font-size:19px">Bez rizičnih taktika</h3><p style="font-size:15px;line-height:1.6;color:#b8c4c2">Samo metode koje Google preporučuje, bez kupljenih linkova i prečica koje kasnije koštaju.</p></div>
-        </div>
-      
-        <div style="display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:20px;background:#151b1b;border:1px solid #232c2b">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#2cc4b6">description</span>
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-family:Lexend;font-weight:600;font-size:19px">Izveštaji koje razumete</h3><p style="font-size:15px;line-height:1.6;color:#b8c4c2">Jasno pišemo šta je urađeno, zašto i kakav je efekat.</p></div>
-        </div>
-      
-    </div>
+    <ul class="wa-ls1 wa-ls1--tamna">
+        <li><h3>Bez dugoročnog ugovora</h3><p>Saradnja se nastavlja jer donosi rezultat, ne zato što ste potpisali obavezu.</p></li>
+        <li><h3>Bez rizičnih taktika</h3><p>Samo metode koje Google preporučuje, bez kupljenih linkova i prečica koje kasnije koštaju.</p></li>
+        <li><h3>Izveštaji koje razumete</h3><p>Jasno pišemo šta je urađeno, zašto i kakav je efekat.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -634,45 +633,13 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   </div>
 </section>
 
-<section style="padding:100px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
-  <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px;align-items:center">
+<section aria-labelledby="pocetak-h" style="padding:100px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:36px;align-items:flex-start">
     <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;text-align:left;max-width:760px">
-      <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">Ne znate odakle da počnete sa SEO-om?</h2>
+      <h2 id="pocetak-h" style="font-family:Lexend;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">Ne znate odakle da počnete sa SEO-om?</h2>
       <p style="font-size:18px;line-height:1.6;color:#4a5554;text-wrap:pretty">Konsultacija je za svakog ko želi konkretne odgovore umesto nagađanja, bez obzira na veličinu sajta. Radimo sa firmama iz Beograda i iz cele Srbije.</p>
     </div>
-    <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px">
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">shopping_bag</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Online prodavnice</div>
-        </div>
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">storefront</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Uslužni biznisi</div>
-        </div>
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">location_on</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Lokalne firme</div>
-        </div>
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">groups</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Agencije</div>
-        </div>
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">link</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Affiliate sajtovi</div>
-        </div>
-      
-        <div style="padding:28px 16px;background:#ffffff;border:1px solid #e3ecea;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:background .25s,border-color .25s,transform .25s" class="h7">
-          <span style="flex:none;font-family:'Material Symbols Rounded';font-size:32px;line-height:1;color:#0d7f76">help</span>
-          <div style="font-family:Lexend;font-weight:600;font-size:15px;line-height:1.35">Konkretan SEO problem</div>
-        </div>
-      
-    </div>
+    <ul class="wa-ls3"><li>Online prodavnice</li><li>Uslužni biznisi</li><li>Lokalne firme</li><li>Agencije</li><li>Affiliate sajtovi</li><li>Konkretan SEO problem</li></ul>
     <a href="kontakt" style="display:flex;align-items:center;gap:10px;background:#0c0f0f;color:#ffffff;padding:18px 28px;border-radius:12px;font-weight:600;font-size:16px" class="h2">Zatraži analizu <span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_forward</span></a>
   </div>
 </section>
@@ -787,7 +754,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 <section style="padding:100px 24px;background:#ffffff;border-top:1px solid #eef3f2">
   <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
     <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-align:left">
-      <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em">Česta pitanja o SEO konsaltingu</h2>
+      <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em">Česta pitanja o SEO konsultaciji</h2>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid #e3ecea">
       
