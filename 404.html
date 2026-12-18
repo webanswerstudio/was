@@ -24,17 +24,185 @@ a:hover{color:#0c0f0f}
 .btn:hover{background:#0d7f76!important;color:#ffffff!important}
 .btn2:hover{border-color:#0c0f0f!important}
 </style>
+<style id="wa-hdr">
+/* Novi header i donja traka (isti kao na početnoj; izvor: index.html) */
+.hdr,.mbar{--ink:#0c0f0f;--ink-2:#2b3433;--ink-3:#4a5554;--mute:#5d6867;--teal:#0d7f76;--teal-dk:#0a6a62;--teal-2:#1aa89d;--line:#e3ecea;--line-2:#eef3f2;--line-3:#cfdcd9;--mint:#eef8f6;--f-b:'DM Sans',system-ui,sans-serif}
+.hdr *,.mbar *{box-sizing:border-box}
+.hdr ul,.mbar ul{margin:0;padding:0;list-style:none}
+.hdr p{margin:0}
+.hdr .ms{display:inline-block;width:1em;height:1em;overflow:hidden;font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';flex:none}
+.hdr__cta{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:12px;background:var(--teal);color:#fff;font:600 15px/1.2 var(--f-b);transition:background-color .2s,color .2s}
+.hdr__cta:hover{background:var(--ink);color:#fff}
+.hdr :focus-visible,.mbar :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.mbar .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nav__a[aria-current]{color:var(--teal-dk);font-weight:600}
+.nav__dd:has([aria-current]) .nav__btn{color:var(--teal-dk);font-weight:600}
+.nav__items a[aria-current]{background:var(--mint)}
+.wa-mnav a[aria-current]{color:var(--teal-dk);font-weight:600}
+/* ===== Header ===== */
+html{scroll-padding-top:96px}
+body{padding-top:76px}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.hdr__in{position:relative;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);max-width:1228px;height:76px;margin:0 auto;padding:0 24px;transition:height .2s ease}
+.hdr[data-scrolled] .hdr__in{height:60px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{display:block;width:auto;height:44px;transition:height .2s ease}
+.hdr[data-scrolled] .logo img{height:36px}
+.nav{margin-left:auto}
+.nav__list{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin:0;padding:0;list-style:none}
+.nav__a,.nav__btn{display:flex;align-items:center;gap:2px;min-height:44px;padding:0;border:0;background:none;color:var(--ink-2);font:500 15px/1.2 var(--f-b);cursor:pointer}
+.nav__a:hover,.nav__btn:hover,.nav__btn[aria-expanded="true"]{color:var(--teal)}
+.nav__btn .ms{transition:transform .2s}
+.nav__btn[aria-expanded="true"] .ms{transform:rotate(180deg)}
+.nav__dd{position:relative}
+.nav__panel{display:none;position:absolute;top:100%;left:-16px;z-index:40;width:320px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 24px 48px -28px rgba(12,15,15,.35)}
+.nav__panel--2{left:auto;right:-140px;width:600px;grid-template-columns:1fr 1fr;gap:6px}
+.nav__btn[aria-expanded="true"]+.nav__panel{display:block}
+.nav__btn[aria-expanded="true"]+.nav__panel--2{display:grid}
+@media (hover:hover){.nav__dd:hover .nav__panel{display:block}.nav__dd:hover .nav__panel--2{display:grid}}
+html:not(.js) .nav__dd:focus-within .nav__panel{display:block}
+html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
+.nav__items{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.nav__items a{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.nav__items b{font-size:15px;font-weight:600}
+.nav__items span{font-size:13px;color:var(--mute)}
+.nav__items a:hover{background:var(--mint);color:var(--ink)}
+.nav__l{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.nav__panel--2>div+div{padding-left:6px;border-left:1px solid var(--line-2)}
+.nav__all{display:flex;align-items:center;gap:6px;margin-top:4px;padding:10px 12px;border-top:1px solid var(--line-2);font-size:14px;font-weight:600;color:var(--teal-dk)}
+.hdr__cta{flex:none;min-height:44px;padding:10px 18px;font-size:15px}
+.wa-burger{display:none;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.wa-burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+.wa-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.wa-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.wa-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.wa-mnav{display:none;position:absolute;left:16px;right:16px;top:100%;margin-top:8px;max-height:calc(100vh - 170px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 30px 60px -28px rgba(12,15,15,.35);flex-direction:column}
+.wa-mnav[data-open]{display:flex}
+.wa-mnav a,.wa-mexp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;font:500 15px/1.3 var(--f-b);color:var(--ink);text-align:left;cursor:pointer}
+.wa-mnav a:hover,.wa-mexp:hover{background:var(--mint);color:var(--ink)}
+.wa-mexp i{width:8px;height:8px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.wa-mexp[aria-expanded="true"] i{transform:translateY(2px) rotate(-135deg)}
+.wa-msub{display:none;flex-direction:column;margin:0 0 4px 12px;padding-left:8px;border-left:2px solid var(--line)}
+.wa-msub[data-open]{display:flex}
+.wa-msub a{min-height:40px;font-size:14px;color:var(--ink-3)}
+.wa-mnav a.wa-mcta{justify-content:center;margin-top:6px;background:var(--ink);color:#fff;font-weight:600}
+.wa-mnav a.wa-mcta:hover{background:var(--teal);color:#fff}
+@media (max-width:960px){
+  .nav,.hdr__cta{display:none}
+  .wa-burger{display:flex;margin-left:auto}
+}
+@media (max-width:767px){
+  html{scroll-padding-top:80px}
+  body{padding-top:64px;padding-bottom:76px}
+  .hdr__in{height:64px;padding:0 16px}
+  .hdr[data-scrolled] .hdr__in{height:56px}
+  .logo img{height:38px}
+  .hdr[data-scrolled] .logo img{height:32px}
+}
+
+/* donja traka na telefonu */
+.mbar{display:none}
+@media (max-width:767px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+}
+.mbar__btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border:1px solid var(--line-3);border-radius:12px;background:#fff;color:var(--ink);font:600 15px/1.2 var(--f-b);cursor:pointer;list-style:none}
+.mbar__btn::-webkit-details-marker{display:none}
+.mbar__btn--main{border-color:var(--teal);background:var(--teal);color:#fff}
+.mbar__btn--main:hover{color:#fff}
+.mbar__msg{position:relative}
+.mbar__msg[open]>.mbar__btn{border-color:var(--ink);background:var(--ink);color:#fff}
+.mbar__sheet{position:absolute;right:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;width:min(240px,calc(100vw - 24px));padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 20px 40px -20px rgba(12,15,15,.4)}
+.mbar__sheet a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;color:var(--ink);font-weight:600}
+.mbar__sheet a:hover{background:var(--mint);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.hdr__in,.logo img{transition:none}}
+@media (max-width:767px){.rt-toast{bottom:96px}}
+</style>
 </head>
 <body>
-<main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:48px 24px;text-align:center;background-image:linear-gradient(#e7efee 1px,transparent 1px),linear-gradient(90deg,#e7efee 1px,transparent 1px);background-size:56px 56px">
-  <a href="/"><img src="/assets/img/logo-web-answer-studio.webp" alt="Logo Web Answer Studio" width="440" height="120" style="display:block;height:46px;width:auto"></a>
-  <div style="font-size:13px;font-weight:600;letter-spacing:0.18em;color:#0d7f76">GREŠKA 404</div>
+<header class="hdr" data-hdr>
+  <div class="hdr__in">
+    <a href="/" class="logo" aria-label="Web Answer Studio, početna">
+      <img src="/assets/img/logo-web-answer-studio.webp" alt="Logo Web Answer Studio" width="440" height="120" decoding="async" fetchpriority="high">
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <ul class="nav__list">
+        <li class="nav__dd">
+          <button type="button" class="nav__btn" aria-expanded="false" aria-controls="dd-usluge">Usluge<span class="ms" aria-hidden="true">expand_more</span></button>
+          <div class="nav__panel" id="dd-usluge">
+            <ul class="nav__items"><li><a href="/seo-konsalting"><b>SEO konsultacija</b><span>Savet i optimizacija sajta</span></a></li><li><a href="/ecommerce-seo"><b>E-commerce SEO</b><span>SEO za online prodavnice</span></a></li><li><a href="/geo-optimizacija"><b>GEO optimizacija</b><span>Vidljivost u AI odgovorima</span></a></li><li><a href="/izrada-sajtova"><b>Izrada sajtova</b><span>Novi sajt sa SEO osnovom</span></a></li></ul>
+            <a href="/#usluge" class="nav__all">Sve usluge na početnoj <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </li>
+        <li><a href="/#radovi" class="nav__a">Radovi</a></li>
+        <li class="nav__dd">
+          <button type="button" class="nav__btn" aria-expanded="false" aria-controls="dd-alati">Alati<span class="ms" aria-hidden="true">expand_more</span></button>
+          <div class="nav__panel nav__panel--2" id="dd-alati">
+            <div><p class="nav__l">Vodiči</p><ul class="nav__items"><li><a href="/prirucnik"><b>Priručnik</b><span>SEO i GEO vodiči za vlasnike sajtova</span></a></li><li><a href="/prirucnik#poklon"><b>Poklon vodič</b><span>„Dobar SEO je dobar GEO“</span></a></li></ul></div>
+            <div><p class="nav__l">Besplatni alati</p><ul class="nav__items"><li><a href="/robots-txt-generator"><b>Robots.txt generator</b><span>Pristup za Google i AI botove</span></a></li><li><a href="/schema-generator"><b>Schema generator</b><span>JSON-LD za lokalne firme</span></a></li><li><a href="/llms-txt-generator"><b>llms.txt generator</b><span>Pregled sajta za AI alate</span></a></li><li><a href="/serp-preview"><b>Pregled Google rezultata</b><span>Naslov i opis u pikselima</span></a></li></ul></div>
+          </div>
+        </li>
+        <li><a href="/blog" class="nav__a">Blog</a></li>
+        <li><a href="/o-nama" class="nav__a">O meni</a></li>
+      </ul>
+    </nav>
+    <a href="/kontakt" class="btn hdr__cta">Zatraži analizu</a>
+    <button class="wa-burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="wa-mnav"><span></span><span></span><span></span></button>
+  </div>
+  <div id="wa-mnav" class="wa-mnav"><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub">Usluge<i></i></button><div class="wa-msub" id="wa-msub"><a href="/seo-konsalting">SEO konsultacija</a><a href="/ecommerce-seo">E-commerce SEO</a><a href="/geo-optimizacija">GEO optimizacija</a><a href="/izrada-sajtova">Izrada sajtova</a></div><a href="/#radovi">Radovi</a><button type="button" class="wa-mexp" aria-expanded="false" aria-controls="wa-msub2">Alati<i></i></button><div class="wa-msub" id="wa-msub2"><a href="/prirucnik">Priručnik</a><a href="/prirucnik#poklon">Poklon vodič</a><a href="/robots-txt-generator">Robots.txt generator</a><a href="/schema-generator">Schema generator</a><a href="/llms-txt-generator">llms.txt generator</a><a href="/serp-preview">Pregled Google rezultata</a></div><a href="/blog">Blog</a><a href="/o-nama">O meni</a><a href="/kontakt" class="wa-mcta">Zatraži analizu</a></div>
+</header>
+<main style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:150px 24px 96px;text-align:center;background-image:linear-gradient(#e7efee 1px,transparent 1px),linear-gradient(90deg,#e7efee 1px,transparent 1px);background-size:56px 56px">
   <h1 style="margin:0;font-family:Lexend;font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-0.03em;max-width:720px">Ova stranica ne postoji</h1>
-  <p style="margin:0;font-size:18px;line-height:1.6;color:#4a5554;max-width:520px">Link je možda zastareo ili pogrešno upisan. Vratite se na početnu ili nam pišite.</p>
+  <p style="margin:0;font-size:18px;line-height:1.6;color:#4a5554;max-width:520px">Link je možda zastareo ili pogrešno upisan. Vratite se na početnu ili mi pišite.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
     <a class="btn" href="/" style="background:#0c0f0f;color:#ffffff;padding:16px 26px;border-radius:12px;font-weight:600;font-size:16px">Početna stranica</a>
     <a class="btn2" href="/kontakt" style="background:#ffffff;color:#0c0f0f;padding:16px 26px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid #dbe5e3">Kontakt</a>
   </div>
 </main>
+<footer style="padding:80px 24px 32px;background:#ffffff;border-top:1px solid #eef3f2">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <img src="/assets/img/logo-web-answer-studio.webp" alt="Logo Web Answer Studio" style="display:block;height:46px;width:auto;align-self:flex-start" width="440" height="120" decoding="async" loading="lazy">
+        <p style="font-size:15px;line-height:1.65;color:#4a5554">Dizajn, redizajn i optimizacija sajtova. Pravim brze, moderne sajtove koji se vide na Google-u i donose upite.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Usluge</div>
+        <a href="/seo-konsalting" style="color:#4a5554">SEO konsultacija</a><a href="/ecommerce-seo" style="color:#4a5554">E-commerce SEO</a><a href="/geo-optimizacija" style="color:#4a5554">GEO optimizacija</a><a href="/izrada-sajtova" style="color:#4a5554">Izrada sajtova</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Alati</div>
+        <a href="/robots-txt-generator" style="color:#4a5554">Robots.txt generator</a><a href="/schema-generator" style="color:#4a5554">Schema generator</a><a href="/llms-txt-generator" style="color:#4a5554">llms.txt generator</a><a href="/serp-preview" style="color:#4a5554">Pregled Google rezultata</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Vodiči i blog</div>
+        <a href="/blog" style="color:#4a5554">Blog</a><a href="/prirucnik" style="color:#4a5554">Priručnik</a><a href="/prirucnik#poklon" style="color:#4a5554">Poklon vodič</a><a href="/o-nama" style="color:#4a5554">O meni</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Kontakt</div>
+        <address style="display:flex;align-items:flex-start;gap:10px;color:#4a5554;font-style:normal"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">location_on</span>Beograd</address>
+        <a href="tel:+381642906197" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">call</span>+381 64 2906197</a>
+        <a href="mailto:webanswerstudio@gmail.com" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">mail</span>webanswerstudio@gmail.com</a>
+        <a href="https://www.instagram.com/webanswerstudio/" rel="noopener" target="_blank" style="position:relative;display:flex;align-items:center;gap:10px;color:#4a5554"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7f76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#0d7f76"></circle></svg>Instagram<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">, otvara se u novom jezičku</span></a>
+        <a href="https://www.linkedin.com/in/vuk-stojkovic-42416b390/" rel="noopener" target="_blank" style="position:relative;display:flex;align-items:center;gap:10px;color:#4a5554"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7f76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">, otvara se u novom jezičku</span></a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #eef3f2;font-size:14px;color:#6b7675">
+      <span>© 2026 Web Answer Studio. Sva prava zadržana.</span>
+      <a href="/politika-privatnosti" style="color:#6b7675">Politika privatnosti</a>
+    </div>
+  </div>
+</footer>
+<div class="mbar" data-mbar>
+  <a href="/#seo-provera" class="mbar__btn mbar__btn--main" data-mbar-check>Proveri sajt</a>
+  <details class="mbar__msg">
+    <summary class="mbar__btn">Pošalji poruku</summary>
+    <div class="mbar__sheet">
+      <a href="viber://chat?number=%2B381642906197">Viber</a>
+      <a href="https://wa.me/381642906197?text=Zdravo%2C%20imam%20pitanje%20o%20sajtu" target="_blank" rel="noopener">WhatsApp<span class="sr">, otvara se u novom jezičku</span></a>
+      <a href="mailto:webanswerstudio@gmail.com">Mejl</a>
+    </div>
+  </details>
+</div>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

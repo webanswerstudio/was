@@ -7,7 +7,7 @@ class Component extends DCLogic {
     this.t1 = setTimeout(() => this.setState({ run: true }), 60);
     this.t0 = setInterval(() => this.go((this.state.ph + 1) % 4), 2800);
   }
-  componentDidMount() { this.go(0); }
+  componentDidMount() {} // animacija skice u heroju je uklonjena (pravi radovi umesto nje)
   componentWillUnmount() { clearTimeout(this.t1); clearInterval(this.t0); }
   renderVals() {
     const { open, ph, run } = this.state;
@@ -18,11 +18,11 @@ class Component extends DCLogic {
       return { label, num: '0' + (i + 1), bg: a ? '#ffffff' : 'transparent', border: a ? '#9fd9d2' : '#e3ecea', fg: a ? '#0c0f0f' : '#6b7675', numC: a ? '#0d7f76' : '#9aa5a3', bar: a && run ? '100%' : '0%', dur: a && run ? '2.7s' : '0s', onClick: () => this.go(i) };
     });
     const faq = [
-      { q: 'Koliko košta izrada sajta?', a: 'Cena zavisi od broja stranica, funkcija i vrste sajta. Posle kratkog razgovora o vašim potrebama šaljemo jasnu ponudu, bez skrivenih troškova.' },
+      { q: 'Koliko košta izrada sajta?', a: 'Cena zavisi od broja stranica, funkcija i vrste sajta. Posle kratkog razgovora o vašim potrebama šaljem jasnu ponudu, bez skrivenih troškova.' },
       { q: 'Koliko traje izrada sajta?', a: 'Zavisi od obima projekta i brzine pripreme sadržaja. Tačan plan i rokove dogovaramo u ponudi, pre početka rada.' },
       { q: 'Da li mogu sam da menjam sadržaj na sajtu?', a: 'Da, ako želite. Kod sajta po meri birate: izmene radim ja, ili dobijate admin panel u kome sami menjate tekstove, slike i objave. Shopify i WordPress imaju svoj admin panel. Uz samostalne izmene dobijate video uputstvo i pisani vodič.' },
       { q: 'Zašto sajt po meri, a ne WordPress?', a: 'Sajt po meri čine gotove stranice, bez baze podataka i dodataka, pa je veoma brz, ne zahteva stalna ažuriranja i teško ga je hakovati. WordPress preporučujem kada planirate mnogo sadržaja, na primer blog, i želite sve da menjate sami.' },
-      { q: 'Da li je SEO uključen u izradu?', a: 'Da, svaki sajt dobija osnovni SEO paket: meta podatke, sitemap, robots.txt, canonical tagove, schema oznake i povezivanje sa Search Console-om. Za dalji rast nudimo SEO i GEO paket uz nastavak saradnje.' },
+      { q: 'Da li je SEO uključen u izradu?', a: 'Da, svaki sajt dobija osnovni SEO paket: meta podatke, sitemap, robots.txt, canonical tagove, schema oznake i povezivanje sa Search Console-om. Za dalji rast nudim SEO i GEO paket uz nastavak saradnje.' },
       { q: 'Da li radite višejezične sajtove?', a: 'Da. Sajt može imati više jezičkih verzija, sa ispravno podešenim oznakama da Google svakom posetiocu prikaže pravu verziju.' },
       { q: 'Da li pravite i online prodavnice?', a: 'Da, na Shopify-ju. Proizvode, cene, zalihe i porudžbine vodite sami, a ja podešavam izgled i strukturu prodavnice tako da bude spremna za Google. Mesečna pretplata ide direktno Shopify-ju. Za dalji rast prodaje tu je E-commerce SEO.' },
       { q: 'Šta dobijam ako ne nastavimo saradnju?', a: 'Sajt je u potpunosti vaš. Domen, hosting i admin panel su na vaše ime, pa sve ostaje kod vas i kada prestanemo da sarađujemo.' }
@@ -34,7 +34,7 @@ class Component extends DCLogic {
       const a = i === this.state.mode;
       return { ...m, num: 'OPCIJA ' + (i + 1), active: a, onClick: () => this.setState({ mode: i }),
         bg: a ? '#0c0f0f' : '#ffffff', fg: a ? '#ffffff' : '#0c0f0f', border: a ? '#0c0f0f' : '#e3ecea', shadow: a ? '0 30px 60px -36px rgba(12,15,15,0.6)' : 'none',
-        iconBg: a ? '#1aa89d' : 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: a ? '#0c0f0f' : '#2cc4b6', accent: a ? '#2cc4b6' : '#0d7f76', body: a ? '#c3cecc' : '#4a5554' };
+        iconBg: a ? '#1aa89d' : 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: a ? '#2cc4b6' : '#0d7f76', accent: a ? '#2cc4b6' : '#0d7f76', body: a ? '#c3cecc' : '#4a5554' };
     });
     const faqItems = faq.map((f, i) => ({ ...f, open: i === open, icon: i === open ? 'remove' : 'add', iconBg: i === open ? '#0c0f0f' : '#eef3f2', iconC: i === open ? '#2cc4b6' : '#0c0f0f', onClick: () => this.setState({ open: i === open ? -1 : i }) }));
     const light = { bg: '#ffffff', fg: '#0c0f0f', border: '#e3ecea', iconBg: 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: '#2cc4b6', accent: '#0d7f76', body: '#2b3433' };
@@ -48,11 +48,11 @@ class Component extends DCLogic {
       { ...light, num: '06', icon: 'school', title: 'Predaja sajta', items: ['Nalozi na vaše ime: domen, hosting, admin panel', 'Video uputstvo i pisani vodič', 'Obuka za korišćenje sajta', 'Podrška posle lansiranja'] }
     ];
     const steps = [
-      ['Razgovor i ponuda', 'Upoznajemo vaš posao, ciljeve i konkurenciju i šaljemo ponudu.'],
-      ['Struktura', 'Pravimo mapu stranica i raspored sadržaja koji odobravate.'],
-      ['Dizajn', 'Dizajniramo izgled u skladu sa brendom, za desktop i mobilni.'],
-      ['Razvoj i sadržaj', 'Programiramo sajt, unosimo tekstove i podešavamo SEO osnovu.'],
-      ['Lansiranje i predaja', 'Puštamo sajt uživo i predajemo naloge, video uputstvo i vodič.']
+      ['Razgovor i ponuda', 'Upoznajem vaš posao, ciljeve i konkurenciju i šaljem ponudu.'],
+      ['Struktura', 'Pravim mapu stranica i raspored sadržaja koji odobravate.'],
+      ['Dizajn', 'Dizajniram izgled u skladu sa brendom, za desktop i mobilni.'],
+      ['Razvoj i sadržaj', 'Programiram sajt, unosim tekstove i podešavam SEO osnovu.'],
+      ['Lansiranje i predaja', 'Puštam sajt uživo i predajem naloge, video uputstvo i vodič.']
     ].map(([title, text], i) => ({ num: '0' + (i + 1), title, text }));
     return {
       showGrid: this.props.showGrid ?? true,
@@ -80,10 +80,10 @@ class Component extends DCLogic {
       ],
       growth: [
         { icon: 'travel_explore', title: 'SEO paket', sub: 'Rast na Google-u', href: 'seo-konsalting', linkLabel: 'Konsalting SEO',
-          text: 'Zajedno sa vašim timom pravimo nove optimizovane stranice: vi dajete znanje o poslu, mi strukturu i optimizaciju.',
+          text: 'Zajedno sa vašim timom pravim nove optimizovane stranice: vi dajete znanje o poslu, ja strukturu i optimizaciju.',
           items: ['Istraživanje ključnih reči', 'Nove optimizovane stranice sa vašim timom', 'Optimizacija postojećih tekstova', 'Tehnički SEO nadzor', 'Interno povezivanje i lokalni SEO', 'Mesečni izveštaj'] },
         { icon: 'auto_awesome', title: 'GEO paket', sub: 'Vidljivost u AI pretrazi', href: 'geo-optimizacija', linkLabel: 'GEO optimizacija',
-          text: 'Optimizujemo tekstove za GEO i AEO, da vas ChatGPT, Gemini i Google AI Overviews navode kao izvor.',
+          text: 'Optimizujem tekstove za GEO i AEO, da vas ChatGPT, Gemini i Google AI Overviews navode kao izvor.',
           items: ['Optimizacija tekstova za GEO i AEO', 'Pitanja i odgovori na stranicama', 'Proširena schema za brend i usluge', 'Entitet brenda i pominjanja', 'Praćenje AI vidljivosti', 'Mesečni izveštaj'] }
       ],
       faq, faqItems

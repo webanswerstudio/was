@@ -197,7 +197,7 @@ h1,h2,h3,h4,p{margin:0}
 .rt-prose pre{margin:0;background:#0c0f0f;color:#e6f2f0;border-radius:16px;padding:18px 20px;overflow:auto;font:500 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .rt-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:6px}
 .rt-type{padding:24px;background:#f6faf9;border:1px solid #e6eeed;border-radius:20px;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.6}
-.rt-type .ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#1b2625,#0c0f0f);display:grid;place-items:center;color:#2cc4b6;font-size:24px}
+.rt-type .ic{display:block;color:#0d7f76;font-size:30px;line-height:1}
 .rt-type h3{margin:0;font-size:18px}
 .rt-type p{color:#4a5554}
 .rt-type code{font-size:.85em}
@@ -214,7 +214,7 @@ h1,h2,h3,h4,p{margin:0}
 .rt-guide:hover{transform:translateY(-4px);border-color:#9fd9d2;box-shadow:0 28px 50px -32px rgba(13,127,118,.5);color:#0c0f0f}
 .rt-guide--dark{background:linear-gradient(160deg,#16201f,#0c0f0f);border-color:#0c0f0f;color:#ffffff}
 .rt-guide--dark:hover{color:#ffffff;border-color:#2cc4b6}
-.rt-guide .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#dff3f0;color:#0b5f58}
+.rt-guide .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#dff3f0;color:#0b5f58}
 .rt-guide--dark .tag{background:rgba(44,196,182,.16);color:#2cc4b6}
 .rt-guide h3{font:600 21px/1.25 Lexend}
 .rt-guide p{font-size:15.5px;line-height:1.6;color:#4a5554}
@@ -228,7 +228,7 @@ h1,h2,h3,h4,p{margin:0}
 .rt-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .rt-toolcard{display:flex;flex-direction:column;gap:12px;padding:26px;background:#f6faf9;border:1px solid #e6eeed;border-radius:22px;color:#0c0f0f;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
 .rt-toolcard:hover{background:#eef8f6;border-color:#9fd9d2;transform:translateY(-4px);box-shadow:0 28px 50px -32px rgba(13,127,118,.5);color:#0c0f0f}
-.rt-toolcard .ic{width:52px;height:52px;border-radius:15px;background:linear-gradient(150deg,#1b2625,#0c0f0f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 14px 26px -14px rgba(13,127,118,.8);display:grid;place-items:center;color:#2cc4b6;font-size:26px}
+.rt-toolcard .ic{display:block;color:#0d7f76;font-size:30px;line-height:1}
 .rt-toolcard h3{font:600 19px/1.3 Lexend}
 .rt-toolcard p{font-size:15px;line-height:1.6;color:#4a5554}
 .rt-toolcard .go{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:#0d7f76}
@@ -495,13 +495,8 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   <div style="position:absolute;inset:0;background-image:linear-gradient(#e7efee 1px,transparent 1px),linear-gradient(90deg,#e7efee 1px,transparent 1px);background-size:56px 56px;opacity:0.7;pointer-events:none"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <nav aria-label="Putanja" style="font-size:14px;color:#6b7675"><a href="./">Početna</a> <span aria-hidden="true">/</span> SEO alati <span aria-hidden="true">/</span> <span style="color:#0c0f0f">llms.txt generator</span></nav>
-    <h1 style="font-family:Lexend;font-weight:700;font-size:clamp(38px,5.2vw,66px);line-height:1.04;letter-spacing:-0.035em;text-wrap:balance;max-width:900px">llms.txt <span style="color:#0d7f76">generator</span></h1>
+    <h1 style="font-family:Lexend;font-weight:700;font-size:clamp(38px,5.2vw,66px);line-height:1.04;letter-spacing:-0.035em;text-wrap:balance;max-width:900px">llms.txt generator</h1>
     <p style="font-size:19px;line-height:1.6;color:#4a5554;max-width:720px;text-wrap:pretty">Napravite llms.txt sa najvažnijim stranicama sajta za par minuta. Uvezite listu stranica iz sitemap-a, dopunite opise i preuzmite fajl, uz iskren odgovor na pitanje da li vam uopšte treba.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#ffffff;border:1px solid #e1eae8;border-radius:999px;font-size:14px;color:#2b3433"><span class="ms" style="font-size:18px;color:#1aa89d;font-variation-settings:'FILL' 1">check_circle</span>Uvoz iz sitemap-a</span>
-      <span style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#ffffff;border:1px solid #e1eae8;border-radius:999px;font-size:14px;color:#2b3433"><span class="ms" style="font-size:18px;color:#1aa89d;font-variation-settings:'FILL' 1">check_circle</span>Po llmstxt.org formatu</span>
-      <span style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:#ffffff;border:1px solid #e1eae8;border-radius:999px;font-size:14px;color:#2b3433"><span class="ms" style="font-size:18px;color:#1aa89d;font-variation-settings:'FILL' 1">check_circle</span>Bez obećanja koja ne stoje</span>
-    </div>
   </div>
 </section>
 
@@ -534,7 +529,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
               <textarea class="rt-ta" id="l-imp" spellcheck="false" placeholder="https://vasajt.rs/usluge/beljenje-zuba/&#10;https://vasajt.rs/usluge/implanti/&#10;https://vasajt.rs/kontakt/"></textarea>
               <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
                 <button type="button" class="rt-btn rt-btn--dark" id="l-imp-btn"><span class="ms">upload</span>Uvezi</button>
-                <span class="rt-hint">Grupišemo stranice po folderu. Nazive posle proverite i dopunite.</span>
+                <span class="rt-hint">Stranice se grupišu po folderu. Nazive posle proverite i dopunite.</span>
               </div>
             </div>
 
@@ -575,9 +570,8 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 <section style="padding:90px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
   <div class="rt-wrap" style="display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:780px">
-      <div class="rt-eyebrow">SLEDEĆI KORAK</div>
       <h2 class="rt-h2">llms.txt je sitnica. Evo šta stvarno pomera AI vidljivost.</h2>
-      <p class="rt-lead">U „<a href="prirucnik" style="color:#0d7f76;text-decoration:underline;text-underline-offset:3px">Vodiču za vidljivost brenda u AI odgovorima</a>“ prolazimo kroz korake koji imaju dokazan uticaj: pristup botovima, schema, sadržaj i Google profil firme.</p>
+      <p class="rt-lead">U „<a href="prirucnik" style="color:#0d7f76;text-decoration:underline;text-underline-offset:3px">Vodiču za vidljivost brenda u AI odgovorima</a>“ prolazim kroz korake koji imaju dokazan uticaj: pristup botovima, schema, sadržaj i Google profil firme.</p>
     </div>
     <div class="rt-guides">
       <a class="rt-guide rt-guide--dark" href="https://webanswer.gumroad.com/l/vodic-za-vidljivost-brenda-u-ai-odgovorima" target="_blank" rel="noopener">
@@ -604,7 +598,6 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 
 <section style="padding:90px 24px;background:#ffffff">
   <article class="rt-prose" style="max-width:820px;margin:0 auto">
-    <div class="rt-eyebrow">VODIČ</div>
     <h2 style="margin-top:0">Šta je llms.txt</h2>
     <p>llms.txt je tekstualni fajl u Markdown formatu na adresi <code>vasajt.rs/llms.txt</code>. Ideja je jednostavna: umesto da AI alat pretražuje ceo sajt, dobija kratak spisak najvažnijih stranica sa opisom, kao sadržaj na početku knjige.</p>
     <p>Format je 2024. predložio Jeremy Howard (Answer.AI). Nije zvaničan standard kao robots.txt, nego predlog koji neki sajtovi i alati koriste.</p>
@@ -616,11 +609,11 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
       <li><b>Veliki AI alati nisu potvrdili da ga koriste</b> za izbor izvora u odgovorima.</li>
       <li><b>Chrome Lighthouse</b> je 2026. dodao eksperimentalnu proveru llms.txt fajla u delu za AI agente koji koriste browser. To je znak da bi fajl mogao da postane koristan agentima, ali ne i dokaz da donosi posete.</li>
     </ul>
-    <p>Zato ga ne prodajemo kao prečicu. Ako vam treba 10 minuta da ga napravite, nema štete. Ako birate gde da uložite vreme, prvo uradite stvari ispod.</p>
+    <p>Zato ga ne prodajem kao prečicu. Ako vam treba 10 minuta da ga napravite, nema štete. Ako birate gde da uložite vreme, prvo uradite stvari ispod.</p>
 
     <h2>Šta zaista pomaže AI vidljivosti</h2>
     <ol>
-      <li><b>Pustite AI botove na sajt.</b> Ako robots.txt blokira OAI-SearchBot ili PerplexityBot, ništa drugo ne pomaže. Proverite u našem <a href="robots-txt-generator">robots.txt alatu</a>.</li>
+      <li><b>Pustite AI botove na sajt.</b> Ako robots.txt blokira OAI-SearchBot ili PerplexityBot, ništa drugo ne pomaže. Proverite u mom <a href="robots-txt-generator">robots.txt alatu</a>.</li>
       <li><b>Jasno opišite firmu schema kodom.</b> Naziv, adresa, radno vreme i profili u formatu koji mašine razumeju. Napravite ga u <a href="schema-generator">schema generatoru</a>.</li>
       <li><b>Pišite stranice koje odgovaraju na pitanja.</b> Šta radite, za koga, koliko košta, gde ste. AI citira stranice koje daju jasne odgovore.</li>
       <li><b>Sredite Google profil firme i ocene.</b> Za lokalne pretrage to je izvor koji AI asistenti najčešće koriste.</li>
@@ -665,7 +658,7 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 <section style="padding:90px 24px;background:#ffffff;border-top:1px solid #eef3f2">
   <div class="rt-wrap" style="display:flex;flex-direction:column;gap:32px">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:14px"><div class="rt-eyebrow">SEO ALATI</div><h2 class="rt-h2">Još alata za vidljivost sajta</h2></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><h2 class="rt-h2">Još alata za vidljivost sajta</h2></div>
     </div>
     <div class="rt-tools">
       <a class="rt-toolcard" href="robots-txt-generator"><span class="ms ic">smart_toy</span><h3>Robots.txt generator sa AI botovima</h3><p>Odlučite koji AI botovi smeju da čitaju sajt i proverite da li postojeći robots.txt blokira ChatGPT ili Perplexity.</p><span class="go">Otvori alat <span class="ms" style="font-size:20px">arrow_forward</span></span></a>
@@ -677,9 +670,8 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 
 <section style="padding:90px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
-    <div class="rt-eyebrow">GEO OPTIMIZACIJA</div>
     <h2 class="rt-h2" style="max-width:760px">Želite da vas AI preporučuje umesto konkurencije?</h2>
-    <p class="rt-lead" style="max-width:640px">Proverićemo kako vas vide Google, ChatGPT i Gemini i dati vam jasan plan šta prvo treba popraviti.</p>
+    <p class="rt-lead" style="max-width:640px">Proveriću kako vas vide Google, ChatGPT i Gemini i dati vam jasan plan šta prvo treba popraviti.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
       <a href="kontakt" style="display:flex;align-items:center;gap:10px;background:#0d7f76;color:#ffffff;padding:18px 28px;border-radius:12px;font-weight:600;font-size:16px;box-shadow:0 14px 30px -12px rgba(13,127,118,0.55)" class="h2">Zatraži analizu <span class="ms" style="font-size:20px">arrow_forward</span></a>
       <a href="geo-optimizacija" style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#0c0f0f;padding:18px 28px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid #d9e5e3" class="hb">GEO optimizacija</a>
@@ -691,31 +683,28 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:40px">
       <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="assets/img/logo-web-answer-studio.webp" alt="Logo Web Answer Studio" style="display:block;height:46px;width:auto" width="440" height="120" decoding="async" loading="lazy">
-        </div>
-        <p style="font-size:15px;line-height:1.65;color:#4a5554">Dizajn, redizajn i optimizacija sajtova. Pravimo brze, moderne sajtove koji se vide na Google-u i donose upite.</p>
-        <a href="kontakt" style="align-self:flex-start;background:#0d7f76;color:#ffffff;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px" class="h2">Zatraži ponudu</a>
+        <img src="assets/img/logo-web-answer-studio.webp" alt="Logo Web Answer Studio" style="display:block;height:46px;width:auto;align-self:flex-start" width="440" height="120" decoding="async" loading="lazy">
+        <p style="font-size:15px;line-height:1.65;color:#4a5554">Dizajn, redizajn i optimizacija sajtova. Pravim brze, moderne sajtove koji se vide na Google-u i donose upite.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
         <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Usluge</div>
-        <a href="seo-konsalting" style="color:#4a5554">SEO konsalting</a><a href="ecommerce-seo" style="color:#4a5554">E-commerce SEO</a><a href="geo-optimizacija" style="color:#4a5554">GEO optimizacija</a><a href="izrada-sajtova" style="color:#4a5554">Izrada sajtova</a>
+        <a href="seo-konsalting" style="color:#4a5554">SEO konsultacija</a><a href="ecommerce-seo" style="color:#4a5554">E-commerce SEO</a><a href="geo-optimizacija" style="color:#4a5554">GEO optimizacija</a><a href="izrada-sajtova" style="color:#4a5554">Izrada sajtova</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
-        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">SEO alati</div>
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Alati</div>
         <a href="robots-txt-generator" style="color:#4a5554">Robots.txt generator</a><a href="schema-generator" style="color:#4a5554">Schema generator</a><a href="llms-txt-generator" style="color:#4a5554">llms.txt generator</a><a href="serp-preview" style="color:#4a5554">Pregled Google rezultata</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
-        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Resursi</div>
-        <a href="blog" style="color:#4a5554">Blog</a><a href="prirucnik" style="color:#4a5554">Priručnik</a><a href="prirucnik#poklon" style="color:#4a5554">Poklon vodič</a>
+        <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Vodiči i blog</div>
+        <a href="blog" style="color:#4a5554">Blog</a><a href="prirucnik" style="color:#4a5554">Priručnik</a><a href="prirucnik#poklon" style="color:#4a5554">Poklon vodič</a><a href="o-nama" style="color:#4a5554">O meni</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
         <div style="font-family:Lexend;font-weight:600;font-size:17px;margin-bottom:6px">Kontakt</div>
-        <a href="mailto:webanswerstudio@gmail.com" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76">mail</span>webanswerstudio@gmail.com</a>
-        <a href="tel:+381642906197" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76">call</span>+381 64 2906197</a>
-        <address style="display:flex;align-items:flex-start;gap:10px;color:#4a5554;font-style:normal"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76">location_on</span>Beograd</address>
-        <a href="o-nama" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76">groups</span>O nama</a>
-        <a href="https://www.instagram.com/webanswerstudio/" rel="noopener" target="_blank" style="display:flex;align-items:center;gap:10px;color:#4a5554"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7f76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#0d7f76"></circle></svg>Instagram</a>
+        <address style="display:flex;align-items:flex-start;gap:10px;color:#4a5554;font-style:normal"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">location_on</span>Beograd</address>
+        <a href="tel:+381642906197" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">call</span>+381 64 2906197</a>
+        <a href="mailto:webanswerstudio@gmail.com" style="display:flex;align-items:center;gap:10px;color:#4a5554"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0d7f76" aria-hidden="true">mail</span>webanswerstudio@gmail.com</a>
+        <a href="https://www.instagram.com/webanswerstudio/" rel="noopener" target="_blank" style="position:relative;display:flex;align-items:center;gap:10px;color:#4a5554"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7f76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#0d7f76"></circle></svg>Instagram<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">, otvara se u novom jezičku</span></a>
+        <a href="https://www.linkedin.com/in/vuk-stojkovic-42416b390/" rel="noopener" target="_blank" style="position:relative;display:flex;align-items:center;gap:10px;color:#4a5554"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7f76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">, otvara se u novom jezičku</span></a>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #eef3f2;font-size:14px;color:#6b7675">

@@ -29,19 +29,19 @@ class Component extends DCLogic {
         richOp: up ? 1 : 0 };
     });
     const faq = [
-      { q: 'Da li radite SEO za Shopify i WooCommerce prodavnice?', a: 'Da. Radimo na Shopify, WooCommerce i WordPress prodavnicama. Svaka platforma ima svoja tehnička ograničenja, a mi znamo kako da ih rešimo bez menjanja platforme.' },
-      { q: 'Da li moram da menjam platformu ili temu?', a: 'U većini slučajeva ne. Optimizujemo postojeću prodavnicu. Promenu teme ili platforme predlažemo samo ako trenutna rešenja zaista ograničavaju rast, i to uz plan da se ne izgube postojeće pozicije.' },
+      { q: 'Da li radite SEO za Shopify i WooCommerce prodavnice?', a: 'Da. Radim na Shopify, WooCommerce i WordPress prodavnicama. Svaka platforma ima svoja tehnička ograničenja, a ja znam kako da ih rešim bez menjanja platforme.' },
+      { q: 'Da li moram da menjam platformu ili temu?', a: 'U većini slučajeva ne. Optimizujem postojeću prodavnicu. Promenu teme ili platforme predlažem samo ako trenutna rešenja zaista ograničavaju rast, i to uz plan da se ne izgube postojeće pozicije.' },
       { q: 'Da li je SEO bolji od plaćenih oglasa?', a: 'Nije zamena, već dopuna. Oglasi donose brz saobraćaj dok plaćate, a SEO gradi vidljivost koja ostaje. Najbolje prodavnice koriste oba kanala, a SEO vremenom smanjuje zavisnost od oglasa.' },
-      { q: 'Da li pišete opise proizvoda i kategorija?', a: 'Da. Pišemo ili unapređujemo opise kategorija i proizvoda, tako da odgovaraju na pitanja kupaca i sadrže pojmove koje ljudi zaista pretražuju.' },
-      { q: 'Kada se vide rezultati?', a: 'Zavisi od veličine prodavnice, konkurencije i stanja sajta. Tehničke ispravke često brže pokažu efekat, dok kategorije i sadržaj rastu postepeno. Napredak pratimo kroz Search Console i analitiku.' },
-      { q: 'Kako merite rezultat?', a: 'Pratimo organske posete, pozicije za ključne kategorije i, najvažnije, organske porudžbine i prihod u Google Analytics 4. Svaki izveštaj jasno pokazuje šta je urađeno i kakav je efekat.' }
+      { q: 'Da li pišete opise proizvoda i kategorija?', a: 'Da. Pišem ili unapređujem opise kategorija i proizvoda, tako da odgovaraju na pitanja kupaca i sadrže pojmove koje ljudi zaista pretražuju.' },
+      { q: 'Kada se vide rezultati?', a: 'Zavisi od veličine prodavnice, konkurencije i stanja sajta. Tehničke ispravke često brže pokažu efekat, dok kategorije i sadržaj rastu postepeno. Napredak pratim kroz Search Console i analitiku.' },
+      { q: 'Kako merite rezultat?', a: 'Pratim organske posete, pozicije za ključne kategorije i, najvažnije, organske porudžbine i prihod u Google Analytics 4. Svaki izveštaj jasno pokazuje šta je urađeno i kakav je efekat.' }
     ];
     const faqItems = faq.map((f, i) => ({ ...f, open: i === open, icon: i === open ? 'remove' : 'add', iconBg: i === open ? '#0c0f0f' : '#eef3f2', iconC: i === open ? '#2cc4b6' : '#0c0f0f', onClick: () => this.setState({ open: i === open ? -1 : i }) }));
     const steps = [
-      ['Audit prodavnice', 'Proveravamo kategorije, proizvode, filtere, indeksiranje i brzinu.'],
-      ['Plan po prihodu', 'Prvo radimo kategorije i proizvode koji mogu doneti najviše prodaje.'],
-      ['Optimizacija', 'Sprovodimo tehničke izmene, sadržaj i strukturu direktno u prodavnici.'],
-      ['Merenje', 'Pratimo organske porudžbine i prihod i redovno vam šaljemo izveštaj.']
+      ['Audit prodavnice', 'Proveravam kategorije, proizvode, filtere, indeksiranje i brzinu.'],
+      ['Plan po prihodu', 'Prvo radim kategorije i proizvode koji mogu doneti najviše prodaje.'],
+      ['Optimizacija', 'Sprovodim tehničke izmene, sadržaj i strukturu direktno u prodavnici.'],
+      ['Merenje', 'Pratim organske porudžbine i prihod i redovno vam šaljem izveštaj.']
     ].map(([title, text], i) => ({ num: '0' + (i + 1), title, text, circle: i === 0 ? 'linear-gradient(150deg,#1aa89d,#0d7f76)' : '#0c0f0f', numC: i === 0 ? '#ffffff' : '#2cc4b6' }));
     return {
       showGrid: this.props.showGrid ?? true,
@@ -56,7 +56,7 @@ class Component extends DCLogic {
         { icon: 'language', name: 'WordPress', sub: 'Sajt i blog uz prodavnicu', text: 'Sadržaj na WordPress-u dovodi kupce koji još istražuju i vodi ih do proizvoda.', items: ['Tehnički SEO i Core Web Vitals', 'Blog i vodiči koji vode ka proizvodima', 'Interno povezivanje sa kategorijama', 'Čišćenje i izbor plugina'] }
       ],
       services: [
-        { icon: 'manage_search', title: 'Transakcione ključne reči', text: 'Pronalazimo pojmove koje kupci kucaju kada su spremni da kupe.' },
+        { icon: 'manage_search', title: 'Transakcione ključne reči', text: 'Pronalazim pojmove koje kupci kucaju kada su spremni da kupe.' },
         { icon: 'category', title: 'Optimizacija kategorija', text: 'Kategorije koje se rangiraju za šire pojmove i donose najviše prodaje.' },
         { icon: 'inventory_2', title: 'Stranice proizvoda', text: 'Naslovi, opisi, slike i podaci koji pomažu i Google-u i kupcu.' },
         { icon: 'settings', title: 'Tehnički SEO', text: 'Indeksiranje, filteri, robots.txt, canonical tagovi i mapa sajta.' },
