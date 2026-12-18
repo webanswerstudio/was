@@ -364,7 +364,45 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
 @media (prefers-reduced-motion:reduce){.hdr__in,.logo img{transition:none}}
 @media (max-width:767px){.rt-toast{bottom:96px}}
 </style>
-<style id="wa-r2">.wa-u{color:#0d7f76;font-weight:600;font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}.wa-u:hover{color:#0c0f0f}</style>
+<style id="wa-r2">.wa-u{color:#0d7f76;font-weight:600;font-size:16px;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}.wa-u:hover{color:#0c0f0f}
+.wa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wa-radw{width:100%;max-width:470px;margin:0}
+.wa-rad{position:relative;width:100%;aspect-ratio:47/40}
+.wa-rad__f{position:absolute;width:74%;display:block;background:#ffffff;border:1px solid #dbe5e3;border-radius:14px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(12,15,15,.4);transition:transform .25s ease}
+.wa-rad__f:hover{transform:translateY(-4px)}
+.wa-rad__f--1{top:0;left:0}
+.wa-rad__f--2{top:18%;left:13%}
+.wa-rad__f--3{top:36%;left:26%}
+.wa-rad__bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-bottom:1px solid #eef3f2;background:#f6faf9;font-size:11px;color:#5d6867}
+.wa-rad__bar i{width:7px;height:7px;border-radius:50%;background:#cfd8d6}
+.wa-rad__bar b{margin-left:8px;font-weight:600}
+.wa-rad__f img{display:block;width:100%;height:auto;aspect-ratio:720/450}
+.wa-rad__cap{margin-top:16px;font-size:14px;color:#5d6867;text-align:center}
+.wa-rad__cap a{color:#0d7f76;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.wa-rad__f{transition:none}.wa-rad__f:hover{transform:none}}
+@media (max-width:900px){.wa-radw{max-width:280px}}
+.wa-spec{list-style:none;margin:0;padding:0;border-top:1px solid #cfdcd9}
+.wa-spec>li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:10px 32px;padding:22px 0;border-bottom:1px solid #cfdcd9}
+.wa-spec h3{font-family:Lexend;font-weight:600;font-size:18px;line-height:1.35}
+.wa-spec ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.wa-spec ul li{break-inside:avoid;position:relative;padding:0 0 8px 18px;font-size:15px;line-height:1.5;color:#2b3433}
+.wa-spec ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:#0d7f76}
+.wa-spec ul li a{color:#0d7f76;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.wa-spec>li{grid-template-columns:minmax(0,1fr)}.wa-spec ul{columns:1}}
+.wa-tl{position:relative;list-style:none;margin:0;padding:0;border-top:1px solid #cfdcd9}
+.wa-tl::before{content:"";position:absolute;top:44px;bottom:0;left:21px;width:2px;background:#cfdcd9}
+.wa-tl__s{position:relative;display:grid;grid-template-columns:44px minmax(0,14rem) minmax(0,1fr);gap:0 32px;align-items:start;padding:22px 0;border-bottom:1px solid #e3ecea}
+.wa-tl__n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:2px solid #0d7f76;border-radius:50%;background:#ffffff;font:600 14px/1 Lexend,sans-serif;color:#0a6a62;font-variant-numeric:tabular-nums}
+.wa-tl__t{padding-top:10px;font-family:Lexend;font-weight:600;font-size:19px;line-height:1.3}
+.wa-tl__p{padding-top:10px;font-size:16px;line-height:1.6;color:#4a5554;text-wrap:pretty;max-width:60ch}
+.wa-tl--tamna{border-top-color:#2a3433}
+.wa-tl--tamna::before{background:#2a3433}
+.wa-tl--tamna .wa-tl__s{border-bottom-color:#232c2b}
+.wa-tl--tamna .wa-tl__n{border-color:#2cc4b6;background:#0c0f0f;color:#2cc4b6}
+.wa-tl--tamna .wa-tl__t{color:#ffffff}
+.wa-tl--tamna .wa-tl__p{color:#b8c4c2}
+@media (max-width:900px){.wa-tl__s{grid-template-columns:44px minmax(0,1fr);gap:0 18px}.wa-tl__p{grid-column:2;padding-top:4px}}
+</style>
 </head>
 <body>
 <div style="min-height:100vh;background:#ffffff">
@@ -416,74 +454,23 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
     </div>
 
     <div style="display:grid;place-items:center">
-      <div style="width:100%;max-width:470px;display:flex;flex-direction:column;gap:12px">
-        <div style="position:relative;background:#ffffff;border:1px solid #e1eae8;border-radius:22px;box-shadow:0 40px 80px -40px rgba(12,15,15,0.35),0 0 0 8px rgba(255,255,255,0.6)">
-          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eef3f2">
-            <div style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#cfd8d6"></span><span style="width:10px;height:10px;border-radius:50%;background:#cfd8d6"></span><span style="width:10px;height:10px;border-radius:50%;background:#cfd8d6"></span></div>
-            <div style="flex:1;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#f6faf9;font-size:12px;color:#6b7675"><span style="font-family:'Material Symbols Rounded';font-size:14px;color:#9aa5a3" data-b="3">lock</span>vasbrend.rs</div>
-          </div>
-          <div style="padding:18px;display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div style="width:70px;height:12px;border-radius:6px;background:#e3ecea;transition:background .6s" data-b="4"></div>
-              <div style="display:flex;gap:8px"><span style="width:34px;height:8px;border-radius:4px;background:#e3ecea"></span><span style="width:34px;height:8px;border-radius:4px;background:#e3ecea"></span><span style="width:34px;height:8px;border-radius:4px;background:#e3ecea"></span></div>
-            </div>
-            <div style="height:128px;border-radius:14px;background:#ffffff;border:2px dashed #cfd8d6;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:background .6s,border-color .6s" data-b="5">
-              <div style="width:62%;height:14px;border-radius:7px;background:#e3ecea;transition:background .6s" data-b="6"></div>
-              <div style="width:44%;height:8px;border-radius:4px;background:#eef3f2;transition:background .6s" data-b="7"></div>
-              <div style="width:96px;height:26px;border-radius:8px;background:#e3ecea;margin-top:4px;transition:background .6s" data-b="8"></div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-              
-                <div style="height:62px;border-radius:12px;background:#ffffff;border:2px dashed #cfd8d6;transition:background .6s 0ms,border-color .6s 0ms" data-b="9"></div>
-              
-                <div style="height:62px;border-radius:12px;background:#ffffff;border:2px dashed #cfd8d6;transition:background .6s 120ms,border-color .6s 120ms" data-b="10"></div>
-              
-                <div style="height:62px;border-radius:12px;background:#ffffff;border:2px dashed #cfd8d6;transition:background .6s 240ms,border-color .6s 240ms" data-b="11"></div>
-              
-            </div>
-          </div>
-          <div style="position:absolute;right:-18px;bottom:-26px;width:104px;height:186px;padding:8px;border-radius:22px;background:#0c0f0f;box-shadow:0 24px 40px -18px rgba(12,15,15,0.6);opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)" data-b="12">
-            <div style="height:100%;border-radius:15px;background:#ffffff;padding:8px;display:flex;flex-direction:column;gap:6px">
-              <div style="width:36px;height:6px;border-radius:3px;background:#0c0f0f"></div>
-              <div style="height:58px;border-radius:8px;background:#0c0f0f;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px"><div style="width:80%;height:6px;border-radius:3px;background:#ffffff"></div><div style="width:40px;height:12px;border-radius:4px;background:#1aa89d"></div></div>
-              <div style="height:24px;border-radius:6px;background:#e6f5f3"></div>
-              <div style="height:24px;border-radius:6px;background:#e6f5f3"></div>
-              <div style="height:24px;border-radius:6px;background:#e6f5f3"></div>
-            </div>
-          </div>
-          <div style="position:absolute;left:-14px;bottom:-22px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#1aa89d;color:#0c0f0f;box-shadow:0 18px 34px -16px rgba(13,127,118,0.7);opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)" data-b="13">
-            <span style="font-family:'Material Symbols Rounded';font-size:20px;font-variation-settings:'FILL' 1">rocket_launch</span>
-            <div style="display:flex;flex-direction:column;gap:1px"><div style="font-size:13px;font-weight:700">Sajt je online</div><div style="font-size:11px;font-weight:600">SEO · sitemap · robots.txt</div></div>
-          </div>
+      <figure class="wa-radw">
+        <div class="wa-rad">
+        <a class="wa-rad__f wa-rad__f--1" href="https://marinapejovic.com/" target="_blank" rel="noopener">
+          <span class="wa-rad__bar" aria-hidden="true"><i></i><i></i><i></i><b>marinapejovic.com</b></span>
+          <img src="assets/img/radovi/marinapejovic-vrh.webp" alt="Početna strana sajta marinapejovic.com" width="720" height="450" loading="lazy" decoding="async"><span class="wa-sr">, otvara se u novom jezičku</span>
+        </a>
+        <a class="wa-rad__f wa-rad__f--2" href="https://nastiprevoz.com/" target="_blank" rel="noopener">
+          <span class="wa-rad__bar" aria-hidden="true"><i></i><i></i><i></i><b>nastiprevoz.com</b></span>
+          <img src="assets/img/radovi/nastiprevoz-vrh.webp" alt="Početna strana sajta nastiprevoz.com" width="720" height="450" loading="lazy" decoding="async"><span class="wa-sr">, otvara se u novom jezičku</span>
+        </a>
+        <a class="wa-rad__f wa-rad__f--3" href="https://nortenjo.com/" target="_blank" rel="noopener">
+          <span class="wa-rad__bar" aria-hidden="true"><i></i><i></i><i></i><b>nortenjo.com</b></span>
+          <img src="assets/img/radovi/nortenjo-vrh.webp" alt="Početna strana sajta nortenjo.com" width="720" height="450" loading="lazy" decoding="async"><span class="wa-sr">, otvara se u novom jezičku</span>
+        </a>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:8px;margin-top:22px">
-          
-            <button style="display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(8px,2.4vw,12px);border-radius:14px;border:1px solid #9fd9d2;background:#ffffff;cursor:pointer;text-align:left;font-family:'DM Sans';transition:background .3s,border-color .3s" class="h4" data-b="14 15">
-              <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#0d7f76" data-b="16">01</span>
-              <span style="font-size:clamp(11.5px,3.4vw,13px);font-weight:600;line-height:1.3;overflow-wrap:anywhere;color:#0c0f0f" data-b="17">Struktura</span>
-              <span style="height:3px;border-radius:3px;background:#e3ecea;overflow:hidden"><span style="display:block;height:100%;width:0%;background:#1aa89d;transition:width 0s linear" data-b="18"></span></span>
-            </button>
-          
-            <button style="display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(8px,2.4vw,12px);border-radius:14px;border:1px solid #e3ecea;background:transparent;cursor:pointer;text-align:left;font-family:'DM Sans';transition:background .3s,border-color .3s" class="h4" data-b="19 20">
-              <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#9aa5a3" data-b="21">02</span>
-              <span style="font-size:clamp(11.5px,3.4vw,13px);font-weight:600;line-height:1.3;overflow-wrap:anywhere;color:#6b7675" data-b="22">Dizajn</span>
-              <span style="height:3px;border-radius:3px;background:#e3ecea;overflow:hidden"><span style="display:block;height:100%;width:0%;background:#1aa89d;transition:width 0s linear" data-b="23"></span></span>
-            </button>
-          
-            <button style="display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(8px,2.4vw,12px);border-radius:14px;border:1px solid #e3ecea;background:transparent;cursor:pointer;text-align:left;font-family:'DM Sans';transition:background .3s,border-color .3s" class="h4" data-b="24 25">
-              <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#9aa5a3" data-b="26">03</span>
-              <span style="font-size:clamp(11.5px,3.4vw,13px);font-weight:600;line-height:1.3;overflow-wrap:anywhere;color:#6b7675" data-b="27">Mobilna verzija</span>
-              <span style="height:3px;border-radius:3px;background:#e3ecea;overflow:hidden"><span style="display:block;height:100%;width:0%;background:#1aa89d;transition:width 0s linear" data-b="28"></span></span>
-            </button>
-          
-            <button style="display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(8px,2.4vw,12px);border-radius:14px;border:1px solid #e3ecea;background:transparent;cursor:pointer;text-align:left;font-family:'DM Sans';transition:background .3s,border-color .3s" class="h4" data-b="29 30">
-              <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#9aa5a3" data-b="31">04</span>
-              <span style="font-size:clamp(11.5px,3.4vw,13px);font-weight:600;line-height:1.3;overflow-wrap:anywhere;color:#6b7675" data-b="32">Lansiranje</span>
-              <span style="height:3px;border-radius:3px;background:#e3ecea;overflow:hidden"><span style="display:block;height:100%;width:0%;background:#1aa89d;transition:width 0s linear" data-b="33"></span></span>
-            </button>
-          
-        </div>
-      </div>
+        <figcaption class="wa-rad__cap">Neki od sajtova iz <a href="./#radovi">Radova</a>.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -572,11 +559,11 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
   </div>
 </section>
 
-<section id="paket" style="padding:100px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
+<section id="paket" aria-labelledby="paket-h" style="padding:100px 24px;background:#f6faf9;border-top:1px solid #eef3f2">
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 56px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:16px">
-        <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">Šta dobijate u paketu izrade sajta</h2>
+        <h2 id="paket-h" style="font-family:Lexend;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">Šta dobijate u paketu izrade sajta</h2>
       </div>
       <p style="font-size:17px;line-height:1.7;color:#4a5554;text-wrap:pretty">Broj stranica zavisi od vašeg projekta, pa i cena. Ono što je isto za svaki sajt: kompletna osnova za brend koji se vidi, brzo učitava i raste.</p>
     </div>
@@ -601,171 +588,34 @@ html:not(.js) .nav__dd:focus-within .nav__panel--2{display:grid}
         
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px">
-      
-        <div style="padding:30px;background:#ffffff;color:#0c0f0f;border:1px solid #e3ecea;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#0d7f76">design_services</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#0d7f76">01</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Dizajn i struktura</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Dizajn po meri vašeg brenda</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Mobilna i tablet verzija</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Struktura stranica i navigacija</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Jasni pozivi na akciju</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Kontakt forma i Google mapa</div>
-            
-          </div>
-        </div>
-      
-        <div style="padding:30px;background:#ffffff;color:#0c0f0f;border:1px solid #e3ecea;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#0d7f76">widgets</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#0d7f76">02</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Funkcije sajta</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Blog sistem</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Kategorije i tagovi</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Višejezična verzija sajta</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Admin panel za samostalne izmene, po želji</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Shopify prodavnica, po potrebi</div>
-            
-          </div>
-        </div>
-      
-        <div style="padding:30px;background:#ffffff;color:#0c0f0f;border:1px solid #e3ecea;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#0d7f76">speed</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#0d7f76">03</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Brzina i tehnika</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Optimizacija slika (WebP, lazy loading)</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Brzo učitavanje i Core Web Vitals</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>SSL sertifikat (HTTPS)</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Povezivanje domena i hostinga</div>
-            
-          </div>
-        </div>
-      
-        <div style="padding:30px;background:#0c0f0f;color:#ffffff;border:1px solid #0c0f0f;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#2cc4b6">travel_explore</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#2cc4b6">04</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Osnovni SEO paket</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span><a href="serp-preview" style="color:inherit;text-decoration:underline;text-decoration-color:#1aa89d;text-underline-offset:4px">Meta naslovi i opisi</a></div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Čisti URL-ovi</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Sitemap.xml</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Robots.txt</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Canonical tagovi</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#e6eceb"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Schema (strukturisani podaci)</div>
-            
-          </div>
-        </div>
-      
-        <div style="padding:30px;background:#ffffff;color:#0c0f0f;border:1px solid #e3ecea;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#0d7f76">monitoring</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#0d7f76">05</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Povezivanje alata</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Google Search Console</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Bing Webmaster Tools</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Google Analytics 4</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Google Business Profile (biznis nalog)</div>
-            
-          </div>
-        </div>
-      
-        <div style="padding:30px;background:#ffffff;color:#0c0f0f;border:1px solid #e3ecea;border-radius:22px;display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="flex:none;font-family:'Material Symbols Rounded';font-size:30px;line-height:1;color:#0d7f76">school</span>
-            <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;font-weight:700;letter-spacing:0.14em;color:#0d7f76">06</div><h3 style="font-family:Lexend;font-weight:600;font-size:20px">Predaja sajta</h3></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.45">
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Nalozi na vaše ime: domen, hosting, admin panel</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Video uputstvo i pisani vodič</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Obuka za korišćenje sajta</div>
-            
-              <div style="display:flex;gap:10px;align-items:flex-start;color:#2b3433"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;color:#1aa89d">check_circle</span>Podrška posle lansiranja</div>
-            
-          </div>
-        </div>
-      
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:20px;background:#ffffff;border:1px solid #cfe9e5">
-      <div style="display:flex;gap:14px;align-items:center;flex:1;min-width:260px"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:26px;color:#0d7f76">request_quote</span><p style="font-size:16px;line-height:1.6;color:#2b3433;text-wrap:pretty">Cena zavisi od broja stranica i funkcija. Posle kratkog razgovora dobijate jasnu ponudu, bez skrivenih troškova.</p></div>
+    <ul class="wa-spec">
+      <li><h3>Dizajn i struktura</h3><ul><li>Dizajn po meri vašeg brenda</li><li>Mobilna i tablet verzija</li><li>Struktura stranica i navigacija</li><li>Jasni pozivi na akciju</li><li>Kontakt forma i Google mapa</li></ul></li>
+      <li><h3>Funkcije sajta</h3><ul><li>Blog sistem</li><li>Kategorije i tagovi</li><li>Višejezična verzija sajta</li><li>Admin panel za samostalne izmene, po želji</li><li>Shopify prodavnica, po potrebi</li></ul></li>
+      <li><h3>Brzina i tehnika</h3><ul><li>Optimizacija slika (WebP, lazy loading)</li><li>Brzo učitavanje i Core Web Vitals</li><li>SSL sertifikat (HTTPS)</li><li>Povezivanje domena i hostinga</li></ul></li>
+      <li><h3>Osnovni SEO paket</h3><ul><li><a href="serp-preview" style="color:inherit;text-decoration:underline;text-decoration-color:#1aa89d;text-underline-offset:4px">Meta naslovi i opisi</a></li><li>Čisti URL-ovi</li><li>Sitemap.xml</li><li>Robots.txt</li><li>Canonical tagovi</li><li>Schema (strukturisani podaci)</li></ul></li>
+      <li><h3>Povezivanje alata</h3><ul><li>Google Search Console</li><li>Bing Webmaster Tools</li><li>Google Analytics 4</li><li>Google Business Profile (biznis nalog)</li></ul></li>
+      <li><h3>Predaja sajta</h3><ul><li>Nalozi na vaše ime: domen, hosting, admin panel</li><li>Video uputstvo i pisani vodič</li><li>Obuka za korišćenje sajta</li><li>Podrška posle lansiranja</li></ul></li>
+    </ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px;max-width:620px"><p style="font-size:16px;line-height:1.6;color:#2b3433;text-wrap:pretty">Cena zavisi od broja stranica i funkcija. Posle kratkog razgovora dobijate jasnu ponudu, bez skrivenih troškova.</p></div>
       <a href="kontakt" style="display:flex;align-items:center;gap:10px;background:#0c0f0f;color:#ffffff;padding:16px 24px;border-radius:12px;font-weight:600;font-size:16px" class="h1">Zatraži ponudu <span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_forward</span></a>
     </div>
   </div>
 </section>
 
-<section style="padding:100px 24px;background:#0c0f0f;color:#ffffff">
+<section style="padding:100px 24px;background:#0c0f0f;color:#ffffff" aria-labelledby="lansiranje-h">
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
     <div style="display:flex;flex-direction:column;gap:16px;max-width:780px">
-      <h2 style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">Od prvog razgovora do lansiranja</h2>
+      <h2 id="lansiranje-h" style="font-family:Lexend;font-weight:700;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">Od prvog razgovora do lansiranja</h2>
       <p style="font-size:17px;line-height:1.7;color:#c3cecc;text-wrap:pretty">Uvek znate u kojoj je fazi vaš sajt i šta sledi.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
-      
-        <div style="padding:26px 22px;border-radius:20px;background:#151b1b;border:1px solid #232c2b;display:flex;flex-direction:column;gap:12px">
-          <div style="font-family:Lexend;font-weight:700;font-size:15px;color:#2cc4b6">01</div>
-          <h3 style="font-family:Lexend;font-weight:600;font-size:18px;line-height:1.3">Razgovor i ponuda</h3>
-          <p style="font-size:14px;line-height:1.6;color:#b8c4c2;text-wrap:pretty">Upoznajemo vaš posao, ciljeve i konkurenciju i šaljemo ponudu.</p>
-        </div>
-      
-        <div style="padding:26px 22px;border-radius:20px;background:#151b1b;border:1px solid #232c2b;display:flex;flex-direction:column;gap:12px">
-          <div style="font-family:Lexend;font-weight:700;font-size:15px;color:#2cc4b6">02</div>
-          <h3 style="font-family:Lexend;font-weight:600;font-size:18px;line-height:1.3">Struktura</h3>
-          <p style="font-size:14px;line-height:1.6;color:#b8c4c2;text-wrap:pretty">Pravimo mapu stranica i raspored sadržaja koji odobravate.</p>
-        </div>
-      
-        <div style="padding:26px 22px;border-radius:20px;background:#151b1b;border:1px solid #232c2b;display:flex;flex-direction:column;gap:12px">
-          <div style="font-family:Lexend;font-weight:700;font-size:15px;color:#2cc4b6">03</div>
-          <h3 style="font-family:Lexend;font-weight:600;font-size:18px;line-height:1.3">Dizajn</h3>
-          <p style="font-size:14px;line-height:1.6;color:#b8c4c2;text-wrap:pretty">Dizajniramo izgled u skladu sa brendom, za desktop i mobilni.</p>
-        </div>
-      
-        <div style="padding:26px 22px;border-radius:20px;background:#151b1b;border:1px solid #232c2b;display:flex;flex-direction:column;gap:12px">
-          <div style="font-family:Lexend;font-weight:700;font-size:15px;color:#2cc4b6">04</div>
-          <h3 style="font-family:Lexend;font-weight:600;font-size:18px;line-height:1.3">Razvoj i sadržaj</h3>
-          <p style="font-size:14px;line-height:1.6;color:#b8c4c2;text-wrap:pretty">Programiramo sajt, unosimo tekstove i podešavamo SEO osnovu.</p>
-        </div>
-      
-        <div style="padding:26px 22px;border-radius:20px;background:#151b1b;border:1px solid #232c2b;display:flex;flex-direction:column;gap:12px">
-          <div style="font-family:Lexend;font-weight:700;font-size:15px;color:#2cc4b6">05</div>
-          <h3 style="font-family:Lexend;font-weight:600;font-size:18px;line-height:1.3">Lansiranje i predaja</h3>
-          <p style="font-size:14px;line-height:1.6;color:#b8c4c2;text-wrap:pretty">Puštamo sajt uživo i predajemo naloge, video uputstvo i vodič.</p>
-        </div>
-      
-    </div>
+    <ol class="wa-tl wa-tl--tamna">
+      <li class="wa-tl__s"><span class="wa-tl__n" aria-hidden="true">01</span><h3 class="wa-tl__t">Razgovor i ponuda</h3><p class="wa-tl__p">Upoznajemo vaš posao, ciljeve i konkurenciju i šaljemo ponudu.</p></li>
+      <li class="wa-tl__s"><span class="wa-tl__n" aria-hidden="true">02</span><h3 class="wa-tl__t">Struktura</h3><p class="wa-tl__p">Pravimo mapu stranica i raspored sadržaja koji odobravate.</p></li>
+      <li class="wa-tl__s"><span class="wa-tl__n" aria-hidden="true">03</span><h3 class="wa-tl__t">Dizajn</h3><p class="wa-tl__p">Dizajniramo izgled u skladu sa brendom, za desktop i mobilni.</p></li>
+      <li class="wa-tl__s"><span class="wa-tl__n" aria-hidden="true">04</span><h3 class="wa-tl__t">Razvoj i sadržaj</h3><p class="wa-tl__p">Programiramo sajt, unosimo tekstove i podešavamo SEO osnovu.</p></li>
+      <li class="wa-tl__s"><span class="wa-tl__n" aria-hidden="true">05</span><h3 class="wa-tl__t">Lansiranje i predaja</h3><p class="wa-tl__p">Puštamo sajt uživo i predajemo naloge, video uputstvo i vodič.</p></li>
+    </ol>
   </div>
 </section>
 

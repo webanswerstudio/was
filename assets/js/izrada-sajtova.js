@@ -7,7 +7,7 @@ class Component extends DCLogic {
     this.t1 = setTimeout(() => this.setState({ run: true }), 60);
     this.t0 = setInterval(() => this.go((this.state.ph + 1) % 4), 2800);
   }
-  componentDidMount() { this.go(0); }
+  componentDidMount() {} // animacija skice u heroju je uklonjena (pravi radovi umesto nje)
   componentWillUnmount() { clearTimeout(this.t1); clearInterval(this.t0); }
   renderVals() {
     const { open, ph, run } = this.state;
