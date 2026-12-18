@@ -34,7 +34,7 @@ class Component extends DCLogic {
       const a = i === this.state.mode;
       return { ...m, num: 'OPCIJA ' + (i + 1), active: a, onClick: () => this.setState({ mode: i }),
         bg: a ? '#0c0f0f' : '#ffffff', fg: a ? '#ffffff' : '#0c0f0f', border: a ? '#0c0f0f' : '#e3ecea', shadow: a ? '0 30px 60px -36px rgba(12,15,15,0.6)' : 'none',
-        iconBg: a ? '#1aa89d' : 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: a ? '#0c0f0f' : '#2cc4b6', accent: a ? '#2cc4b6' : '#0d7f76', body: a ? '#c3cecc' : '#4a5554' };
+        iconBg: a ? '#1aa89d' : 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: a ? '#2cc4b6' : '#0d7f76', accent: a ? '#2cc4b6' : '#0d7f76', body: a ? '#c3cecc' : '#4a5554' };
     });
     const faqItems = faq.map((f, i) => ({ ...f, open: i === open, icon: i === open ? 'remove' : 'add', iconBg: i === open ? '#0c0f0f' : '#eef3f2', iconC: i === open ? '#2cc4b6' : '#0c0f0f', onClick: () => this.setState({ open: i === open ? -1 : i }) }));
     const light = { bg: '#ffffff', fg: '#0c0f0f', border: '#e3ecea', iconBg: 'linear-gradient(150deg,#1b2625,#0c0f0f)', iconC: '#2cc4b6', accent: '#0d7f76', body: '#2b3433' };
