@@ -17,9 +17,9 @@ class Component extends DCLogic {
       showOld: this.props.showOldPrice ?? true,
       bundleLink: LINKS.paket,
       guides: [
-        { n: '1', kicker: 'OD DIZAJNA DO GOOGLE-A', title: 'Google Starter Pack', desc: 'Napravite sajt uz AI i povežite ga sa Google alatima za jedno popodne.', tags: ['Search Console', 'Tag Manager', 'Analytics 4', 'Business Profile', 'Google Ads'], price: '19', cover: 'assets/prirucnik/google-starter-pack-760.png', link: LINKS.starter },
-        { n: '2', kicker: 'TEHNIČKI SEO', title: 'Tech SEO audit za 60 minuta', desc: 'Pronađite šta vas koči na Google-u i popravite pravim redom.', tags: ['41 provera', '6 oblasti', 'Matrica uticaj × napor'], price: '19', cover: 'assets/prirucnik/tech-seo-audit-760.png', link: LINKS.techseo },
-        { n: '3', kicker: 'GEO OPTIMIZACIJA', title: 'Vidljivost brenda u AI odgovorima', desc: 'Postanite brend koji preporučuju Google i AI asistenti.', tags: ['ChatGPT', 'Gemini', 'AI Overviews', 'Schema'], price: '29', cover: 'assets/prirucnik/brend-vidljivost-ai-760.png', link: LINKS.geo }
+        { n: '1', kicker: 'OD DIZAJNA DO GOOGLE-A', title: 'Google Starter Pack', desc: 'Napravite sajt uz AI i povežite ga sa Google alatima za jedno popodne.', tags: ['Search Console', 'Tag Manager', 'Analytics 4', 'Business Profile', 'Google Ads'], price: '10', cover: 'assets/prirucnik/google-starter-pack-760.png', link: LINKS.starter },
+        { n: '2', kicker: 'TEHNIČKI SEO', title: 'Tech SEO audit za 60 minuta', desc: 'Pronađite šta vas koči na Google-u i popravite pravim redom.', tags: ['41 provera', '6 oblasti', 'Matrica uticaj × napor'], price: '10', cover: 'assets/prirucnik/tech-seo-audit-760.png', link: LINKS.techseo },
+        { n: '3', kicker: 'GEO OPTIMIZACIJA', title: 'Vidljivost brenda u AI odgovorima', desc: 'Postanite brend koji preporučuju Google i AI asistenti.', tags: ['ChatGPT', 'Gemini', 'AI Overviews', 'Schema'], price: '10', cover: 'assets/prirucnik/brend-vidljivost-ai-760.png', link: LINKS.geo }
       ],
       freeTags: ['Search Console', 'Tag Manager', 'Analytics 4', 'Business profil', 'AI pretraga']
     };
