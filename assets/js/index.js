@@ -427,7 +427,7 @@
           f.reset();
           try { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'pocetna_forma' }); } catch (x) {}
         })
-        .catch(function () { say('err', 'Slanje nije uspelo. Pišite mi direktno na webanswerstudio@gmail.com.'); })
+        .catch(function () { say('err', 'Slanje nije uspelo. Pišite mi direktno na info@webanswerstudio.com.'); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
